@@ -47272,6 +47272,25 @@
           },
           "allowedValues": []
         },
+        "StationIDs": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "id",
+                "args": []
+              }
+            ],
+            "nullable": true
+          },
+          "description": "Stations (registers) to restrict the audit to. Only used by auditing providers that audit per station (Sweden), leave empty to include all points of sale of the organization units",
+          "datamodel": {
+            "name": "Station",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "To": {
           "type": {
             "ref": "date",
@@ -95792,6 +95811,13 @@
           },
           "allowedValues": []
         },
+        "DeviceID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "allowedValues": []
+        },
         "ID": {
           "type": {
             "ref": "id",
@@ -95895,6 +95921,14 @@
         "BlobID": {
           "type": {
             "ref": "guid",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "CurrencyID": {
+          "type": {
+            "ref": "string",
             "args": [],
             "nullable": true
           },
@@ -503887,6 +503921,151 @@
     {
       "name": "InfrasecErrors:RegisterStatusFailed",
       "message": "Sweden RegisterStatus call to Infrasec failed for RequestID {0}; fiscalization is blocked until it succeeds.",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:PeriodRequired",
+      "message": "The journal memory export needs both a 'From' and a 'To' date",
+      "module": "EVA.Auditing",
+      "arguments": []
+    },
+    {
+      "name": "SwedenJournalExport:NoOrganizationUnitsToExport",
+      "message": "The organization unit '{0}' has no shops that use Swedish auditing",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:FromGreaterThanTo",
+      "message": "The 'From' {0} is greater than the 'To' {1} date",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "date",
+            "args": []
+          }
+        },
+        {
+          "type": {
+            "ref": "date",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:EventLedgerNotVisible",
+      "message": "The event ledger of the organization unit '{0}' is not visible to the user that exports, so the journal would be incomplete",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:CompanyRegistrationNumberInvalid",
+      "message": "The company of the organization unit '{0}' needs a registration number of 10 digits",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:CompanyDetailsMissing",
+      "message": "The organization unit '{0}' needs a company with a name and a registration number",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:OrganizationUnitAddressMissing",
+      "message": "The organization unit '{0}' needs an address, as it is reported as the place where the sales happen",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:StationsNotPointsOfSaleOfOrganizationUnit",
+      "message": "The stations with ID '{0}' are not points of sale of the organization unit",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:StationsWithoutControlSystem",
+      "message": "The stations '{0}' have no fiscal system ID or no Infrasec signed invoice up to the end of the period, so their control system ID is unknown",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:NoStationsWithJournalData",
+      "message": "The organization unit '{0}' has no station with a fiscal system ID and an Infrasec signed invoice up to the end of the period",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwedenJournalExport:ExportNotValidAgainstSchema",
+      "message": "The journal memory export is not valid against the SKVFS 2021:16 schema: {0}",
       "module": "EVA.Auditing",
       "arguments": [
         {
