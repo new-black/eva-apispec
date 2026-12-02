@@ -24789,6 +24789,11 @@
       "method": "POST",
       "requestType": "EVA.Core.Payments.HandlePaymentTransactionDispute",
       "responseType": "EVA.Core.EmptyResponseMessage",
+      "deprecated": {
+        "announced": 860,
+        "active": 886,
+        "comment": "Final disputes are settled automatically when the PSP reports them, creating the `DISPUTE` PaymentTransaction. Use `HasBeenDisputed` on the PaymentTransaction to detect disputed payments."
+      },
       "auth": {
         "requiredPermissions": [
           {
@@ -79715,7 +79720,7 @@
         "Chargedback": {
           "value": 2,
           "extends": [],
-          "description": "The transaction was charched back due to a dispute"
+          "description": "The transaction was charged back due to a dispute"
         },
         "DisputeResolved": {
           "value": 4,
@@ -79741,6 +79746,11 @@
           "value": 32,
           "extends": [],
           "description": "A request for a fraud check has been issued, pending external verification"
+        },
+        "HasBeenDisputed": {
+          "value": 4096,
+          "extends": [],
+          "description": "The transaction is fully/partially disputed by the customer or issuer, the dispute may or may not be final."
         },
         "None": {
           "extends": []
@@ -285123,6 +285133,11 @@
             "ref": "bool",
             "args": []
           },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasDisputedPayments is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
+          },
           "allowedValues": []
         },
         "HasOrderLines": {
@@ -285130,6 +285145,13 @@
             "ref": "bool",
             "args": [],
             "nullable": true
+          },
+          "allowedValues": []
+        },
+        "HasPaymentDisputes": {
+          "type": {
+            "ref": "bool",
+            "args": []
           },
           "allowedValues": []
         },
@@ -285168,6 +285190,11 @@
           "type": {
             "ref": "bool",
             "args": []
+          },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasUnresolvedDisputedPayments is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
           },
           "allowedValues": []
         },
@@ -292393,9 +292420,22 @@
             "args": [],
             "nullable": true
           },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasDisputedPayments is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
+          },
           "allowedValues": []
         },
         "HasOrderLines": {
+          "type": {
+            "ref": "bool",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "HasPaymentDisputes": {
           "type": {
             "ref": "bool",
             "args": [],
@@ -292456,6 +292496,11 @@
             "ref": "bool",
             "args": [],
             "nullable": true
+          },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasUnresolvedDisputedPayments is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
           },
           "allowedValues": []
         },
@@ -308234,10 +308279,22 @@
           },
           "allowedValues": []
         },
+        "HasBeenDisputed": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
         "HasDispute": {
           "type": {
             "ref": "bool",
             "args": []
+          },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasDispute is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
           },
           "allowedValues": []
         },
@@ -308245,6 +308302,11 @@
           "type": {
             "ref": "bool",
             "args": []
+          },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasUnresolvedDispute is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
           },
           "allowedValues": []
         },
@@ -309127,7 +309189,7 @@
     "EVA.Core.Payments.HandlePaymentTransactionDispute": {
       "typename": "HandlePaymentTransactionDispute",
       "assembly": "EVA.Core",
-      "description": "When a PaymentTransaction is disputed due to a Chargeback or a Reversal, the difference can be booked in a different PaymentTransaction to allow the order to be completed.\n\nCalling this service will result in an additional PaymentTransaction of type `DISPUTE`.",
+      "description": "When a PaymentTransaction is disputed due to a Chargeback or a Reversal, the difference can be booked in a different PaymentTransaction to allow the order to be completed.\n\nCalling this service will result in an additional PaymentTransaction of type `DISPUTE`.\n\nThis service is only needed for disputes that were flagged by the legacy dispute handling, where a chargeback immediately failed the payment.",
       "usage": {
         "request": true
       },
@@ -440421,10 +440483,22 @@
           },
           "allowedValues": []
         },
+        "HasBeenDisputed": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
         "HasDispute": {
           "type": {
             "ref": "bool",
             "args": []
+          },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasDispute is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
           },
           "allowedValues": []
         },
@@ -440432,6 +440506,11 @@
           "type": {
             "ref": "bool",
             "args": []
+          },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasUnresolvedDispute is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
           },
           "allowedValues": []
         },
@@ -440758,10 +440837,22 @@
           },
           "allowedValues": []
         },
+        "HasBeenDisputed": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
         "HasDispute": {
           "type": {
             "ref": "bool",
             "args": []
+          },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasDispute is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
           },
           "allowedValues": []
         },
@@ -440769,6 +440860,11 @@
           "type": {
             "ref": "bool",
             "args": []
+          },
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "HasUnresolvedDispute is deprecated and is scheduled to be removed in 2.0.905: Only used in the legacy dispute flow.."
           },
           "allowedValues": []
         },
@@ -488915,6 +489011,45 @@
     {
       "name": "PaymentDispute:NoOrderAttached",
       "message": "PaymentTransaction {0} has no order attached.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "PaymentDispute:NotConfirmed",
+      "message": "PaymentTransaction {0} is not confirmed, so its dispute can't be settled.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "PaymentDispute:InvalidDisputedAmount",
+      "message": "The disputed amount for PaymentTransaction {0} must be greater than zero.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "PaymentDispute:NoDisputeReference",
+      "message": "The dispute of PaymentTransaction {0} has no reference, so it can't be settled.",
       "module": "EVA.Core",
       "arguments": [
         {
