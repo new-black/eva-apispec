@@ -63658,7 +63658,7 @@
             "ref": "bool",
             "args": []
           },
-          "description": "True if the user has at least one role with ForceTwoFactorAuthentication enabled, meaning 2FA will be required on next login",
+          "description": "True if the highest RequiredAuthenticationLevel of the user's roles is TwoFactor, meaning 2FA will be required on next login",
           "allowedValues": []
         }
       },
@@ -63726,7 +63726,7 @@
             "ref": "bool",
             "args": []
           },
-          "description": "True if the user has at least one role with ForceTwoFactorAuthentication enabled, meaning 2FA will be required on next login",
+          "description": "True if the highest RequiredAuthenticationLevel of the user's roles is TwoFactor, meaning 2FA will be required on next login",
           "allowedValues": []
         }
       },
@@ -93197,6 +93197,10 @@
       "typeDependencies": [],
       "properties": {},
       "enumValues": {
+        "AuthenticationMethodNotAllowed": {
+          "value": 15,
+          "extends": []
+        },
         "AuthenticationOnPrimaryRegionFailed": {
           "value": 8,
           "extends": []
@@ -93283,6 +93287,10 @@
         },
         "NeedsOrganizationUnitID": {
           "value": 4,
+          "extends": []
+        },
+        "NeedsPasskeySetup": {
+          "value": 10,
           "extends": []
         },
         "NeedsPasswordReset": {
@@ -226133,7 +226141,8 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.RequestMessage`1",
-        "EVA.Core.UserTypes"
+        "EVA.Core.UserTypes",
+        "EVA.Core.Security.RequiredAuthenticationLevel"
       ],
       "extends": {
         "ref": "EVA.Core.RequestMessage`1",
@@ -226185,7 +226194,12 @@
             "ref": "bool",
             "args": []
           },
-          "description": "When set, users with this role will be required to set up two-factor authentication",
+          "description": "When set, users with this role will be required to set up two-factor authentication. Ignored when `RequiredAuthenticationLevel` is passed.",
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "ForceTwoFactorAuthentication is deprecated and is scheduled to be removed in 2.0.905: Replaced by `RequiredAuthenticationLevel`."
+          },
           "allowedValues": []
         },
         "Name": {
@@ -226217,6 +226231,15 @@
           "maxValue": {
             "current": 100000
           },
+          "allowedValues": []
+        },
+        "RequiredAuthenticationLevel": {
+          "type": {
+            "ref": "EVA.Core.Security.RequiredAuthenticationLevel",
+            "args": [],
+            "nullable": true
+          },
+          "description": "How strongly users with this role must log in. Defaults to `None`.",
           "allowedValues": []
         },
         "UserType": {
@@ -227719,6 +227742,7 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.UserTypes",
+        "EVA.Core.Security.RequiredAuthenticationLevel",
         "EVA.Core.Security.FunctionalityImpact"
       ],
       "properties": {
@@ -227745,6 +227769,11 @@
             "args": []
           },
           "description": "When set, users with this role will be required to set up two-factor authentication",
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "ForceTwoFactorAuthentication is deprecated and is scheduled to be removed in 2.0.905: Replaced by `RequiredAuthenticationLevel`."
+          },
           "allowedValues": []
         },
         "FunctionalityImpact": {
@@ -227789,6 +227818,14 @@
             "nullable": true
           },
           "description": "Optional rank for role assignment control. Higher rank can assign lower rank. Unranked roles are protected from ranked callers.",
+          "allowedValues": []
+        },
+        "RequiredAuthenticationLevel": {
+          "type": {
+            "ref": "EVA.Core.Security.RequiredAuthenticationLevel",
+            "args": []
+          },
+          "description": "How strongly users with this role must log in",
           "allowedValues": []
         },
         "UserType": {
@@ -227888,6 +227925,7 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.UserTypes",
+        "EVA.Core.Security.RequiredAuthenticationLevel",
         "EVA.Core.Security.FunctionalityImpact",
         "EVA.Core.Security.ElevationType",
         "EVA.Core.Security.FunctionalityScope",
@@ -227917,6 +227955,11 @@
             "args": []
           },
           "description": "When set, users with this role will be required to set up two-factor authentication",
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "ForceTwoFactorAuthentication is deprecated and is scheduled to be removed in 2.0.905: Replaced by `RequiredAuthenticationLevel`."
+          },
           "allowedValues": []
         },
         "Functionalities": {
@@ -227989,6 +228032,14 @@
             "nullable": true
           },
           "description": "Optional rank for role assignment control. Higher rank can assign lower rank. Unranked roles are protected from ranked callers.",
+          "allowedValues": []
+        },
+        "RequiredAuthenticationLevel": {
+          "type": {
+            "ref": "EVA.Core.Security.RequiredAuthenticationLevel",
+            "args": []
+          },
+          "description": "How strongly users with this role must log in",
           "allowedValues": []
         },
         "UserType": {
@@ -228165,7 +228216,8 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.RequestMessageWithEmptyResponse",
-        "EVA.Core.UserTypes"
+        "EVA.Core.UserTypes",
+        "EVA.Core.Security.RequiredAuthenticationLevel"
       ],
       "extends": {
         "ref": "EVA.Core.RequestMessageWithEmptyResponse",
@@ -228199,8 +228251,13 @@
             "ref": "bool",
             "args": []
           },
-          "description": "When set, users with this role will be required to set up two-factor authentication",
+          "description": "When set, users with this role will be required to set up two-factor authentication. Ignored when `RequiredAuthenticationLevel` is passed.",
           "skippable": true,
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "ForceTwoFactorAuthentication is deprecated and is scheduled to be removed in 2.0.905: Replaced by `RequiredAuthenticationLevel`."
+          },
           "allowedValues": []
         },
         "ID": {
@@ -228246,6 +228303,15 @@
           "maxValue": {
             "current": 100000
           },
+          "allowedValues": []
+        },
+        "RequiredAuthenticationLevel": {
+          "type": {
+            "ref": "EVA.Core.Security.RequiredAuthenticationLevel",
+            "args": []
+          },
+          "description": "How strongly users with this role must log in",
+          "skippable": true,
           "allowedValues": []
         },
         "UserType": {
@@ -338039,6 +338105,35 @@
       },
       "enumValues": {},
       "parent": "EVA.Core.Security.Recommendations.Sources.UserSecurityRecommendationSource"
+    },
+    "EVA.Core.Security.RequiredAuthenticationLevel": {
+      "typename": "RequiredAuthenticationLevel",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "None": {
+          "extends": []
+        },
+        "Passkey": {
+          "value": 2,
+          "extends": []
+        },
+        "SingleSignOn": {
+          "value": 3,
+          "extends": []
+        },
+        "TwoFactor": {
+          "value": 1,
+          "extends": []
+        }
+      }
     },
     "EVA.Core.Security.TwoFactor.ITwoFactorAuthenticatorEnableData": {
       "typename": "ITwoFactorAuthenticatorEnableData",
