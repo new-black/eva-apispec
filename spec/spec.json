@@ -504924,6 +504924,47 @@
       ]
     },
     {
+      "name": "PeppolAuditing:BuyerReferenceMandatory",
+      "message": "Invoice {0} requires a BuyerReference, which is mandatory for this country and cannot default to 'N/A'.",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "PeppolAuditing:SellerContactMandatory",
+      "message": "Seller '{0}' requires a contact phone number and email address, which are mandatory for this country's Peppol invoices.",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "PeppolAuditing:SellerBankAccountMandatory",
+      "message": "Seller '{0}' requires an IBAN, which is mandatory to report a SEPA credit-transfer PaymentMeans for this country's Peppol invoices.",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
       "name": "PeppolApiResponse:ResponseError",
       "message": "Peppol API did not return a successful response: {0}",
       "module": "EVA.Auditing",
@@ -505675,6 +505716,64 @@
     {
       "name": "GermanPaymentCreationValidator:NotSyncedToTheExternalSystem",
       "message": "The station {0} is not a fiscal station.",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "GermanyAuditing:InvoiceBackendTypeMissing",
+      "message": "Invoice {0} is missing a backend type. Cannot determine invoice number sequence.",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "GermanyAuditing:MissingGermanyEndpointIdentifier",
+      "message": "No VAT number available to build a German Peppol endpoint.",
+      "module": "EVA.Auditing",
+      "arguments": []
+    },
+    {
+      "name": "GermanyAuditing:GermanyBuyerNotRegisteredOnPeppolNetwork",
+      "message": "Buyer is not registered on the Peppol network under the GEBA (0246) or the German VAT number (9930) scheme.",
+      "module": "EVA.Auditing",
+      "arguments": []
+    },
+    {
+      "name": "GermanyAuditing:MissingGermanyBuyerEmail",
+      "message": "No buyer email address available (invoice, order or customer email) to send a German XRechnung fallback invoice.",
+      "module": "EVA.Auditing",
+      "arguments": []
+    },
+    {
+      "name": "GermanyAuditing:InvalidGermanyVatNumber",
+      "message": "German VAT number must be in the format 'DE' followed by 9 digits. Current value: {0}",
+      "module": "EVA.Auditing",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "GermanyAuditing:XRechnungEmailTransportNotConfigured",
+      "message": "No email transport (SMTP or other) is configured to export invoice {0} as XRechnung, since email delivery of the XML invoice to the buyer is mandatory for this format.",
       "module": "EVA.Auditing",
       "arguments": [
         {
