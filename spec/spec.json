@@ -16627,6 +16627,24 @@
       }
     },
     {
+      "name": "GetCashRefundCoverageForOrder",
+      "assembly": "EVA.Core",
+      "path": "/message/GetCashRefundCoverageForOrder",
+      "method": "POST",
+      "requestType": "EVA.Core.Payments.GetCashRefundCoverageForOrder",
+      "responseType": "EVA.Core.Payments.GetCashRefundCoverageForOrderResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "CashRefundCoverage",
+            "scope": 0
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "GetCDNConfiguration",
       "assembly": "EVA.Core.Management",
       "path": "/message/GetCDNConfiguration",
@@ -308887,6 +308905,130 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Payments.GetCashRefundCoverageForOrder": {
+      "typename": "GetCashRefundCoverageForOrder",
+      "assembly": "EVA.Core",
+      "description": "Tells, per station of the current organization unit, whether the cash drawer can cover the refund of a cash payment.\nInformational only: an insufficient balance never blocks a refund, since the employee may already have moved cash manually. No amounts are returned.\n\nThe amount that is checked is the amount still open for refund on the order. With a `PaymentTransactionID` it is limited to what is refundable on that cash payment. Without one, the balance is looked up for the `CASH` payment type.\n\nNo stations are returned when there is nothing to refund.\nStations without a reliable balance (journal method `None` or `Ignore`) report `null`.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Payments.GetCashRefundCoverageForOrderResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "OrderID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Order",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "PaymentTransactionID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The cash payment that needs refunding. When omitted, the amount that is open for refund on the order is used.",
+          "datamodel": {
+            "name": "PaymentTransaction",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Payments.GetCashRefundCoverageForOrderResponse": {
+      "typename": "GetCashRefundCoverageForOrderResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.Payments.GetCashRefundCoverageForOrderResponse+StationCoverage"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "Stations": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Payments.GetCashRefundCoverageForOrderResponse+StationCoverage",
+                "args": [],
+                "nullable": true
+              }
+            ]
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Payments.GetCashRefundCoverageForOrderResponse+StationCoverage": {
+      "typename": "StationCoverage",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "CanCoverRefund": {
+          "type": {
+            "ref": "bool",
+            "args": [],
+            "nullable": true
+          },
+          "description": "True when the expected cash balance of the station covers the refund. False when it does not, or when the station has no open cash journal. Null when it can not be told: stations with journal method `None` or `Ignore` have no balance that can be relied on.",
+          "allowedValues": []
+        },
+        "StationID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Station",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.Payments.GetCashRefundCoverageForOrderResponse"
+    },
     "EVA.Core.Payments.GetPaymentTransaction": {
       "typename": "GetPaymentTransaction",
       "assembly": "EVA.Core",
@@ -507845,6 +507987,32 @@
       "message": "NothingToRefund",
       "module": "EVA.Core",
       "arguments": []
+    },
+    {
+      "name": "CashRefundCoverage:InvalidPaymentTransaction",
+      "message": "PaymentTransaction {0} can not be refunded on this order.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "CashRefundCoverage:NotACashPayment",
+      "message": "PaymentTransaction {0} is not a cash payment.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
     },
     {
       "name": "OrganizationUnitHierarchy:NeedFunctionalityWithScope",
