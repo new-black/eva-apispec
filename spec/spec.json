@@ -63431,7 +63431,7 @@
     "EVA.Core.Authentication.CreatePasskey": {
       "typename": "CreatePasskey",
       "assembly": "EVA.Core",
-      "description": "After having called `GetPasskeyChallenge` to obtain a challenge and some information from the server, and after pushing that through WebAuthn using `navigator.credentials.create`,\nyou extract information from the generated credential and send it back to the server for storage.\n\n1. The `Challenge` matching the one originally provided through `GetPasskeyChallenge`\n2. The `PublicKey` generated (base64 encoded)\n3. The `AuthenticatorData` generated (base64 encoded)\n\nThe creation will succeed if the `Challenge` matches the one we created for you and all the data checks out, after which you can use your new key to log in!\n\nWhen you want to log in, simply call `Login` using `CustomAuthenticatorType` set to \"Passkey\" and it will reply with a challenge and some information inside the\n`CustomAuthenticateResponseData` property, which you can push through WebAuthn using `navigator.credentials.get` to sign that challenge with your private key. Exact the information\nfrom the generated credential and call `Login` again with the same `CustomAuthenticatorType`, but this time include `CustomAuthenticateData` with an object of type\n`PasskeyAuthenticateMessage` containing;\n\n- The `ID` as the \"rawId\" of the used credential (base64 encoded)\n- The `Signature` that was created to sign the challenge (base64 encoded)\n- The `ClientData` to include some client information (base64 encoded json)\n- The `AuthenticatorData` to include some authenticator data (base64 encoded)\n\nIf this all checks out, you're logged in! As with every `Login`, be sure to specify user types and organization units of your preference.",
+      "description": "After having called `GetPasskeyChallenge` to obtain a challenge and some information from the server, and after pushing that through WebAuthn using `navigator.credentials.create`,\nyou extract information from the generated credential and send it back to the server for storage.\n\n1. The `Challenge` matching the one originally provided through `GetPasskeyChallenge`\n2. The `PublicKey` generated (base64 encoded)\n3. The `AuthenticatorData` generated (base64 encoded)\n\nThe creation will succeed if the `Challenge` matches the one we created for you and all the data checks out, after which you can use your new key to log in!\n\nThe authenticator has to verify the user with a PIN or biometric, both when creating the passkey and when logging in with it, so pass `userVerification: \"required\"`\nto WebAuthn. A security key without a PIN is refused with `UserNotVerified`.\n\nWhen you want to log in, simply call `Login` using `CustomAuthenticatorType` set to \"Passkey\" and it will reply with a challenge and some information inside the\n`CustomAuthenticateResponseData` property, which you can push through WebAuthn using `navigator.credentials.get` to sign that challenge with your private key. Exact the information\nfrom the generated credential and call `Login` again with the same `CustomAuthenticatorType`, but this time include `CustomAuthenticateData` with an object of type\n`PasskeyAuthenticateMessage` containing;\n\n- The `ID` as the \"rawId\" of the used credential (base64 encoded)\n- The `Signature` that was created to sign the challenge (base64 encoded)\n- The `ClientData` to include some client information (base64 encoded json)\n- The `AuthenticatorData` to include some authenticator data (base64 encoded)\n\nIf this all checks out, you're logged in! As with every `Login`, be sure to specify user types and organization units of your preference.",
       "usage": {
         "request": true
       },
@@ -488224,6 +488224,12 @@
     {
       "name": "Passkey:InvalidKey",
       "message": "Invalid key",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Passkey:UserNotVerified",
+      "message": "The authenticator didn't verify the user with a PIN or biometric",
       "module": "EVA.Core",
       "arguments": []
     },
