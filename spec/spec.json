@@ -84765,6 +84765,14 @@
           },
           "allowedValues": []
         },
+        "MadamMoveTargetOrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
         "MenderID": {
           "type": {
             "ref": "guid",
@@ -132755,7 +132763,29 @@
         "args": []
       },
       "properties": {
+        "DaysLeft": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "HasToken": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
         "HasUploadedTokenBefore": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "KeypairPending": {
           "type": {
             "ref": "bool",
             "args": []
@@ -132767,6 +132797,13 @@
             "ref": "string",
             "args": [],
             "nullable": true
+          },
+          "allowedValues": []
+        },
+        "NeedsRenewal": {
+          "type": {
+            "ref": "bool",
+            "args": []
           },
           "allowedValues": []
         },
@@ -132794,6 +132831,14 @@
           },
           "allowedValues": []
         },
+        "ServerName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
         "Status": {
           "type": {
             "ref": "EVA.Core.LiveGuard.Services.Management.ABMConnectionStatus",
@@ -132801,7 +132846,23 @@
           },
           "allowedValues": []
         },
+        "TenantStatus": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
         "TokenExpirationDate": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ValidatedAt": {
           "type": {
             "ref": "date",
             "args": [],
@@ -132815,7 +132876,7 @@
     "EVA.Core.LiveGuard.Services.Management.GetABMPublicKey": {
       "typename": "GetABMPublicKey",
       "assembly": "EVA.Core.LiveGuard",
-      "description": "Downloads the JAMF device enrollment public key (PEM). Upload this key to Apple Business Manager to obtain a .p7m token.",
+      "description": "Returns the ABM device enrollment public key (PEM). Upload it to Apple Business Manager to obtain a .p7m token. With MADAM this creates a new key pair and shows its certificate only once, so confirm the rotation with the operator before downloading.",
       "usage": {
         "request": true
       },
@@ -133586,7 +133647,7 @@
     "EVA.Core.LiveGuard.Services.Management.UploadABMToken": {
       "typename": "UploadABMToken",
       "assembly": "EVA.Core.LiveGuard",
-      "description": "Uploads a .p7m token file from Apple Business Manager to JAMF. Creates a new enrollment or renews an existing one.",
+      "description": "Uploads a .p7m token file from Apple Business Manager to the configured ABM provider. Creates a new enrollment or renews an existing one.",
       "usage": {
         "request": true
       },
@@ -506764,24 +506825,6 @@
       "arguments": []
     },
     {
-      "name": "ABMEnrollment:InvalidABMTokenFile",
-      "message": "The uploaded file is not a valid .p7m token.",
-      "module": "EVA.Core.LiveGuard",
-      "arguments": []
-    },
-    {
-      "name": "ABMEnrollment:ABMTokenUploadFailed",
-      "message": "Failed to upload the ABM token to JAMF. Please verify the token file and try again.",
-      "module": "EVA.Core.LiveGuard",
-      "arguments": []
-    },
-    {
-      "name": "ABMEnrollment:ABMTokenAlreadyExists",
-      "message": "An ABM token already exists in JAMF. Use renewal instead of uploading a new token.",
-      "module": "EVA.Core.LiveGuard",
-      "arguments": []
-    },
-    {
       "name": "WatchtowerExecuteCommand:NoConnection",
       "message": "There is no current connection to the selected device.",
       "module": "EVA.Core.LiveGuard",
@@ -506888,6 +506931,37 @@
             "nullable": true
           },
           "name": "fleetManager"
+        }
+      ]
+    },
+    {
+      "name": "FleetManager:DeviceNotInFleetManagerProviderUnreachable",
+      "message": "Device with HardwareID {0} was not found in FleetManager {1}, and {2} could not be reached, so it may belong to {2}. Retry when {2} is available.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "name": "hardwareID"
+        },
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "name": "fleetManager"
+        },
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "name": "unavailableProvider"
         }
       ]
     },
@@ -507106,6 +507180,180 @@
             "nullable": true
           },
           "name": "detail"
+        }
+      ]
+    },
+    {
+      "name": "MADAM:NotConfigured",
+      "message": "MADAM is not configured in this environment (MADAM_URL is not set).",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "MADAM:RequestFailed",
+      "message": "MADAM rejected the request for this device.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "MADAM:StateConflict",
+      "message": "MADAM reports a state conflict for this device.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "MADAM:Unreachable",
+      "message": "MADAM could not be reached: {0}",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MADAM:UnexpectedResponse",
+      "message": "MADAM returned a response EVA does not understand.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "MADAM:TokenTooLarge",
+      "message": "The token file is too large: MADAM accepts at most 64 KiB of base64-encoded token data (this file is {0} bytes after encoding).",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MADAM:EmptyToken",
+      "message": "No token file was supplied.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "MADAM:ProviderDiscoveryFailed",
+      "message": "MADAM could not tell whether it manages this serial number. The device was not boarded to another provider; retry once MADAM is reachable.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:InvalidProvider",
+      "message": "ABM_PROVIDER must be JAMF or MADAM; got '{0}'.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "ABMEnrollment:MadamNotConfigured",
+      "message": "ABM_PROVIDER is MADAM, but MADAM is not configured. Set MADAM_URL and EVA_TENANT or switch ABM_PROVIDER back to JAMF.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:ProviderNotConfigured",
+      "message": "The configured ABM provider is not configured in this environment.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:ProviderUnavailable",
+      "message": "The configured ABM provider is not available: {0}",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "ABMEnrollment:TenantNotActive",
+      "message": "The MADAM tenant is not active yet (being brought on, or suspended), so the Apple Business Manager connection cannot be read or changed. Contact New Black to activate the tenant.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:InvalidABMTokenFile",
+      "message": "The uploaded file is not a valid .p7m token.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:ABMTokenUploadFailed",
+      "message": "Failed to upload the ABM token. Please verify the token file and try again.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:ABMTokenAlreadyExists",
+      "message": "An ABM token already exists. Use renewal instead of uploading a new token.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:ABMTokenNotProvisioned",
+      "message": "No ABM token has been provisioned for this tenant yet. The first token must be set up by New Black.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:ABMTokenTooLarge",
+      "message": "The token file is too large: at most 64 KiB of base64-encoded token data is accepted ({0} bytes after encoding).",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "ABMEnrollment:ABMTokenNotValidated",
+      "message": "The ABM token was stored but Apple did not confirm it. Re-validate it before relying on the connection.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:ABMKeypairFailed",
+      "message": "The ABM key pair could not be generated. Please try again.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "ABMEnrollment:ABMProviderNotRegistered",
+      "message": "No ABM provider is registered for '{0}'.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
         }
       ]
     },
