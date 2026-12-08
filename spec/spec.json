@@ -378,6 +378,24 @@
       }
     },
     {
+      "name": "AddProductsToFullStockCountLabel",
+      "assembly": "EVA.Core",
+      "path": "/message/AddProductsToFullStockCountLabel",
+      "method": "POST",
+      "requestType": "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabel",
+      "responseType": "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabelResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "FullStockCountLabel",
+            "scope": 2
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "AddProductsToProductCapacityPlan",
       "assembly": "EVA.PIM",
       "path": "/message/AddProductsToProductCapacityPlan",
@@ -344712,6 +344730,192 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabel": {
+      "typename": "AddProductsToFullStockCountLabel",
+      "assembly": "EVA.Core",
+      "description": "Adds product count results for multiple products to specified Full Stock Count label in a single call. User task must be active and assigned to the current user.\n\nEvery product line is applied, or none is: an invalid line fails the whole call and nothing is recorded.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1",
+        "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabel+ProductLine"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabelResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "FullStockCountLabel",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Products": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabel+ProductLine",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "Product lines to record on the label, one line per product. An empty list records nothing.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabel+ProductLine": {
+      "typename": "ProductLine",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "IncrementQuantity": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "When true, the quantity is added to the label's current quantity instead of overwriting it.",
+          "allowedValues": []
+        },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The product to count.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Quantity": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "description": "The counted quantity for this product, or the delta when `IncrementQuantity` is set. Required, so counting zero has to be sent as 0. An overwrite must be zero or positive and an increment may not drive the label's quantity below zero or above 2147483647.",
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
+        "SerialNumbers": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "string",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "Serial numbers to add or remove for this product. At most one, and only together with an increment of 1 or -1 on a serial-tracked product.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabel"
+    },
+    "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabelResponse": {
+      "typename": "AddProductsToFullStockCountLabelResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabelResponse+AddProductsToFullStockCountLabelProductResult"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "Products": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabelResponse+AddProductsToFullStockCountLabelProductResult",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "One entry per recorded product.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabelResponse+AddProductsToFullStockCountLabelProductResult": {
+      "typename": "AddProductsToFullStockCountLabelProductResult",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Services.FullStockCountServices.AddProductToFullStockCountLabelResponse+AddProductToFullStockCountLabelProductDto"
+      ],
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The label product row that was recorded.",
+          "datamodel": {
+            "name": "FullStockCountLabelProduct",
+            "isExternalID": true
+          },
+          "allowedValues": []
+        },
+        "Product": {
+          "type": {
+            "ref": "EVA.Core.Services.FullStockCountServices.AddProductToFullStockCountLabelResponse+AddProductToFullStockCountLabelProductDto",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The product's state after this call.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.Services.FullStockCountServices.AddProductsToFullStockCountLabelResponse"
+    },
     "EVA.Core.Services.FullStockCountServices.AddProductToFullStockCountLabel": {
       "typename": "AddProductToFullStockCountLabel",
       "assembly": "EVA.Core",
@@ -487202,6 +487406,12 @@
     {
       "name": "FullStockCount:NegativeQuantityForbidden",
       "message": "Negative quantity is forbidden",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "FullStockCount:QuantityOutOfRange",
+      "message": "The resulting quantity exceeds the maximum of 2147483647.",
       "module": "EVA.Core",
       "arguments": []
     },
