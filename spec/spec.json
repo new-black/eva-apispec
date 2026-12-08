@@ -372751,6 +372751,29 @@
           },
           "allowedValues": []
         },
+        "DelayState": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Only return shipments with this delay marker: 1 = Delayed, 2 = Lost.\nNull or an empty DelayStates means no delay filtering, so all markers, including unmarked shipments, are returned.\nCombines with StatusID/StatusIDs and the other filters with AND semantics. There is deliberately no filter value for an unmarked shipment: an empty filter means no delay filtering.",
+          "allowedValues": []
+        },
+        "DelayStates": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "int32",
+                "args": []
+              }
+            ],
+            "nullable": true
+          },
+          "description": "Only return shipments whose delay marker is one of these values: 1 = Delayed, 2 = Lost.\nAn empty array means no delay filtering, so all markers, including unmarked shipments, are returned.\nCombines with StatusID/StatusIDs and the other filters with AND semantics. There is deliberately no filter value for an unmarked shipment: an empty filter means no delay filtering.",
+          "allowedValues": []
+        },
         "HasDeviations": {
           "type": {
             "ref": "bool",
@@ -374219,6 +374242,24 @@
             "ref": "date",
             "args": []
           },
+          "allowedValues": []
+        },
+        "DelayedDate": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The moment the shipment was marked as delayed. Null while the shipment was never delayed; a shipment that is lost later keeps it as history.",
+          "allowedValues": []
+        },
+        "DelayState": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The delay marker of the shipment: 1 = Delayed, 2 = Lost. Null means the shipment has no marker.",
           "allowedValues": []
         },
         "ExpectedDeliveryDate": {
@@ -396985,6 +397026,13 @@
             "ref": "date",
             "args": [],
             "nullable": true
+          },
+          "allowedValues": []
+        },
+        "IsDelayed": {
+          "type": {
+            "ref": "bool",
+            "args": []
           },
           "allowedValues": []
         },
@@ -442727,6 +442775,21 @@
       "typeArguments": [],
       "typeDependencies": [],
       "properties": {
+        "DelayedInTransitQuantity": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "IsDelayed": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
         "OriginalUnitPriceInTax": {
           "type": {
             "ref": "float128",
@@ -443701,6 +443764,22 @@
           "allowedValues": []
         },
         "DataLakeType": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "DelayedDate": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "DelayState": {
           "type": {
             "ref": "string",
             "args": [],
@@ -485895,6 +485974,16 @@
     {
       "target": "Shipment",
       "type": "delivered",
+      "dataType": "EVA.Core.Events.ShipmentEventExportTarget+Data"
+    },
+    {
+      "target": "Shipment",
+      "type": "delayed",
+      "dataType": "EVA.Core.Events.ShipmentEventExportTarget+Data"
+    },
+    {
+      "target": "Shipment",
+      "type": "lost",
       "dataType": "EVA.Core.Events.ShipmentEventExportTarget+Data"
     },
     {
