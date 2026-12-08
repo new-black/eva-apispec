@@ -460966,7 +460966,8 @@
         "Maximum": {
           "type": {
             "ref": "float128",
-            "args": []
+            "args": [],
+            "nullable": true
           },
           "allowedValues": []
         },
@@ -460998,6 +460999,14 @@
           "allowedValues": []
         },
         "Normal": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Svg": {
           "type": {
             "ref": "string",
             "args": [],
@@ -461111,7 +461120,7 @@
     "EVA.Payment.Mollie.ListMollieGateways": {
       "typename": "ListMollieGateways",
       "assembly": "EVA.Payment.Mollie",
-      "description": "When you would like to control payment type and issuer selection yourself, you can use `ListMollieGateways` to retrieve a list of supported payment types (\"gateways\") from Mollie. Currently they\nsupport iDEAL, Bitcoin, bank transfer, credit card and a couple more, all configurable through Mollie. This response will include icons and descriptions in the supplied locale, and in case of iDEAL\nwill include a list of \"issuers\" like ING, Rabobank, etcetera.\n\nThen when creating a payment, include a `GatewayID` and this payment type is automatically chosen. Additionally include `Issuer` and this too is automatically selected.\n\nConfigure `Mollie:Api:BaseUrl` (although it doesn't seem you want to deviate from the default) and specify a `Mollie:Api:Token`.\n\nEVA will require the selected payment type configured in the \"MOLLIE_`GatewayID`\" format, for instance \"MOLLIE_BITCOIN\" and \"MOLLIE_IDEAL\", and the \"MOLLIE\" payment type is no longer required.",
+      "description": "Lists the Mollie payment methods (\"gateways\") available to the caller's organization unit, with icons and descriptions in the caller's locale and, where Mollie supports it, a list of issuers.\n\nPass a gateway's `ID` as `GatewayID` when creating a payment to send the customer straight to that method, and an `Issuer` for KBC, gift card or voucher.\n\nConfigure `Mollie:EndpointConfigurationID` with an endpoint configuration for https://api.mollie.com/v2 and the API key as bearer token. Payments are created on the `MOLLIE` payment type. A gateway is listed only when a `MOLLIE_{ID}` payment type exists (for instance `MOLLIE_IDEAL`), and a payment is moved to that type once Mollie reports the method used.",
       "usage": {
         "request": true
       },
@@ -513414,48 +513423,26 @@
       "arguments": []
     },
     {
+      "name": "Mollie:NotConfigured",
+      "message": "Mollie is not configured for this organization unit",
+      "module": "EVA.Payment.Mollie",
+      "arguments": []
+    },
+    {
       "name": "Mollie:ReturnUrlRequired",
       "message": "ReturnUrl is required",
       "module": "EVA.Payment.Mollie",
       "arguments": []
     },
     {
-      "name": "Mollie:OnlyEuroSupported",
-      "message": "Only EUR currency is supported",
+      "name": "Mollie:DuplicateRefund",
+      "message": "A duplicate refund was detected",
       "module": "EVA.Payment.Mollie",
       "arguments": []
     },
     {
-      "name": "Mollie:PaymentTypeNotConfigured",
-      "message": "PaymentType {0} is not configured",
-      "module": "EVA.Payment.Mollie",
-      "arguments": [
-        {
-          "type": {
-            "ref": "string",
-            "args": [],
-            "nullable": true
-          }
-        }
-      ]
-    },
-    {
       "name": "Mollie:CreateFailed",
       "message": "Could not create Mollie payment: {0}",
-      "module": "EVA.Payment.Mollie",
-      "arguments": [
-        {
-          "type": {
-            "ref": "string",
-            "args": [],
-            "nullable": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "Mollie:RefundFailed",
-      "message": "Could not refund Mollie payment: {0}",
       "module": "EVA.Payment.Mollie",
       "arguments": [
         {
