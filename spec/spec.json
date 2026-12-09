@@ -391342,7 +391342,7 @@
     "EVA.Core.Translations.CreateEntityBlobTranslation": {
       "typename": "CreateEntityBlobTranslation",
       "assembly": "EVA.Core",
-      "description": "Creates an EntityBlobTranslation if one does not exist yet, otherwise it replaces the current one.",
+      "description": "Creates an EntityBlobTranslation if one does not exist yet, otherwise it replaces the current one.\n\nTo translate the value of a custom field of data type Blob, use the type of the entity owning the value as `EntityType` (for example 'Discount'), the numeric ID of that entity as `EntityID` and 'CustomField_{CustomFieldID}' as `EntityField` (without leading zeros or spaces).\nThis is only supported for single blob values (not an array) of custom fields on Discount, LoyaltyProgram and OrganizationUnit, other combinations are rejected.\nTranslated values are only returned by services that show the value to customers, services that edit the entity keep returning the original value.",
       "usage": {
         "request": true
       },
@@ -392687,7 +392687,7 @@
     "EVA.Core.Translations.ReplaceEntityTranslation": {
       "typename": "ReplaceEntityTranslation",
       "assembly": "EVA.Core",
-      "description": "Creates an EntityTranslation if one does not exist yet, otherwise it replaces the current one.",
+      "description": "Creates an EntityTranslation if one does not exist yet, otherwise it replaces the current one.\n\nTo translate the value of a custom field, use the type of the entity owning the value as `EntityType` (for example 'Discount'), the numeric ID of that entity as `EntityID` and 'CustomField_{CustomFieldID}' as `EntityField` (without leading zeros or spaces).\nThis is only supported for single string values (data type String or Text, not an array) of custom fields on Discount, LoyaltyProgram and OrganizationUnit, other combinations are rejected. Values of data type Blob are translated with `CreateEntityBlobTranslation`.\nTranslated values are only returned by services that show the value to customers, services that edit the entity keep returning the original value.",
       "usage": {
         "request": true
       },
@@ -499801,6 +499801,20 @@
     {
       "name": "EntityTranslations:BlobNotFound",
       "message": "Blob `{0}` not found.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "EntityTranslations:CustomFieldValueNotTranslatable",
+      "message": "The value of '{0}' cannot be translated this way. Only single string values (ReplaceEntityTranslation) and single blob values (CreateEntityBlobTranslation) of custom fields on Discount, LoyaltyProgram and OrganizationUnit can be translated.",
       "module": "EVA.Core",
       "arguments": [
         {
