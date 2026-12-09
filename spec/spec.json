@@ -199367,6 +199367,15 @@
           },
           "allowedValues": []
         },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Reason of the rebalance, shown in the loyalty points history of the user. Maximum 500 characters. Defaults to `ManualRebalance`.",
+          "allowedValues": []
+        },
         "UserID": {
           "type": {
             "ref": "id",
@@ -199600,6 +199609,15 @@
             "ref": "int32",
             "args": []
           },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The remark that was provided for this adjustment. Null when none was provided.",
           "allowedValues": []
         },
         "UserID": {
@@ -199927,6 +199945,15 @@
           "minValue": {
             "current": 1
           },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Reason of the revoke, shown in the loyalty points history of the user. Maximum 500 characters. Defaults to `ManualRevoke`.",
           "allowedValues": []
         },
         "TransactionID": {
@@ -203255,6 +203282,15 @@
             "args": []
           },
           "description": "The amount of points to adjust.",
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Reason of the adjustment, shown in the loyalty points history of the user. Maximum 500 characters. Defaults to `ManualRebalance`.",
           "allowedValues": []
         },
         "UserID": {
@@ -381523,7 +381559,7 @@
     "EVA.Core.Stock.GetStockLabelSettingsForLabel": {
       "typename": "GetStockLabelSettingsForLabel",
       "assembly": "EVA.Core",
-      "description": "Returns all organizationunits with the configured setting for a single stocklabel.\n\nEvery organizationunit that has any setting set for the stocklabel will be returned.\nIf an organizationunit has no setting for a specific feature, it will inherit the setting from it’s parent, this is indicated by the `IsInherited` property.",
+      "description": "Returns all organizationunits with the configured setting for a single stocklabel.\n\nEvery organizationunit that has any setting set for the stocklabel will be returned, limited to the organizationunits in which the caller has the StockLabels functionality with scope Manage.\nIf an organizationunit has no setting for a specific feature, it will inherit the setting from it’s parent, this is indicated by the `IsInherited` property.",
       "usage": {
         "request": true
       },
@@ -383798,6 +383834,14 @@
             "args": []
           },
           "description": "The sum of all StockReservations, meaning the quantities that were reserved on this supplier for other organizations.",
+          "allowedValues": []
+        },
+        "QuantityUnavailable": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "description": "The quantity of this OrganizationUnit's available stock that you cannot get, because the OrganizationUnit keeps it for itself: its safety stock, a reservation on its self-referencing supplier relation.\n\nIt is seen from the organization unit that requested the availability. It is 0 for the stock of that organization unit itself, which can sell everything it has, and 0 when that organization unit holds a reservation on this OrganizationUnit's stock with a higher priority than the safety stock.\n\nStock that is committed is not part of it, and neither is stock that is reserved for other organization units: see `QuantityReservedForOtherOrganizationUnits` and `StockReservations`.",
           "allowedValues": []
         },
         "StockProducts": {
@@ -405868,6 +405912,21 @@
         ]
       },
       "properties": {
+        "AllowedIpRanges": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "string",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "IP addresses or CIDR ranges (e.g. `203.0.113.7` or `203.0.113.0/24`) the key may be used from. Unrestricted when omitted or empty.",
+          "allowedValues": []
+        },
         "Description": {
           "type": {
             "ref": "string",
@@ -405938,6 +405997,14 @@
             "args": []
           },
           "description": "Set as `true` to request a permanent key (not allowed for non-API users!)",
+          "allowedValues": []
+        },
+        "RestrictToCurrentIpAddress": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Set as `true` to only allow using the key from the IP address this request is made from. Shortcut for, and overrides, `AllowedIpRanges`.",
           "allowedValues": []
         },
         "Strict": {
@@ -410886,6 +410953,21 @@
       "typeArguments": [],
       "typeDependencies": [],
       "properties": {
+        "AllowedIpRanges": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "string",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "IP addresses or CIDR ranges the key may be used from; `null` when unrestricted.",
+          "allowedValues": []
+        },
         "CreatedByUserID": {
           "type": {
             "ref": "id",
@@ -420123,6 +420205,22 @@
         "args": []
       },
       "properties": {
+        "AllowedIpRanges": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "string",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "IP addresses or CIDR ranges the key may be used from. Pass `null` or an empty list to lift the restriction.",
+          "skippable": true,
+          "allowedValues": []
+        },
         "Description": {
           "type": {
             "ref": "string",
@@ -423859,7 +423957,8 @@
       },
       "typeArguments": [],
       "typeDependencies": [
-        "EVA.Core.RequestMessage`1"
+        "EVA.Core.RequestMessage`1",
+        "EVA.Core.Users.Wishlists.WishlistProductSort"
       ],
       "extends": {
         "ref": "EVA.Core.RequestMessage`1",
@@ -423899,6 +423998,15 @@
             "name": "ProductPropertyType",
             "isEvaID": true
           },
+          "allowedValues": []
+        },
+        "Sort": {
+          "type": {
+            "ref": "EVA.Core.Users.Wishlists.WishlistProductSort",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Order of `WishlistProducts` and `Products`. When omitted, the default order is used.",
           "allowedValues": []
         }
       },
@@ -424717,6 +424825,58 @@
         }
       },
       "enumValues": {}
+    },
+    "EVA.Core.Users.Wishlists.WishlistProductSort": {
+      "typename": "WishlistProductSort",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Users.Wishlists.WishlistProductSortField",
+        "EVA.Core.SortDirection"
+      ],
+      "properties": {
+        "Field": {
+          "type": {
+            "ref": "EVA.Core.Users.Wishlists.WishlistProductSortField",
+            "args": []
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
+        "Order": {
+          "type": {
+            "ref": "EVA.Core.SortDirection",
+            "args": []
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Users.Wishlists.WishlistProductSortField": {
+      "typename": "WishlistProductSortField",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "AddedDate": {
+          "extends": [],
+          "description": "The moment the product was added to the wishlist."
+        }
+      }
     },
     "EVA.Core.UserTasks.Custom.CustomUserTaskData": {
       "typename": "CustomUserTaskData",
@@ -494612,6 +494772,12 @@
       ]
     },
     {
+      "name": "Discounts:CannotCancelCouponDiscountOnLockedOrder",
+      "message": "Coupon discount lines cannot be cancelled on an order that is invoiced, paid or exported.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
       "name": "Discounts:CannotCombinePropertyWithBenefitDiscount",
       "message": "Cannot combine {0} property with Benefit discount.",
       "module": "EVA.Core",
@@ -507692,6 +507858,30 @@
     {
       "name": "CreateApiKey:PermanentKeyCantHaveExpirationDate",
       "message": "A PermanentApiKey can't have an ExpirationDate.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "ApiKey:InvalidIpRange",
+      "message": "'{0}' is not a valid IP address or CIDR range.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "ApiKey:TooManyIpRanges",
+      "message": "An API key can be restricted to at most 32 IP addresses or ranges.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "ApiKey:UnknownIpAddress",
+      "message": "Your IP address could not be determined, so the API key cannot be restricted to it.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "ApiKey:IpRangeTooWide",
+      "message": "'{0}' is wider than a /24 (IPv4) or a /48 (IPv6).",
       "module": "EVA.Core",
       "arguments": []
     },
