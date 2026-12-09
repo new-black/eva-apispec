@@ -7254,6 +7254,22 @@
       }
     },
     {
+      "name": "CreateSignalRToken",
+      "assembly": "EVA.Core",
+      "path": "/message/CreateSignalRToken",
+      "method": "POST",
+      "requestType": "EVA.Core.Authentication.CreateSignalRToken",
+      "responseType": "EVA.Core.Authentication.CreateSignalRTokenResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2051
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "CreateStation",
       "assembly": "EVA.Core.Management",
       "path": "/message/CreateStation",
@@ -63502,6 +63518,77 @@
             "ref": "string",
             "args": []
           },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Authentication.CreateSignalRToken": {
+      "typename": "CreateSignalRToken",
+      "assembly": "EVA.Core",
+      "description": "Creates a single-use token to open a SignalR connection with, instead of putting your session token in the URL.\n\nBrowsers cannot send headers on a WebSocket, so the connection authenticates through the `access_token` parameter of\nits URL - and every proxy on the way logs that URL. Call this service with your session in the `Authorization` header\nright before every connect (and reconnect), and pass the returned `Token` as the `access_token`:\n\n```js\nnew HubConnectionBuilder()\n  .withUrl(`${baseUrl}/signalr/shop`, {\n    skipNegotiation: true,\n    transport: HttpTransportType.WebSockets,\n    accessTokenFactory: async () => (await createSignalRToken({ Hub: \"shop\" })).Token\n  })\n```\n\nThe token can be used once, only for the `Hub` it was created for, and expires after a minute. The connection then runs\nwith your session, as if you had sent it directly. An invalid token closes the connection right after it opens.\n\nThis is for browsers only. Clients that can send headers on a WebSocket (Node, React Native, .NET) keep sending their\nsession in the `Authorization` header and leave `access_token` out: their SignalR libraries send `accessTokenFactory`'s\nresult as a `Bearer` header, where a SignalR token is refused.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Authentication.CreateSignalRTokenResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "Hub": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "description": "The hub to connect to, e.g. `shop` for `/signalr/shop`. An unknown hub is refused.",
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Authentication.CreateSignalRTokenResponse": {
+      "typename": "CreateSignalRTokenResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "Token": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "description": "Pass as the `access_token` parameter of the hub URL.",
           "required": {
             "current": true
           },
@@ -509980,6 +510067,26 @@
       "message": "Either OrderID or OrderLineID needs to be specified, or both.",
       "module": "EVA.Core",
       "arguments": []
+    },
+    {
+      "name": "CreateSignalRToken:NoSession",
+      "message": "A SignalR token can only be created for a session.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "CreateSignalRToken:UnknownHub",
+      "message": "There is no SignalR hub {0}.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
     },
     {
       "name": "ValidateToken:CloudUnavailable",
