@@ -44,12 +44,12 @@
   "request_samples": [
     {
       "name": "JSON",
-      "sample": "{\n  \u0022Description\u0022: \u0022string\u0022,\n  \u0022EmailAddress\u0022: \u0022string\u0022,\n  \u0022ExpirationDate\u0022: \u00222025-01-01\u0022,\n  \u0022LockApiKeyToOrganizationUnit\u0022: true,\n  \u0022OrganizationUnitID\u0022: 123,\n  \u0022RequestPermanentApiKey\u0022: true,\n  \u0022Strict\u0022: true,\n  \u0022UserID\u0022: 123\n}",
+      "sample": "{\n  \u0022AllowedIpRanges\u0022: [\n    \u0022string\u0022\n  ],\n  \u0022Description\u0022: \u0022string\u0022,\n  \u0022EmailAddress\u0022: \u0022string\u0022,\n  \u0022ExpirationDate\u0022: \u00222025-01-01\u0022,\n  \u0022LockApiKeyToOrganizationUnit\u0022: true,\n  \u0022OrganizationUnitID\u0022: 123,\n  \u0022RequestPermanentApiKey\u0022: true,\n  \u0022RestrictToCurrentIpAddress\u0022: true,\n  \u0022Strict\u0022: true,\n  \u0022UserID\u0022: 123\n}",
       "syntax": "json"
     },
     {
       "name": "CURL",
-      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022Description\u0022: \u0022string\u0022,\n  \u0022EmailAddress\u0022: \u0022string\u0022,\n  \u0022ExpirationDate\u0022: \u00222025-01-01\u0022,\n  \u0022LockApiKeyToOrganizationUnit\u0022: true,\n  \u0022OrganizationUnitID\u0022: 123,\n  \u0022RequestPermanentApiKey\u0022: true,\n  \u0022Strict\u0022: true,\n  \u0022UserID\u0022: 123\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/CreateApiKey",
+      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022AllowedIpRanges\u0022: [\n    \u0022string\u0022\n  ],\n  \u0022Description\u0022: \u0022string\u0022,\n  \u0022EmailAddress\u0022: \u0022string\u0022,\n  \u0022ExpirationDate\u0022: \u00222025-01-01\u0022,\n  \u0022LockApiKeyToOrganizationUnit\u0022: true,\n  \u0022OrganizationUnitID\u0022: 123,\n  \u0022RequestPermanentApiKey\u0022: true,\n  \u0022RestrictToCurrentIpAddress\u0022: true,\n  \u0022Strict\u0022: true,\n  \u0022UserID\u0022: 123\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/CreateApiKey",
       "syntax": "bash"
     }
   ],
@@ -72,6 +72,15 @@
   "response_type_id": "C",
   "types": {
     "B": [
+      {
+        "name": "AllowedIpRanges",
+        "deprecation_notice": null,
+        "description": "IP addresses or CIDR ranges (e.g. \u0060203.0.113.7\u0060 or \u0060203.0.113.0/24\u0060) the key may be used from. Unrestricted when omitted or empty.",
+        "type": "array[string] | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
       {
         "name": "Description",
         "deprecation_notice": null,
@@ -121,6 +130,15 @@
         "name": "RequestPermanentApiKey",
         "deprecation_notice": null,
         "description": "Set as \u0060true\u0060 to request a permanent key (not allowed for non-API users!)",
+        "type": "boolean",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "RestrictToCurrentIpAddress",
+        "deprecation_notice": null,
+        "description": "Set as \u0060true\u0060 to only allow using the key from the IP address this request is made from. Shortcut for, and overrides, \u0060AllowedIpRanges\u0060.",
         "type": "boolean",
         "required": false,
         "properties_id": null,
