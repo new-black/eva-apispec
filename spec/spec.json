@@ -78898,6 +78898,34 @@
         }
       }
     },
+    "EVA.Core.DataModels.OrderLinePlacementStatuses": {
+      "typename": "OrderLinePlacementStatuses",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "None": {
+          "extends": []
+        },
+        "Offer": {
+          "value": 16,
+          "extends": []
+        },
+        "Placed": {
+          "value": 4,
+          "extends": []
+        },
+        "Scheduled": {
+          "value": 3,
+          "extends": []
+        }
+      }
+    },
     "EVA.Core.DataModels.OrderLineTypes": {
       "typename": "OrderLineTypes",
       "assembly": "EVA.Core",
@@ -263672,7 +263700,7 @@
     "EVA.Core.Orders.ChangeOrderLinesToDelivery": {
       "typename": "ChangeOrderLinesToDelivery",
       "assembly": "EVA.Core",
-      "description": "Update some OrderLines to a state so that they can be delivered to the ShippingAddress on the order\n\nWhen no OrderLineIDs are provided all eligable lines in the Order are updated",
+      "description": "Update some OrderLines to a state so that they can be delivered to the ShippingAddress on the order\n\nWhen no OrderLineIDs are provided all eligable lines in the Order are updated\n\nLines that are already placed can no longer be changed to delivery, the call fails with `OrderLine:CannotChangePlacedLineActionType` when one of the lines to change is placed. Placed lines that already are delivery lines can still be passed.",
       "usage": {
         "request": true
       },
@@ -263722,7 +263750,7 @@
     "EVA.Core.Orders.ChangeOrderLinesToPickup": {
       "typename": "ChangeOrderLinesToPickup",
       "assembly": "EVA.Core",
-      "description": "Update some OrderLines to a state so that they can be pickup up in a store by the customer attached to the order\n\nIf no PickupOrganizationUnit was chosen yet, it should be provided in the `PickupOrganizationUnitID` property.\n\nWhen no OrderLineIDs are provided all eligable lines in the Order are updated",
+      "description": "Update some OrderLines to a state so that they can be pickup up in a store by the customer attached to the order\n\nIf no PickupOrganizationUnit was chosen yet, it should be provided in the `PickupOrganizationUnitID` property.\n\nWhen no OrderLineIDs are provided all eligable lines in the Order are updated\n\nLines that are already placed can no longer be changed to pickup, the call fails with `OrderLine:CannotChangePlacedLineActionType` when one of the lines to change is placed. Placed lines that already are pickup lines can still be passed.",
       "usage": {
         "request": true
       },
@@ -272237,6 +272265,7 @@
         "EVA.Core.Orders.Dto.OrderLineDiscount",
         "EVA.Core.Orders.Dto.OrderLineLoyaltyMutation",
         "EVA.Core.DataModels.OrderLineHoldStatus",
+        "EVA.Core.DataModels.OrderLinePlacementStatuses",
         "EVA.Core.Orders.Dto.ProductSubscriptionDto"
       ],
       "properties": {
@@ -272712,6 +272741,14 @@
             "supportsCustomID": true,
             "isEvaID": true
           },
+          "allowedValues": []
+        },
+        "PlacementStatus": {
+          "type": {
+            "ref": "EVA.Core.DataModels.OrderLinePlacementStatuses",
+            "args": []
+          },
+          "description": "The placement status of this orderline. `Placed` lines can no longer be changed to pickup or delivery through `ChangeOrderLinesToPickup` and `ChangeOrderLinesToDelivery`.",
           "allowedValues": []
         },
         "PreSaleDate": {
@@ -492813,6 +492850,27 @@
             "nullable": true
           },
           "name": "Error"
+        }
+      ]
+    },
+    {
+      "name": "OrderLine:CannotChangePlacedLineActionType",
+      "message": "OrderLine {0} is already placed and can no longer be changed to {1}.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "name": "OrderLineID"
+        },
+        {
+          "type": {
+            "ref": "EVA.Core.Enumerations.LineActionTypes",
+            "args": []
+          },
+          "name": "LineActionType"
         }
       ]
     },
