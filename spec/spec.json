@@ -360721,6 +360721,15 @@
           "description": "The cost price calculation method of the OrganizationUnit. When `Fifo`, `UnitCost` and `TotalUnitCost` do not reflect the ProductCostPriceLedger, use `ListProductCostPriceLedger` for the FIFO cost prices",
           "allowedValues": []
         },
+        "DelayedQuantityOnHand": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The delayed in-transit quantity: the part of this row's in-transit quantity that sits on shipments marked `Delayed`. The stock snapshot records it, so it is only read when a past `DateTime` is requested and only on the in-transit stock label; `null` when no snapshot recorded it, which includes every live read.",
+          "allowedValues": []
+        },
         "OrganizationUnitCurrencyID": {
           "type": {
             "ref": "string",
@@ -493591,6 +493600,28 @@
             "args": []
           },
           "name": "lineRegionID"
+        }
+      ]
+    },
+    {
+      "name": "Shipment:DeadlineOutOfRange",
+      "message": "Cannot compute the shipment deadline: setting `{0}` with value {1} days puts the deadline outside the supported date range.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "name": "settingKey"
+        },
+        {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "name": "days"
         }
       ]
     },
