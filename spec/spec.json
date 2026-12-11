@@ -49107,7 +49107,7 @@
             "ref": "bool",
             "args": []
           },
-          "description": "Disables strict security enforcement on id_tokens for this provider (a short maximum token age and one-time use). Strict security is enforced by default.\n\nOnly set this for legacy integrations that rely on reusable or long-lived id_tokens.",
+          "description": "Reserved to opt this provider out of security features while they are in beta. Currently none are, so it has no effect.",
           "allowedValues": []
         },
         "DisallowOtherMethods": {
@@ -49139,6 +49139,15 @@
             "nullable": true
           },
           "description": "The (email) domains this provider is scoped to.\n\nWhen set, the provider may only create/resolve accounts whose email is within these domains, the domains are reserved so no other provider may claim them, and accounts in these\ndomains are forced to be single-sign-on only (no password).",
+          "allowedValues": []
+        },
+        "EmailVerifiedClaim": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The id_token claim that tells the `email` claim is verified, for identity providers that use their own claim for it. Its value must be `true` or `1`.\nWhen not set, `email_verified` and Entra's `xms_edov` are used.",
           "allowedValues": []
         },
         "Enabled": {
@@ -49178,6 +49187,15 @@
             "args": [],
             "nullable": true
           },
+          "allowedValues": []
+        },
+        "MaxTokenAgeSeconds": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The maximum age in seconds of an id_token, counted from its `iat` claim, regardless of its own expiry. An id_token without `iat` is refused.\n\nWhen not set, 900 is used. Raise it for clients that present older id_tokens, such as a Google Identity Platform client that reuses its id_token for up to an\nhour. Must be between 300 and 86400.",
           "allowedValues": []
         },
         "Name": {
@@ -49232,6 +49250,24 @@
             "supportsSystemID": true,
             "isEvaID": true
           },
+          "allowedValues": []
+        },
+        "TokenReuseGraceSeconds": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Number of seconds during which an id_token that was already used may be used again from the same IP address, for clients that resend their id_token\n(a double submit, a retry, or continuing a login that needed an organization unit). Outside this period, or from another IP address, an id_token is\naccepted only once.\n\nWhen not set, 60 is used. Set 0 to accept every id_token only once. Must be between 0 and 86400.",
+          "allowedValues": []
+        },
+        "UnverifiedEmailGraceDays": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "An existing account that is not bound to a single sign-on provider yet is only linked on its email address when the id_token verifies that address\n(see EmailVerifiedClaim), or when the account was created less than this many days ago. The grace lets customers and employees that were pushed through\nPushUser log in for the first time through an identity provider that does not verify email addresses.\n\nWhen not set, 30 is used. Must be between 0 and 100000. Set 0 to always require a verified email address. Any account younger than this can be taken over by whoever gets the identity provider\nto issue an id_token with its email address. Every link under the grace is logged as \"Allowed OpenID login … under UnverifiedEmailGraceDays\".",
           "allowedValues": []
         },
         "UsernameClaim": {
@@ -49529,6 +49565,14 @@
           },
           "allowedValues": []
         },
+        "EmailVerifiedClaim": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
         "Enabled": {
           "type": {
             "ref": "bool",
@@ -49585,6 +49629,14 @@
         "LastNameClaim": {
           "type": {
             "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "MaxTokenAgeSeconds": {
+          "type": {
+            "ref": "int32",
             "args": [],
             "nullable": true
           },
@@ -49650,6 +49702,22 @@
             "supportsCustomID": true,
             "supportsSystemID": true,
             "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "TokenReuseGraceSeconds": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "UnverifiedEmailGraceDays": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
           },
           "allowedValues": []
         },
@@ -49868,6 +49936,14 @@
           },
           "allowedValues": []
         },
+        "EmailVerifiedClaim": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
         "Enabled": {
           "type": {
             "ref": "bool",
@@ -49924,6 +50000,14 @@
         "LastNameClaim": {
           "type": {
             "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "MaxTokenAgeSeconds": {
+          "type": {
+            "ref": "int32",
             "args": [],
             "nullable": true
           },
@@ -49990,6 +50074,22 @@
             "supportsCustomID": true,
             "supportsSystemID": true,
             "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "TokenReuseGraceSeconds": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "UnverifiedEmailGraceDays": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
           },
           "allowedValues": []
         },
@@ -50130,7 +50230,7 @@
             "ref": "bool",
             "args": []
           },
-          "description": "Disables strict security enforcement on id_tokens for this provider (a short maximum token age and one-time use). Strict security is enforced by default.\n\nOnly set this for legacy integrations that rely on reusable or long-lived id_tokens.",
+          "description": "Reserved to opt this provider out of security features while they are in beta. Currently none are, so it has no effect.",
           "skippable": true,
           "required": {
             "current": true
@@ -50177,6 +50277,16 @@
             "nullable": true
           },
           "description": "The (email) domains this provider is scoped to.\n\nWhen set, the provider may only create/resolve accounts whose email is within these domains, the domains are reserved so no other provider may claim them, and accounts in these\ndomains are forced to be single-sign-on only (no password).",
+          "skippable": true,
+          "allowedValues": []
+        },
+        "EmailVerifiedClaim": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The id_token claim that tells the `email` claim is verified, for identity providers that use their own claim for it. Its value must be `true` or `1`.\nWhen not set, `email_verified` and Entra's `xms_edov` are used.",
           "skippable": true,
           "allowedValues": []
         },
@@ -50247,6 +50357,16 @@
           "skippable": true,
           "allowedValues": []
         },
+        "MaxTokenAgeSeconds": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The maximum age in seconds of an id_token, counted from its `iat` claim, regardless of its own expiry. An id_token without `iat` is refused.\n\nWhen not set, 900 is used. Raise it for clients that present older id_tokens, such as a Google Identity Platform client that reuses its id_token for up to an\nhour. Must be between 300 and 86400.",
+          "skippable": true,
+          "allowedValues": []
+        },
         "Name": {
           "type": {
             "ref": "string",
@@ -50304,6 +50424,26 @@
             "supportsSystemID": true,
             "isEvaID": true
           },
+          "allowedValues": []
+        },
+        "TokenReuseGraceSeconds": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Number of seconds during which an id_token that was already used may be used again from the same IP address, for clients that resend their id_token\n(a double submit, a retry, or continuing a login that needed an organization unit). Outside this period, or from another IP address, an id_token is\naccepted only once.\n\nWhen not set, 60 is used. Set 0 to accept every id_token only once. Must be between 0 and 86400.",
+          "skippable": true,
+          "allowedValues": []
+        },
+        "UnverifiedEmailGraceDays": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "An existing account that is not bound to a single sign-on provider yet is only linked on its email address when the id_token verifies that address\n(see EmailVerifiedClaim), or when the account was created less than this many days ago. The grace lets customers and employees that were pushed through\nPushUser log in for the first time through an identity provider that does not verify email addresses.\n\nWhen not set, 30 is used. Must be between 0 and 100000. Set 0 to always require a verified email address. Any account younger than this can be taken over by whoever gets the identity provider\nto issue an id_token with its email address. Every link under the grace is logged as \"Allowed OpenID login … under UnverifiedEmailGraceDays\".",
+          "skippable": true,
           "allowedValues": []
         },
         "UsernameClaim": {
@@ -514544,6 +514684,24 @@
     {
       "name": "OpenIDProviderServices:InvalidRoleExpirationDays",
       "message": "The role expiration must be between 1 and 365 days.",
+      "module": "EVA.Authentication.OpenID",
+      "arguments": []
+    },
+    {
+      "name": "OpenIDProviderServices:InvalidUnverifiedEmailGraceDays",
+      "message": "The unverified email grace must be between 0 and 100000 days.",
+      "module": "EVA.Authentication.OpenID",
+      "arguments": []
+    },
+    {
+      "name": "OpenIDProviderServices:InvalidTokenReuseGraceSeconds",
+      "message": "The token reuse grace must be between 0 and 86400 seconds.",
+      "module": "EVA.Authentication.OpenID",
+      "arguments": []
+    },
+    {
+      "name": "OpenIDProviderServices:InvalidMaxTokenAgeSeconds",
+      "message": "The maximum token age must be between 300 and 86400 seconds.",
       "module": "EVA.Authentication.OpenID",
       "arguments": []
     },
