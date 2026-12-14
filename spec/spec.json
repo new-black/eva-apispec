@@ -205918,6 +205918,7 @@
             "PartialShipment",
             "Peppol",
             "PickupPoint",
+            "PrepareBackOfHouse",
             "ProductSearchTemplate",
             "QuickBuy",
             "Remark",
@@ -208731,6 +208732,7 @@
             "PartialShipment",
             "Peppol",
             "PickupPoint",
+            "PrepareBackOfHouse",
             "ProductSearchTemplate",
             "QuickBuy",
             "Remark",
@@ -264768,6 +264770,7 @@
             "PartialShipment",
             "Peppol",
             "PickupPoint",
+            "PrepareBackOfHouse",
             "ProductSearchTemplate",
             "QuickBuy",
             "Remark",
@@ -265390,6 +265393,26 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Orders.CheckoutOptions.Options.PrepareBackOfHouseOptionValueData": {
+      "typename": "PrepareBackOfHouseOptionValueData",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "Enabled": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Orders.CheckoutOptions.Options.ProductSearchTemplateOptionConfig": {
       "typename": "ProductSearchTemplateOptionConfig",
       "assembly": "EVA.Core",
@@ -265753,6 +265776,7 @@
         "EVA.Core.Orders.CheckoutOptions.Options.FiscalRemarkOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.LotteryNumberOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.PeppolOptionValue",
+        "EVA.Core.Orders.CheckoutOptions.Options.PrepareBackOfHouseOptionValueData",
         "EVA.Core.Orders.CheckoutOptions.Options.RemarkOptionValueData",
         "EVA.Core.Orders.CheckoutOptions.Options.RequestedDateOptionValueData",
         "EVA.Core.Orders.CheckoutOptions.Options.SingleUseCompanyOptionValueData",
@@ -265850,6 +265874,7 @@
             "PartialShipment",
             "Peppol",
             "PickupPoint",
+            "PrepareBackOfHouse",
             "ProductSearchTemplate",
             "QuickBuy",
             "Remark",
@@ -265948,6 +265973,11 @@
               },
               {
                 "ref": "EVA.Core.Orders.CheckoutOptions.Options.PeppolOptionValue",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Orders.CheckoutOptions.Options.PrepareBackOfHouseOptionValueData",
                 "args": [],
                 "nullable": true
               },
@@ -297625,6 +297655,7 @@
         "EVA.Core.Orders.CheckoutOptions.Options.FiscalRemarkOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.LotteryNumberOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.PeppolOptionValue",
+        "EVA.Core.Orders.CheckoutOptions.Options.PrepareBackOfHouseOptionValueData",
         "EVA.Core.Orders.CheckoutOptions.Options.RemarkOptionValueData",
         "EVA.Core.Orders.CheckoutOptions.Options.RequestedDateOptionValueData",
         "EVA.Core.Orders.CheckoutOptions.Options.SingleUseCompanyOptionValueData",
@@ -297704,6 +297735,11 @@
               },
               {
                 "ref": "EVA.Core.Orders.CheckoutOptions.Options.PeppolOptionValue",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Orders.CheckoutOptions.Options.PrepareBackOfHouseOptionValueData",
                 "args": [],
                 "nullable": true
               },
@@ -503592,6 +503628,40 @@
       ]
     },
     {
+      "name": "Orders:PickupOrganizationUnitMustBeShop",
+      "message": "The current PickupOrganizationUnit of Order {0} is not a shop or a webshop ({1}).",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "name": "OrderID"
+        },
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "name": "OrganizationUnitID"
+        }
+      ]
+    },
+    {
+      "name": "Orders:PickupOrganizationUnitRequired",
+      "message": "Order {0} has no PickupOrganizationUnit yet, provide `PickupOrganizationUnitID`.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
       "name": "OrderOrganizationUnits:InvalidOrganizationUnit",
       "message": "SoldToOrganizationUnitID cannot be the same as the SoldFromOrganizationUnitID",
       "module": "EVA.Core",
@@ -504766,6 +504836,19 @@
       "message": "This checkout option is not available on a Watchtower",
       "module": "EVA.Core",
       "arguments": []
+    },
+    {
+      "name": "CheckoutOptions:PrepareBackOfHouseNotAvailable",
+      "message": "Order {0} cannot be prepared in the back of house of the current store",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
     },
     {
       "name": "AddressBook:DuplicateBackendID",
@@ -509565,40 +509648,6 @@
             "ref": "string",
             "args": [],
             "nullable": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "Orders:PickupOrganizationUnitMustBeShop",
-      "message": "The current PickupOrganizationUnit of Order {0} is not a shop or a webshop ({1}).",
-      "module": "EVA.Core",
-      "arguments": [
-        {
-          "type": {
-            "ref": "id",
-            "args": []
-          },
-          "name": "OrderID"
-        },
-        {
-          "type": {
-            "ref": "id",
-            "args": []
-          },
-          "name": "OrganizationUnitID"
-        }
-      ]
-    },
-    {
-      "name": "Orders:PickupOrganizationUnitRequired",
-      "message": "Order {0} has no PickupOrganizationUnit yet, provide `PickupOrganizationUnitID`.",
-      "module": "EVA.Core",
-      "arguments": [
-        {
-          "type": {
-            "ref": "id",
-            "args": []
           }
         }
       ]
