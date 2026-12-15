@@ -18471,6 +18471,23 @@
       }
     },
     {
+      "name": "GetInfrastructureNetwork",
+      "assembly": "EVA.Core.LiveGuard",
+      "path": "/message/GetInfrastructureNetwork",
+      "method": "POST",
+      "requestType": "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetwork",
+      "responseType": "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "InfrastructureNetwork",
+            "scope": 8
+          }
+        ]
+      }
+    },
+    {
       "name": "GetInitialCycleCountLabel",
       "assembly": "EVA.Core",
       "path": "/message/GetInitialCycleCountLabel",
@@ -27046,6 +27063,23 @@
           {
             "types": 2049,
             "functionality": "GiftCardConfigurations",
+            "scope": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListInfrastructureNetworks",
+      "assembly": "EVA.Core.LiveGuard",
+      "path": "/message/ListInfrastructureNetworks",
+      "method": "POST",
+      "requestType": "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworks",
+      "responseType": "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "InfrastructureNetwork",
             "scope": 8
           }
         ]
@@ -132599,6 +132633,102 @@
         }
       }
     },
+    "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceSource": {
+      "typename": "WatchtowerNetworkDeviceSource",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "Discovered": {
+          "extends": []
+        },
+        "Preconfigured": {
+          "value": 1,
+          "extends": []
+        }
+      }
+    },
+    "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceStatus": {
+      "typename": "WatchtowerNetworkDeviceStatus",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "Offline": {
+          "value": 2,
+          "extends": []
+        },
+        "Online": {
+          "value": 1,
+          "extends": []
+        },
+        "Unknown": {
+          "extends": []
+        }
+      }
+    },
+    "EVA.Core.LiveGuard.Network.WatchtowerNetworkNodeKind": {
+      "typename": "WatchtowerNetworkNodeKind",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "Device": {
+          "value": 3,
+          "extends": []
+        },
+        "Gateway": {
+          "value": 1,
+          "extends": []
+        },
+        "Internet": {
+          "extends": []
+        },
+        "Watchtower": {
+          "value": 2,
+          "extends": []
+        }
+      }
+    },
+    "EVA.Core.LiveGuard.Network.WatchtowerNetworkScanMode": {
+      "typename": "WatchtowerNetworkScanMode",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "Complete": {
+          "value": 1,
+          "extends": [],
+          "description": "The complete subnet is scanned, so devices that are not configured in EVA show up as well."
+        },
+        "EvaDevicesOnly": {
+          "extends": [],
+          "description": "Only the devices that are configured in EVA are checked."
+        }
+      }
+    },
     "EVA.Core.LiveGuard.Services.Frontend.LiveGuardGetCloudToken": {
       "typename": "LiveGuardGetCloudToken",
       "assembly": "EVA.Core.LiveGuard",
@@ -132881,6 +133011,583 @@
         }
       },
       "enumValues": {}
+    },
+    "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetwork": {
+      "typename": "GetInfrastructureNetwork",
+      "assembly": "EVA.Core.LiveGuard",
+      "description": "Get the network infrastructure of a store as scanned by its Watchtower, combined with the devices that are\nconfigured in EVA. The nodes form a tree: every node refers to its parent with ParentKey (Internet, then the\ngateway, the Watchtower and the devices). Devices configured in EVA that the scan has no data for are returned with\nstatus Unknown.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1",
+        "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceStatus",
+        "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceSource"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Source": {
+          "type": {
+            "ref": "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceSource",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Only return the devices from this source.",
+          "allowedValues": []
+        },
+        "Status": {
+          "type": {
+            "ref": "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceStatus",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Only return the devices with this status. The internet, the gateway and the Watchtower are always returned so the tree stays intact.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse": {
+      "typename": "GetInfrastructureNetworkResponse",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.LiveGuard.Network.WatchtowerNetworkScanMode",
+        "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse+InternetInfo",
+        "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse+NodeInfo"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "ConfiguredScanMode": {
+          "type": {
+            "ref": "EVA.Core.LiveGuard.Network.WatchtowerNetworkScanMode",
+            "args": []
+          },
+          "description": "The scan mode the setting of the store asks for. It differs from ScanMode until the Watchtower has applied it.",
+          "allowedValues": []
+        },
+        "DevicesOnline": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "description": "Devices that are online, of all devices in the overview, regardless of the filters.",
+          "allowedValues": []
+        },
+        "DevicesTotal": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "GeneratedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "When the Watchtower finished the scan this overview is based on.",
+          "allowedValues": []
+        },
+        "HasWatchtower": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "Internet": {
+          "type": {
+            "ref": "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse+InternetInfo",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Nodes": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse+NodeInfo",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ScanMode": {
+          "type": {
+            "ref": "EVA.Core.LiveGuard.Network.WatchtowerNetworkScanMode",
+            "args": [],
+            "nullable": true
+          },
+          "description": "What the Watchtower scanned: only the devices configured in EVA, or the complete subnet. Null when there is no scan yet.",
+          "allowedValues": []
+        },
+        "Score": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Truncated": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "True when the Watchtower cut the device list to stay within the size limit, so devices may be missing.",
+          "allowedValues": []
+        },
+        "UpdatedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "When this overview was last updated.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse+InternetInfo": {
+      "typename": "InternetInfo",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "Connected": {
+          "type": {
+            "ref": "bool",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Whether the internet (WAN) is reachable from the store. Null when unknown.",
+          "allowedValues": []
+        },
+        "DnsResolves": {
+          "type": {
+            "ref": "bool",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "LatencyMs": {
+          "type": {
+            "ref": "float64",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse"
+    },
+    "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse+NodeInfo": {
+      "typename": "NodeInfo",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.LiveGuard.Network.WatchtowerNetworkNodeKind",
+        "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceSource",
+        "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceStatus"
+      ],
+      "properties": {
+        "DeviceID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "Device",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "DeviceType": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "IP": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Key": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Unique within this response, referenced by ParentKey.",
+          "allowedValues": []
+        },
+        "Kind": {
+          "type": {
+            "ref": "EVA.Core.LiveGuard.Network.WatchtowerNetworkNodeKind",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "LastSeen": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "MAC": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Name": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The EVA name of the device, otherwise the name it broadcasts.",
+          "allowedValues": []
+        },
+        "ParentKey": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Source": {
+          "type": {
+            "ref": "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceSource",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "StationID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "Station",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Status": {
+          "type": {
+            "ref": "EVA.Core.LiveGuard.Network.WatchtowerNetworkDeviceStatus",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "Vendor": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.LiveGuard.Services.Infrastructure.GetInfrastructureNetworkResponse"
+    },
+    "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworks": {
+      "typename": "ListInfrastructureNetworks",
+      "assembly": "EVA.Core.LiveGuard",
+      "description": "List the stores with the state of their network infrastructure, as scanned by the Watchtower of the store. By default\nonly stores that have a Watchtower are returned.\n\nSorting is supported on the following properties:\n- OrganizationUnitName\n- OrganizationUnitBackendID\n- Score\n- DevicesOnline\n- DevicesTotal\n- UpdatedAt",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksFilter",
+        "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksResponse",
+        "EVA.Core.FilteredPagedResultRequest`2"
+      ],
+      "extends": {
+        "ref": "EVA.Core.FilteredPagedResultRequest`2",
+        "args": [
+          {
+            "ref": "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksFilter",
+            "args": [],
+            "nullable": true
+          },
+          {
+            "ref": "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksFilter": {
+      "typename": "ListInfrastructureNetworksFilter",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "IncludeChildOrganizationUnits": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Also return the stores below the given organization unit.",
+          "allowedValues": []
+        },
+        "IncludeStoresWithoutWatchtower": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Also return stores that have no Watchtower. Their devices are all Unknown and they have no score.",
+          "allowedValues": []
+        },
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ScoreFrom": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ScoreTo": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksResponse": {
+      "typename": "ListInfrastructureNetworksResponse",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksResponse+Store",
+        "EVA.Core.PagedResultResponse`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.PagedResultResponse`1",
+        "args": [
+          {
+            "ref": "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksResponse+Store",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksResponse+Store": {
+      "typename": "Store",
+      "assembly": "EVA.Core.LiveGuard",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "DevicesOnline": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "description": "Devices that are online, of all devices in the overview.",
+          "allowedValues": []
+        },
+        "DevicesTotal": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "GeneratedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "When the Watchtower finished the scan this overview is based on.",
+          "allowedValues": []
+        },
+        "HasWatchtower": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether the store has a Watchtower. When it has not, the detail of the store has nothing to scan.",
+          "allowedValues": []
+        },
+        "InternetConnected": {
+          "type": {
+            "ref": "bool",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitBackendID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "isExternalID": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Score": {
+          "type": {
+            "ref": "int32",
+            "args": [],
+            "nullable": true
+          },
+          "description": "0 to 100: the share of the devices configured in EVA that are online. Null when there is no data for any of them.",
+          "allowedValues": []
+        },
+        "UpdatedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "When this overview was last updated.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.LiveGuard.Services.Infrastructure.ListInfrastructureNetworksResponse"
     },
     "EVA.Core.LiveGuard.Services.Management.ABMConnectionStatus": {
       "typename": "ABMConnectionStatus",
@@ -135183,6 +135890,15 @@
             ],
             "nullable": true
           },
+          "allowedValues": []
+        },
+        "NetworkScan": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The network scan of the watchtower: a JSON document serialized to a string (contract v1).\nEVA stores it to show the network infrastructure of the store; it is not forwarded to The Eye. Every push must be a\ncomplete scan, not a delta. Maximum size: 256 KiB measured as the UTF-8 byte count of the decoded string.\nMissing, null, empty and whitespace-only values mean no scan and are ignored.",
           "allowedValues": []
         },
         "OSVersion": {
@@ -507932,6 +508648,12 @@
     {
       "name": "LiveGuardPushMetrics:RawTooLarge",
       "message": "Raw exceeds the maximum size of 262144 UTF-8 bytes.",
+      "module": "EVA.Core.LiveGuard",
+      "arguments": []
+    },
+    {
+      "name": "LiveGuardPushMetrics:NetworkScanTooLarge",
+      "message": "NetworkScan exceeds the maximum size of 262144 UTF-8 bytes.",
       "module": "EVA.Core.LiveGuard",
       "arguments": []
     },
