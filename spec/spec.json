@@ -1120,6 +1120,24 @@
       }
     },
     {
+      "name": "ApproveStockMutationRequest",
+      "assembly": "EVA.Core",
+      "path": "/message/ApproveStockMutationRequest",
+      "method": "POST",
+      "requestType": "EVA.Core.Stock.StockMutationRequests.ApproveStockMutationRequest",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "StockMutationRequest",
+            "scope": 31
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "ApproveWorkedHours",
       "assembly": "EVA.Workforce",
       "path": "/message/ApproveWorkedHours",
@@ -7342,6 +7360,24 @@
       }
     },
     {
+      "name": "CreateStockMutationRequest",
+      "assembly": "EVA.Core",
+      "path": "/message/CreateStockMutationRequest",
+      "method": "POST",
+      "requestType": "EVA.Core.Stock.StockMutationRequests.CreateStockMutationRequest",
+      "responseType": "EVA.Core.Stock.StockMutationRequests.CreateStockMutationRequestResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "StockMutationRequest",
+            "scope": 1
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "CreateStockMutations",
       "assembly": "EVA.Core",
       "path": "/message/CreateStockMutations",
@@ -11711,6 +11747,24 @@
       }
     },
     {
+      "name": "DeleteStockMutationRequest",
+      "assembly": "EVA.Core",
+      "path": "/message/DeleteStockMutationRequest",
+      "method": "POST",
+      "requestType": "EVA.Core.Stock.StockMutationRequests.DeleteStockMutationRequest",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "StockMutationRequest",
+            "scope": 4
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "DeleteStockNotification",
       "assembly": "EVA.Core",
       "path": "/message/DeleteStockNotification",
@@ -13896,6 +13950,24 @@
           {
             "types": 2049,
             "functionality": "Replenishments",
+            "scope": 2
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
+      "name": "EditStockMutationRequest",
+      "assembly": "EVA.Core",
+      "path": "/message/EditStockMutationRequest",
+      "method": "POST",
+      "requestType": "EVA.Core.Stock.StockMutationRequests.EditStockMutationRequest",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "StockMutationRequest",
             "scope": 2
           }
         ],
@@ -22966,6 +23038,23 @@
       }
     },
     {
+      "name": "GetStockMutationRequestByID",
+      "assembly": "EVA.Core",
+      "path": "/message/GetStockMutationRequestByID",
+      "method": "POST",
+      "requestType": "EVA.Core.Stock.StockMutationRequests.GetStockMutationRequestByID",
+      "responseType": "EVA.Core.Stock.StockMutationRequests.GetStockMutationRequestByIDResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "StockMutationRequest",
+            "scope": 8
+          }
+        ]
+      }
+    },
+    {
       "name": "GetStockNotification",
       "assembly": "EVA.Core",
       "path": "/message/GetStockNotification",
@@ -30081,6 +30170,23 @@
       }
     },
     {
+      "name": "ListStockMutationRequests",
+      "assembly": "EVA.Core",
+      "path": "/message/ListStockMutationRequests",
+      "method": "POST",
+      "requestType": "EVA.Core.Stock.StockMutationRequests.ListStockMutationRequests",
+      "responseType": "EVA.Core.Stock.StockMutationRequests.ListStockMutationRequestsResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "StockMutationRequest",
+            "scope": 8
+          }
+        ]
+      }
+    },
+    {
       "name": "ListStockMutations",
       "assembly": "EVA.Core",
       "path": "/message/ListStockMutations",
@@ -34078,6 +34184,24 @@
             "types": 2049,
             "functionality": "UserBoughtProducts",
             "scope": 1
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
+      "name": "RejectStockMutationRequest",
+      "assembly": "EVA.Core",
+      "path": "/message/RejectStockMutationRequest",
+      "method": "POST",
+      "requestType": "EVA.Core.Stock.StockMutationRequests.RejectStockMutationRequest",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "StockMutationRequest",
+            "scope": 31
           }
         ],
         "agentApprovalRequired": true
@@ -305329,7 +305453,7 @@
     "EVA.Core.OrganizationUnits.ListOrganizationUnitSummaries": {
       "typename": "ListOrganizationUnitSummaries",
       "assembly": "EVA.Core",
-      "description": "Returns summaries of a list of organizationunits. Since this service is publicly available, this will return minimal information (aka a summary) about the OUs.",
+      "description": "Returns summaries of a list of organizationunits. Since this service is publicly available, this will return minimal information (aka a summary) about the OUs.\n\nThe custom fields of an organization unit are returned in `CustomFieldValuesWithOptions`, but only the fields that are visible to the current user type.\nA custom field without a `VisibleByUserTypes` setting stays internal (visible to employees only). To show a field to guests, set `VisibleByUserTypes` on the organization unit set.",
       "usage": {
         "request": true
       },
@@ -305394,7 +305518,8 @@
       },
       "typeArguments": [],
       "typeDependencies": [
-        "EVA.Core.Addresses.AddressDto"
+        "EVA.Core.Addresses.AddressDto",
+        "EVA.Core.DataModels.CustomFieldValueWithOptions"
       ],
       "properties": {
         "Address": {
@@ -305439,6 +305564,29 @@
           },
           "datamodel": {
             "name": "Currency",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "CustomFieldValuesWithOptions": {
+          "type": {
+            "ref": "map",
+            "args": [
+              {
+                "ref": "id",
+                "args": []
+              },
+              {
+                "ref": "EVA.Core.DataModels.CustomFieldValueWithOptions",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "CustomField",
+            "supportsCustomID": true,
             "isEvaID": true
           },
           "allowedValues": []
@@ -378990,6 +379138,12 @@
             "ref": "int32",
             "args": []
           },
+          "minValue": {
+            "current": -10000000
+          },
+          "maxValue": {
+            "current": 10000000
+          },
           "allowedValues": []
         },
         "Remark": {
@@ -383319,6 +383473,14 @@
           },
           "allowedValues": []
         },
+        "IsSystem": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether this stock label is system-managed and cannot be configured through the stock label settings.",
+          "allowedValues": []
+        },
         "Name": {
           "type": {
             "ref": "string",
@@ -385413,7 +385575,7 @@
     "EVA.Core.Stock.SetStockLabelSettings": {
       "typename": "SetStockLabelSettings",
       "assembly": "EVA.Core",
-      "description": "Change the settings for a specific OU/StockLabel combination. Use a value of null to make it inherit from it’s parent.",
+      "description": "Change the settings for a specific OU/StockLabel combination. Use a value of null to make it inherit from it’s parent. The system 'Under review' label cannot be enabled.",
       "usage": {
         "request": true
       },
@@ -385537,6 +385699,855 @@
             "name": "StockLabel",
             "supportsCustomID": true,
             "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.ApproveStockMutationRequest": {
+      "typename": "ApproveStockMutationRequest",
+      "assembly": "EVA.Core",
+      "description": "Approve a pending stock mutation request and apply all of its lines in one transaction.\n\nA decrease consumes the quantity that was held in the system `UnderReview` stock label. An increase is added to the line's stock label. For a non-FIFO organization unit, a decrease is valued at the unit cost determined at approval time; for a FIFO organization unit, the held FIFO layers determine the cost. An increase uses its `CostPrice` override when present, otherwise the same valuation as a direct `AdjustStock`.\n\nApproval is all-or-nothing: an unexpected failure rolls back every line and leaves the request `Pending`. The request becomes `Approved` and cannot be changed afterwards.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequest",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.CreateStockMutationRequest": {
+      "typename": "CreateStockMutationRequest",
+      "assembly": "EVA.Core",
+      "description": "Create a stock mutation request for one organization unit.\n\nA line with a negative `Quantity` is a decrease: the quantity is moved to the system `UnderReview` stock label immediately, so it can no longer be sold. A line with a positive `Quantity` is an increase and has no stock effect until the request is approved.\n\nThe optional `CostPrice` overrides the unit cost for an increase on a non-FIFO organization unit. It is not allowed on a decrease.\n\nThe request can be created without lines and completed later through `EditStockMutationRequest`.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1",
+        "EVA.Core.Stock.StockMutationRequests.StockMutationRequestLineInput"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Stock.StockMutationRequests.CreateStockMutationRequestResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "Lines": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Stock.StockMutationRequests.StockMutationRequestLineInput",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "The ordered lines of the request. A request may start without lines and be completed through `EditStockMutationRequest`.",
+          "allowedValues": []
+        },
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The organization unit whose stock is being adjusted.",
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "An optional remark for the request as a whole.",
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.CreateStockMutationRequestResponse": {
+      "typename": "CreateStockMutationRequestResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequest",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.DeleteStockMutationRequest": {
+      "typename": "DeleteStockMutationRequest",
+      "assembly": "EVA.Core",
+      "description": "Delete a pending stock mutation request.\n\nEvery held quantity is moved from the system `UnderReview` stock label back to the line's original stock label, then the request is soft-deleted. A deleted request is hidden from `ListStockMutationRequests` and `GetStockMutationRequestByID`, but its lines remain for audit.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequest",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.EditStockMutationRequest": {
+      "typename": "EditStockMutationRequest",
+      "assembly": "EVA.Core",
+      "description": "Edit a pending stock mutation request.\n\nThe complete ordered line set is replaced: lines that are not in `Lines` are removed, new lines are added and existing lines are changed. The held quantities in the system `UnderReview` stock label are rebalanced to match the new line set in the same transaction.\n\nOnly a `Pending` request can be edited. The organization unit cannot be changed; create a new request instead.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse",
+        "EVA.Core.Stock.StockMutationRequests.StockMutationRequestLineInput"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequest",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Lines": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Stock.StockMutationRequests.StockMutationRequestLineInput",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "The complete ordered replacement line set.",
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The replacement remark for the request. Omit the property to leave the remark unchanged.",
+          "skippable": true,
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.GetStockMutationRequestByID": {
+      "typename": "GetStockMutationRequestByID",
+      "assembly": "EVA.Core",
+      "description": "Get a stock mutation request with all of its lines.\n\nReturns the request header (organization unit, status, remark, timestamps and approval/rejection information) and each line's product details, stock label, reason, signed quantity, serial number, remark, cost override and line number.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Stock.StockMutationRequests.GetStockMutationRequestByIDResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequest",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.GetStockMutationRequestByIDResponse": {
+      "typename": "GetStockMutationRequestByIDResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.StockMutationRequests.StockMutationRequestStatus",
+        "EVA.Core.Stock.StockMutationRequests.StockMutationRequestLineDto"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "ApprovedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ApprovedByID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "CreatedAt": {
+          "type": {
+            "ref": "date",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "CreatedByID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequest",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Lines": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Stock.StockMutationRequests.StockMutationRequestLineDto",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "RejectedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "RejectedByID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "RejectionRemark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Status": {
+          "type": {
+            "ref": "EVA.Core.StockMutationRequests.StockMutationRequestStatus",
+            "args": []
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.ListStockMutationRequests": {
+      "typename": "ListStockMutationRequests",
+      "assembly": "EVA.Core",
+      "description": "List stock mutation requests.\n\nReturns one row per request for all organization units the caller may view. Filters: status, organization unit or organization unit set, created date range, completed date range and creator. The default ordering is newest first.\n\nUse `GetStockMutationRequestByID` to retrieve the lines of a request.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.StockMutationRequests.ListStockMutationRequestsFilter",
+        "EVA.Core.Stock.StockMutationRequests.ListStockMutationRequestsResponse",
+        "EVA.Core.FilteredPagedResultRequest`2"
+      ],
+      "extends": {
+        "ref": "EVA.Core.FilteredPagedResultRequest`2",
+        "args": [
+          {
+            "ref": "EVA.Core.StockMutationRequests.ListStockMutationRequestsFilter",
+            "args": [],
+            "nullable": true
+          },
+          {
+            "ref": "EVA.Core.Stock.StockMutationRequests.ListStockMutationRequestsResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.ListStockMutationRequestsResponse": {
+      "typename": "ListStockMutationRequestsResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Stock.StockMutationRequests.StockMutationRequestSummaryDto",
+        "EVA.Core.PagedResultResponse`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.PagedResultResponse`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Stock.StockMutationRequests.StockMutationRequestSummaryDto",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.RejectStockMutationRequest": {
+      "typename": "RejectStockMutationRequest",
+      "assembly": "EVA.Core",
+      "description": "Reject a pending stock mutation request.\n\nEvery held quantity is moved from the system `UnderReview` stock label back to the line's original stock label. The request becomes `Rejected` and can no longer be changed. The line set remains available for audit.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequest",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "RejectionRemark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "An optional reason for rejecting the request.",
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.StockMutationRequestLineDto": {
+      "typename": "StockMutationRequestLineDto",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Framework.API.EnumDto"
+      ],
+      "properties": {
+        "CostPrice": {
+          "type": {
+            "ref": "float128",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequestLine",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "LineNumber": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "ProductBackendID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ProductCustomID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Quantity": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "Reason": {
+          "type": {
+            "ref": "EVA.Framework.API.EnumDto",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "SerialNumber": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "StockLabel": {
+          "type": {
+            "ref": "EVA.Framework.API.EnumDto",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.StockMutationRequestLineInput": {
+      "typename": "StockMutationRequestLineInput",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "CostPrice": {
+          "type": {
+            "ref": "float128",
+            "args": [],
+            "nullable": true
+          },
+          "description": "An optional unit cost override for an increase. It is not allowed on a decrease or in a FIFO organization unit.",
+          "allowedValues": []
+        },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The product to adjust.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Quantity": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "description": "A signed delta. A negative quantity decreases stock and is held until approval; a positive quantity increases stock only when the request is approved.",
+          "minValue": {
+            "current": -10000000
+          },
+          "maxValue": {
+            "current": 10000000
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "An optional remark for the resulting stock mutation.",
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        },
+        "SerialNumber": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The serial number for a ±1 line of a serial-number product.",
+          "allowedValues": []
+        },
+        "StockLabelID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The stock label the adjustment applies to. The label must be adjustable for the organization unit.",
+          "datamodel": {
+            "name": "StockLabel",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "StockMutationReasonID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The reason for the adjustment. It must be available for adjust.",
+          "datamodel": {
+            "name": "StockMutationReasons",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Stock.StockMutationRequests.StockMutationRequestSummaryDto": {
+      "typename": "StockMutationRequestSummaryDto",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.StockMutationRequests.StockMutationRequestStatus"
+      ],
+      "properties": {
+        "ApprovedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ApprovedByID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "CreatedAt": {
+          "type": {
+            "ref": "date",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "CreatedByID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "StockMutationRequest",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "LineCount": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "NetQuantity": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "RejectedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "RejectedByID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Status": {
+          "type": {
+            "ref": "EVA.Core.StockMutationRequests.StockMutationRequestStatus",
+            "args": []
           },
           "allowedValues": []
         }
@@ -386375,6 +387386,125 @@
       },
       "enumValues": {},
       "parent": "EVA.Core.StockMovementFollowUp.StockMovementFollowUpWorkSet"
+    },
+    "EVA.Core.StockMutationRequests.ListStockMutationRequestsFilter": {
+      "typename": "ListStockMutationRequestsFilter",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.StockMutationRequests.StockMutationRequestStatus"
+      ],
+      "properties": {
+        "CompletedFrom": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "CompletedTo": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "CreatedByID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "CreatedFrom": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "CreatedTo": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitSetID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "OrganizationUnitSet",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Status": {
+          "type": {
+            "ref": "EVA.Core.StockMutationRequests.StockMutationRequestStatus",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.StockMutationRequests.StockMutationRequestStatus": {
+      "typename": "StockMutationRequestStatus",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "Approved": {
+          "value": 1,
+          "extends": []
+        },
+        "Pending": {
+          "extends": []
+        },
+        "Rejected": {
+          "value": 2,
+          "extends": []
+        }
+      }
     },
     "EVA.Core.StockMutations.ListCumulativeStockFilter": {
       "typename": "ListCumulativeStockFilter",
@@ -489585,6 +490715,164 @@
       "arguments": []
     },
     {
+      "name": "StockMutationRequest:NotPending",
+      "message": "Stock mutation request {0} is not pending and cannot be changed.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:NoLines",
+      "message": "A stock mutation request must contain at least one line before it can be approved.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "StockMutationRequest:ZeroQuantity",
+      "message": "A stock mutation request line must have a non-zero quantity.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "StockMutationRequest:LabelNotAdjustable",
+      "message": "Stock label '{0}' is not adjustable for this organization unit.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:RemarkRequired",
+      "message": "Stock mutation reason '{0}' requires a remark.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:SystemStockLabelNotAllowed",
+      "message": "The system stock label 'Under review' cannot be used in a stock mutation request.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "StockMutationRequest:StockAggregateProduct",
+      "message": "Product {0} is a stock aggregate product and cannot be used in a stock mutation request.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:SupplierProductWrongOrganizationUnit",
+      "message": "Supplier product {0} can only be used in its own organization unit.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:CostPriceOnDecrease",
+      "message": "Product {0} is a decrease and cannot have a cost price override.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:InvalidCostPrice",
+      "message": "Product {0} has a negative cost price override.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:CostPriceOnFifo",
+      "message": "Product {0} is in a FIFO organization unit; its cost is determined by the FIFO layers and cannot be overridden.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:SerialNumberNotInStock",
+      "message": "Serial number '{0}' is not in the selected stock label and organization unit.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:SerialNumberAlreadyInUse",
+      "message": "Serial number '{0}' is already in use and cannot be added.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "StockMutationRequest:SerialNumberNotAllowed",
+      "message": "A serial number is not allowed for this product.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
       "name": "ShippingMethod:InvalidShippingMethodHandler",
       "message": "An invalid handler has been provided.",
       "module": "EVA.Core",
@@ -509775,6 +511063,12 @@
     {
       "name": "StockLabelSettings:CannotSetCountableForTransitOrUserBorrowed",
       "message": "Transit and UserBorrowed stock labels cannot be set as FullStockCountable or CycleCountable.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "StockLabelSettings:CannotChangeSystemStockLabel",
+      "message": "The system stock label 'Under review' cannot be configured.",
       "module": "EVA.Core",
       "arguments": []
     },
