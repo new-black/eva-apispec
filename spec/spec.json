@@ -97414,6 +97414,21 @@
             "nullable": true
           },
           "allowedValues": []
+        },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The product of the serial number. Empty on entries written before the product was recorded.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
         }
       },
       "enumValues": {},
@@ -262771,7 +262786,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "Serial number of the product. If `StockLabelID` is not specified, the stock label is inferred from the serial number's current location when that stock label is sellable for the order's pickup organization unit, except for Purchase orders and non-customer-sale orders (interbranch, return-to-supplier, replenishment, transfer, returns-transfer, offer, down payment, restitution).",
+          "description": "Serial number of the product. If `StockLabelID` is not specified, the stock label is inferred from the serial number's current location when that stock label is sellable for the order's pickup organization unit, except for Purchase orders and non-customer-sale orders (interbranch, return-to-supplier, replenishment, transfer, returns-transfer, offer, down payment, restitution). When the product is defined by `SerialNumber` alone and serial numbers are unique per product (setting `SerialNumbers:Uniqueness`), a serial number that exists on several products fails with `SerialNumbers:MultipleProducts`; pass `ProductID` or `Barcode` as well to pick the product.",
           "allowedValues": []
         },
         "StockLabelID": {
@@ -323813,7 +323828,7 @@
     "EVA.Core.Products.GetProductWarranty": {
       "typename": "GetProductWarranty",
       "assembly": "EVA.Core",
-      "description": "Get product warranty information by making a request to an endpoint set with the 'Product:WarrantyEndpoint' setting.\n\nIf 'SerialNumber' is not set in the request, we'll try to get it using the 'OrderLineID', so at least one or the other must be present and valid.",
+      "description": "Get product warranty information by making a request to an endpoint set with the 'Product:WarrantyEndpoint' setting.\n\nIf 'SerialNumber' is not set in the request, we'll try to get it using the 'OrderLineID', so at least one or the other must be present and valid.\n\nWhen serial numbers are unique per product (setting 'SerialNumbers:Uniqueness'), the same serial number can have been bought for several products. Pass 'ProductID' or 'OrderLineID' to pick one; a serial number bought for several products without either fails with 'SerialNumbers:AmbiguousProduct'.",
       "usage": {
         "request": true
       },
@@ -323850,6 +323865,21 @@
           "datamodel": {
             "name": "OrderLine",
             "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The product the serial number was bought for. Needed when serial numbers are unique per product and the serial number was bought for several products, unless 'OrderLineID' is passed.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
             "isEvaID": true
           },
           "allowedValues": []
@@ -339914,6 +339944,21 @@
         ]
       },
       "properties": {
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Only return the serial number of this product, its stock products or the stock aggregate it belongs to.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "SerialNumber": {
           "type": {
             "ref": "string",
@@ -340084,7 +340129,8 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.ResponseMessage",
-        "EVA.Core.DataModels.SerialNumberStatus"
+        "EVA.Core.DataModels.SerialNumberStatus",
+        "EVA.Core.SerialNumbers.GetSerialNumberResponse+SerialNumberModel"
       ],
       "extends": {
         "ref": "EVA.Core.ResponseMessage",
@@ -340097,6 +340143,88 @@
             "args": [],
             "nullable": true
           },
+          "description": "Taken from the oldest serial number in `SerialNumbers`. Empty when serial numbers are unique per product and several products carry this serial number.",
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Taken from the oldest serial number in `SerialNumbers`. Empty when serial numbers are unique per product and several products carry this serial number.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "SerialNumbers": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.SerialNumbers.GetSerialNumberResponse+SerialNumberModel",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "All products that carry this serial number and that you may see, oldest first. The single fields are empty when serial numbers are unique per product and there are several.",
+          "allowedValues": []
+        },
+        "Status": {
+          "type": {
+            "ref": "EVA.Core.DataModels.SerialNumberStatus",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Taken from the oldest serial number in `SerialNumbers`. Null when serial numbers are unique per product and several products carry this serial number.",
+          "allowedValues": []
+        },
+        "StockLabelID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Taken from the oldest serial number in `SerialNumbers`. Empty when serial numbers are unique per product and several products carry this serial number.",
+          "datamodel": {
+            "name": "StockLabel",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.SerialNumbers.GetSerialNumberResponse+SerialNumberModel": {
+      "typename": "SerialNumberModel",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.DataModels.SerialNumberStatus"
+      ],
+      "properties": {
+        "OrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The organization unit where this item is in stock. Empty when it is not in stock.",
           "datamodel": {
             "name": "OrganizationUnit",
             "supportsCustomID": true,
@@ -340109,6 +340237,7 @@
             "ref": "id",
             "args": []
           },
+          "description": "The product that carries this serial number.",
           "datamodel": {
             "name": "Product",
             "supportsCustomID": true,
@@ -340122,6 +340251,7 @@
             "ref": "EVA.Core.DataModels.SerialNumberStatus",
             "args": []
           },
+          "description": "Whether this serial number may be used on this product.",
           "allowedValues": []
         },
         "StockLabelID": {
@@ -340130,6 +340260,7 @@
             "args": [],
             "nullable": true
           },
+          "description": "The stock label this item is in stock on. Empty when it is not in stock.",
           "datamodel": {
             "name": "StockLabel",
             "supportsCustomID": true,
@@ -340138,7 +340269,8 @@
           "allowedValues": []
         }
       },
-      "enumValues": {}
+      "enumValues": {},
+      "parent": "EVA.Core.SerialNumbers.GetSerialNumberResponse"
     },
     "EVA.Core.SerialNumbers.ListSerialNumberProducts": {
       "typename": "ListSerialNumberProducts",
@@ -340291,6 +340423,21 @@
       "typeArguments": [],
       "typeDependencies": [],
       "properties": {
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Only the registrations of this product's serial number.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "SerialNumber": {
           "type": {
             "ref": "string",
@@ -340411,6 +340558,20 @@
           },
           "allowedValues": []
         },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The product of the serial number this registration belongs to.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "RepairID": {
           "type": {
             "ref": "id",
@@ -340419,6 +340580,18 @@
           },
           "datamodel": {
             "name": "Repair",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "SerialNumberID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The serial number this registration belongs to.",
+          "datamodel": {
+            "name": "SerialNumber",
             "isEvaID": true
           },
           "allowedValues": []
@@ -340512,6 +340685,15 @@
         "EVA.Core.DataModels.SerialNumberStatus"
       ],
       "properties": {
+        "InStock": {
+          "type": {
+            "ref": "bool",
+            "args": [],
+            "nullable": true
+          },
+          "description": "true: held by an organization unit, on any stock label (combine with OrganizationUnitID for one store). false: not held by any organization unit (for example sold, written off or never received). On large data sets combine with ProductID, OrganizationUnitID or SerialNumbers.",
+          "allowedValues": []
+        },
         "OrganizationUnitID": {
           "type": {
             "ref": "id",
@@ -340689,7 +340871,7 @@
     "EVA.Core.SerialNumbers.PushSerialNumbers": {
       "typename": "PushSerialNumbers",
       "assembly": "EVA.Core",
-      "description": "Push multiple serial numbers into EVA.\n\n- The `ProductID` is required\n- You must either specify *both*, or *neither* of `StockLabelID` and `OrganizationUnitID`\n\n:bulb: Our recommended JSON request size limit is 10 MB\n:muscle: So when calling this service with just a `SerialNumber` and a `ProductID`, that should be somewhere between 100.000 and 200.000 serials per call\n:warning: When a product belongs to a Serial Number Configuration that is configured with a validation regex, serial numbers pushed for that product must match this regex\n\nThis service is built for speeeeeeeeeeeed :rocket:, and so has a slightly different idempotency from other services;\n\n- Skips over errors and attempts to persist as many serial numbers as possible\n- Gathers any error encountered and returns (up to 1.000 of) them, so you can fix & retry\n- Ignores serial numbers that already exist in EVA\n- Ignores duplicates within the same call (but it's undefined which serial number is used)\n- Ignores duplicates within multiple simultaneous calls (but it's undefined which serial number is used)\n- Skips over serial number validation for second chance products",
+      "description": "Push multiple serial numbers into EVA.\n\n- The `ProductID` must refer to an existing product\n- You must either specify *both*, or *neither* of `StockLabelID` and `OrganizationUnitID`\n\n:bulb: Our recommended JSON request size limit is 10 MB\n:muscle: So when calling this service with just a `SerialNumber` and a `ProductID`, that should be somewhere between 100.000 and 200.000 serials per call\n:warning: When a product belongs to a Serial Number Configuration that is configured with a validation regex, serial numbers pushed for that product must match this regex\n\nThis service is built for speeeeeeeeeeeed :rocket:, and so has a slightly different idempotency from other services;\n\n- Skips over errors and attempts to persist as many serial numbers as possible\n- Gathers any error encountered and returns (up to 1.000 of) them, so you can fix & retry\n- Skips serial numbers that already exist in EVA and reports them in `Skipped`\n- Skips duplicates within the same call and reports them in `Skipped`\n- When simultaneous calls push the same serial number, one stores it and the others report it in `Skipped`, subject to the configured uniqueness rule",
       "usage": {
         "request": true
       },
@@ -340860,7 +341042,8 @@
       },
       "typeArguments": [],
       "typeDependencies": [
-        "EVA.Core.ResponseMessage"
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.SerialNumbers.PushSerialNumbersResponse+SkippedSerialNumber"
       ],
       "extends": {
         "ref": "EVA.Core.ResponseMessage",
@@ -340885,9 +341068,105 @@
             "nullable": true
           },
           "allowedValues": []
+        },
+        "Skipped": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.SerialNumbers.PushSerialNumbersResponse+SkippedSerialNumber",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "Serial numbers that were not stored because they already exist (on this product, or on another product when serial numbers are unique across all products) or appear twice in the request. Capped at 1,000 entries; see `SkippedCount` for the total.",
+          "allowedValues": []
+        },
+        "SkippedCount": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "description": "The total number of serial numbers that were not stored, including the ones not listed in `Skipped`.",
+          "allowedValues": []
         }
       },
       "enumValues": {}
+    },
+    "EVA.Core.SerialNumbers.PushSerialNumbersResponse+SkippedSerialNumber": {
+      "typename": "SkippedSerialNumber",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.SerialNumbers.PushSerialNumbersSkipReason"
+      ],
+      "properties": {
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The product the serial number was pushed for.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Reason": {
+          "type": {
+            "ref": "EVA.Core.SerialNumbers.PushSerialNumbersSkipReason",
+            "args": []
+          },
+          "description": "Why the serial number was not stored.",
+          "allowedValues": []
+        },
+        "SerialNumber": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The serial number as it was pushed.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.SerialNumbers.PushSerialNumbersResponse"
+    },
+    "EVA.Core.SerialNumbers.PushSerialNumbersSkipReason": {
+      "typename": "PushSerialNumbersSkipReason",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "AlreadyExists": {
+          "extends": [],
+          "description": "The serial number already exists on this product."
+        },
+        "AlreadyExistsOnOtherProduct": {
+          "value": 1,
+          "extends": [],
+          "description": "The serial number already exists on another product, and serial numbers are unique across all products."
+        },
+        "DuplicateInRequest": {
+          "value": 2,
+          "extends": [],
+          "description": "The serial number appears more than once in the request; only the first one is stored."
+        }
+      }
     },
     "EVA.Core.SerialNumbers.UpdateSerialNumberConfiguration": {
       "typename": "UpdateSerialNumberConfiguration",
@@ -364033,7 +364312,7 @@
     "EVA.Core.Services.Users.GetUserBoughtProductBySerialNumber": {
       "typename": "GetUserBoughtProductBySerialNumber",
       "assembly": "EVA.Core.Management",
-      "description": "Get a user bought product by a product's serial number.",
+      "description": "Get a user bought product by a product's serial number. When serial numbers are unique per product (setting 'SerialNumbers:Uniqueness') and the serial number was bought for several products, pass 'ProductID'; without it this fails with 'SerialNumbers:AmbiguousProduct'.",
       "usage": {
         "request": true
       },
@@ -364066,6 +364345,21 @@
           },
           "datamodel": {
             "name": "ProductPropertyType",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The product the serial number was bought for. Needed when serial numbers are unique per product and the serial number was bought for several products.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
             "isEvaID": true
           },
           "allowedValues": []
@@ -496554,6 +496848,34 @@
       "arguments": []
     },
     {
+      "name": "Discounts:BenefitMaximumUsageReached",
+      "message": "Benefit {0} has already been used the maximum number of times, so discount {1} cannot be used on order {2}.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "name": "BenefitID"
+        },
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "name": "DiscountID"
+        },
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "name": "OrderID"
+        }
+      ]
+    },
+    {
       "name": "Discounts:CouponHandlerUnavailable",
       "message": "The coupon provider could not be reached.",
       "module": "EVA.Core",
@@ -502038,6 +502360,34 @@
     {
       "name": "SerialNumbers:DifferentProduct",
       "message": "The serial number {0} belongs to a different product.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "SerialNumbers:AmbiguousProduct",
+      "message": "Serial number {0} exists on several products. Specify the product.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "SerialNumbers:MultipleProducts",
+      "message": "Serial number {0} matches several products. Add the product by product or barcode instead.",
       "module": "EVA.Core",
       "arguments": [
         {
