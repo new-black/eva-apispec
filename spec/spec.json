@@ -360175,7 +360175,7 @@
     "EVA.Core.Services.RefundOrder": {
       "typename": "RefundOrder",
       "assembly": "EVA.Core",
-      "description": "Triggers a refund request for the given Order.\n\nThe amount to refund is optional, if not specified it will be the amount available to refund on the order.",
+      "description": "Triggers a refund request for the given Order.\n\nOmit AmountToRefund to refund only the order's overpayment after pending refunds and authorization reversals.\nSpecify an amount to refund up to the full refundable balance, including optional prepayments.",
       "usage": {
         "request": true
       },
@@ -360231,7 +360231,7 @@
             "ref": "bool",
             "args": []
           },
-          "description": "Handle all the refund in process, this can take a long time if multiple transactions are involved.",
+          "description": "Process the refund before returning instead of queuing it. This does not change the refund limit.",
           "allowedValues": []
         }
       },
@@ -360259,7 +360259,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "Only set when WaitForCompletion is true",
+          "description": "Remaining refundable overpayment if AmountToRefund was omitted, otherwise the remaining refundable balance. Only set when WaitForCompletion is true.",
           "allowedValues": []
         },
         "CreatedTransactions": {
