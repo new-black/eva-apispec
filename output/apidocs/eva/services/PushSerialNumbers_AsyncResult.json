@@ -42,7 +42,7 @@
   "response_samples": [
     {
       "name": "200",
-      "sample": "{\n  \u0022Errors\u0022: {\n    \u0022key\u0022: \u0022string\u0022\n  },\n  \u0022Metadata\u0022: {\n    \u0022IsAsyncResultAvailable\u0022: true\n  }\n}"
+      "sample": "{\n  \u0022Errors\u0022: {\n    \u0022key\u0022: \u0022string\u0022\n  },\n  \u0022Metadata\u0022: {\n    \u0022IsAsyncResultAvailable\u0022: true\n  },\n  \u0022Skipped\u0022: [\n    {\n      \u0022ProductID\u0022: 123,\n      \u0022Reason\u0022: 1,\n      \u0022SerialNumber\u0022: \u0022string\u0022\n    }\n  ],\n  \u0022SkippedCount\u0022: 123\n}"
     },
     {
       "name": "400",
@@ -144,6 +144,35 @@
         "one_of": null
       }
     ],
+    "F": [
+      {
+        "name": "ProductID",
+        "deprecation_notice": null,
+        "description": "The product the serial number was pushed for.\n\nThis is the ID of a \u0060Product\u0060",
+        "type": "integer",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Reason",
+        "deprecation_notice": null,
+        "description": "Why the serial number was not stored.\nPossible values:\n\n* \u00600\u0060 - AlreadyExists\n* \u00601\u0060 - AlreadyExistsOnOtherProduct\n* \u00602\u0060 - DuplicateInRequest",
+        "type": "integer",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "SerialNumber",
+        "deprecation_notice": null,
+        "description": "The serial number as it was pushed.",
+        "type": "string | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      }
+    ],
     "C": [
       {
         "name": "Error",
@@ -170,6 +199,24 @@
         "type": "object | null",
         "required": false,
         "properties_id": "E",
+        "one_of": null
+      },
+      {
+        "name": "Skipped",
+        "deprecation_notice": null,
+        "description": "Serial numbers that were not stored because they already exist (on this product, or on another product when serial numbers are unique across all products) or appear twice in the request. Capped at 1,000 entries; see \u0060SkippedCount\u0060 for the total.",
+        "type": "array[object] | null",
+        "required": false,
+        "properties_id": "F",
+        "one_of": null
+      },
+      {
+        "name": "SkippedCount",
+        "deprecation_notice": null,
+        "description": "The total number of serial numbers that were not stored, including the ones not listed in \u0060Skipped\u0060.",
+        "type": "integer",
+        "required": false,
+        "properties_id": null,
         "one_of": null
       }
     ]

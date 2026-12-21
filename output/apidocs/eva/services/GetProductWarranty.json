@@ -2,7 +2,7 @@
   "name": "GetProductWarranty",
   "method": "POST",
   "path": "/message/GetProductWarranty",
-  "description": "Get product warranty information by making a request to an endpoint set with the \u0027Product:WarrantyEndpoint\u0027 setting.\n\nIf \u0027SerialNumber\u0027 is not set in the request, we\u0027ll try to get it using the \u0027OrderLineID\u0027, so at least one or the other must be present and valid.",
+  "description": "Get product warranty information by making a request to an endpoint set with the \u0027Product:WarrantyEndpoint\u0027 setting.\n\nIf \u0027SerialNumber\u0027 is not set in the request, we\u0027ll try to get it using the \u0027OrderLineID\u0027, so at least one or the other must be present and valid.\n\nWhen serial numbers are unique per product (setting \u0027SerialNumbers:Uniqueness\u0027), the same serial number can have been bought for several products. Pass \u0027ProductID\u0027 or \u0027OrderLineID\u0027 to pick one; a serial number bought for several products without either fails with \u0027SerialNumbers:AmbiguousProduct\u0027.",
   "auth_description": "Requires a user of type \u0060Employee\u0060 or \u0060Api\u0060",
   "headers": [
     {
@@ -32,17 +32,24 @@
       "description": "The IDs mode to run this request in. Currently only \u0060ExternalIDs\u0060 is supported.",
       "required": false,
       "default": null
+    },
+    {
+      "name": "EVA-IDs-BackendSystemID",
+      "type": "string",
+      "description": "The ID of the backend system that is used to resolve the IDs.",
+      "required": false,
+      "default": null
     }
   ],
   "request_samples": [
     {
       "name": "JSON",
-      "sample": "{\n  \u0022OrderDate\u0022: \u00222025-01-01\u0022,\n  \u0022OrderLineID\u0022: 123,\n  \u0022SerialNumber\u0022: \u0022string\u0022\n}",
+      "sample": "{\n  \u0022OrderDate\u0022: \u00222025-01-01\u0022,\n  \u0022OrderLineID\u0022: 123,\n  \u0022ProductID\u0022: 123,\n  \u0022SerialNumber\u0022: \u0022string\u0022\n}",
       "syntax": "json"
     },
     {
       "name": "CURL",
-      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022OrderDate\u0022: \u00222025-01-01\u0022,\n  \u0022OrderLineID\u0022: 123,\n  \u0022SerialNumber\u0022: \u0022string\u0022\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/GetProductWarranty",
+      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022OrderDate\u0022: \u00222025-01-01\u0022,\n  \u0022OrderLineID\u0022: 123,\n  \u0022ProductID\u0022: 123,\n  \u0022SerialNumber\u0022: \u0022string\u0022\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/GetProductWarranty",
       "syntax": "bash"
     }
   ],
@@ -78,6 +85,15 @@
         "name": "OrderLineID",
         "deprecation_notice": null,
         "description": "This or \u0027SerialNumber\u0027 needed for search\n\nThis is the ID of a \u0060OrderLine\u0060",
+        "type": "integer | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "ProductID",
+        "deprecation_notice": null,
+        "description": "The product the serial number was bought for. Needed when serial numbers are unique per product and the serial number was bought for several products, unless \u0027OrderLineID\u0027 is passed.\n\nThis is the ID of a \u0060Product\u0060",
         "type": "integer | null",
         "required": false,
         "properties_id": null,

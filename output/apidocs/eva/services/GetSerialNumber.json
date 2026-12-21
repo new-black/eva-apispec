@@ -25,24 +25,38 @@
       "description": "The query that selects the organization unit to run this request in.",
       "required": false,
       "default": null
+    },
+    {
+      "name": "EVA-IDs-Mode",
+      "type": "string",
+      "description": "The IDs mode to run this request in. Currently only \u0060ExternalIDs\u0060 is supported.",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "EVA-IDs-BackendSystemID",
+      "type": "string",
+      "description": "The ID of the backend system that is used to resolve the IDs.",
+      "required": false,
+      "default": null
     }
   ],
   "request_samples": [
     {
       "name": "JSON",
-      "sample": "{\n  \u0022SerialNumber\u0022: \u0022string\u0022\n}",
+      "sample": "{\n  \u0022ProductID\u0022: 123,\n  \u0022SerialNumber\u0022: \u0022string\u0022\n}",
       "syntax": "json"
     },
     {
       "name": "CURL",
-      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022SerialNumber\u0022: \u0022string\u0022\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/GetSerialNumber",
+      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022ProductID\u0022: 123,\n  \u0022SerialNumber\u0022: \u0022string\u0022\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/GetSerialNumber",
       "syntax": "bash"
     }
   ],
   "response_samples": [
     {
       "name": "200",
-      "sample": "{\n  \u0022OrganizationUnitID\u0022: 123,\n  \u0022ProductID\u0022: 123,\n  \u0022Status\u0022: 1,\n  \u0022StockLabelID\u0022: 123\n}"
+      "sample": "{\n  \u0022OrganizationUnitID\u0022: 123,\n  \u0022ProductID\u0022: 123,\n  \u0022SerialNumbers\u0022: [\n    {\n      \u0022OrganizationUnitID\u0022: 123,\n      \u0022ProductID\u0022: 123,\n      \u0022Status\u0022: 1,\n      \u0022StockLabelID\u0022: 123\n    }\n  ],\n  \u0022Status\u0022: 1,\n  \u0022StockLabelID\u0022: 123\n}"
     },
     {
       "name": "400",
@@ -58,6 +72,15 @@
   "response_type_id": "C",
   "types": {
     "B": [
+      {
+        "name": "ProductID",
+        "deprecation_notice": null,
+        "description": "Only return the serial number of this product, its stock products or the stock aggregate it belongs to.\n\nThis is the ID of a \u0060Product\u0060",
+        "type": "integer | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
       {
         "name": "SerialNumber",
         "deprecation_notice": null,
@@ -144,6 +167,44 @@
         "one_of": null
       }
     ],
+    "F": [
+      {
+        "name": "OrganizationUnitID",
+        "deprecation_notice": null,
+        "description": "The organization unit where this item is in stock. Empty when it is not in stock.\n\nThis is the ID of a \u0060OrganizationUnit\u0060",
+        "type": "integer | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "ProductID",
+        "deprecation_notice": null,
+        "description": "The product that carries this serial number.\n\nThis is the ID of a \u0060Product\u0060",
+        "type": "integer",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Status",
+        "deprecation_notice": null,
+        "description": "Whether this serial number may be used on this product.\nPossible values:\n\n* \u00600\u0060 - Allow\n* \u00601\u0060 - Deny",
+        "type": "integer",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "StockLabelID",
+        "deprecation_notice": null,
+        "description": "The stock label this item is in stock on. Empty when it is not in stock.\n\nThis is the ID of a \u0060StockLabel\u0060",
+        "type": "integer | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      }
+    ],
     "C": [
       {
         "name": "Error",
@@ -166,7 +227,7 @@
       {
         "name": "OrganizationUnitID",
         "deprecation_notice": null,
-        "description": "This is the ID of a \u0060OrganizationUnit\u0060",
+        "description": "Taken from the oldest serial number in \u0060SerialNumbers\u0060. Empty when serial numbers are unique per product and several products carry this serial number.\n\nThis is the ID of a \u0060OrganizationUnit\u0060",
         "type": "integer | null",
         "required": false,
         "properties_id": null,
@@ -175,17 +236,26 @@
       {
         "name": "ProductID",
         "deprecation_notice": null,
-        "description": "This is the ID of a \u0060Product\u0060",
-        "type": "integer",
+        "description": "Taken from the oldest serial number in \u0060SerialNumbers\u0060. Empty when serial numbers are unique per product and several products carry this serial number.\n\nThis is the ID of a \u0060Product\u0060",
+        "type": "integer | null",
         "required": false,
         "properties_id": null,
         "one_of": null
       },
       {
+        "name": "SerialNumbers",
+        "deprecation_notice": null,
+        "description": "All products that carry this serial number and that you may see, oldest first. The single fields are empty when serial numbers are unique per product and there are several.",
+        "type": "array[object] | null",
+        "required": false,
+        "properties_id": "F",
+        "one_of": null
+      },
+      {
         "name": "Status",
         "deprecation_notice": null,
-        "description": "Possible values:\n\n* \u00600\u0060 - Allow\n* \u00601\u0060 - Deny",
-        "type": "integer",
+        "description": "Taken from the oldest serial number in \u0060SerialNumbers\u0060. Null when serial numbers are unique per product and several products carry this serial number.\nPossible values:\n\n* \u00600\u0060 - Allow\n* \u00601\u0060 - Deny",
+        "type": "integer | null",
         "required": false,
         "properties_id": null,
         "one_of": null
@@ -193,7 +263,7 @@
       {
         "name": "StockLabelID",
         "deprecation_notice": null,
-        "description": "This is the ID of a \u0060StockLabel\u0060",
+        "description": "Taken from the oldest serial number in \u0060SerialNumbers\u0060. Empty when serial numbers are unique per product and several products carry this serial number.\n\nThis is the ID of a \u0060StockLabel\u0060",
         "type": "integer | null",
         "required": false,
         "properties_id": null,
