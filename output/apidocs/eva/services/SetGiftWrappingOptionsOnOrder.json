@@ -2,7 +2,7 @@
   "name": "SetGiftWrappingOptionsOnOrder",
   "method": "POST",
   "path": "/message/SetGiftWrappingOptionsOnOrder",
-  "description": "Set the GiftWrapping options on an Order.\n\nThere are 4 options:\n\n - Wrap the complete order: set \u0060WrapOrder\u0060 to \u0060true\u0060\n - Wrap the complete order individually: set \u0060WrapIndividually\u0060 to \u0060true\u0060\n - Wrap parts of the order: set \u0060GiftWraps\u0060 with a set of wraps\n - Wrap nothing: set everything to \u0060null\u0060\n\nA \u0060GiftWrap\u0060 consists out of an optional \u0060Message\u0060 (could be printed on a card), an optional \u0060GreetingCardProductID\u0060 and a set of \u0060WrapLines\u0060. A\n\u0060WrapLine\u0060 has an \u0060OrderLineID\u0060 and a \u0060Quantity\u0060.\n\nIf a \u0060GreetingCardProductID\u0060 and/or \u0060Message\u0060 is desired when the order should be completely wrapped, or without any giftwrapping at all, set these\nproperties on root level. In all other cases they should be set on the \u0060GiftWraps\u0060.",
+  "description": "Set the GiftWrapping options on an Order.\n\nFor product-based wrapping, set \u0060Mode\u0060 to \u0060Rich\u0060 and submit the complete \u0060GiftWraps\u0060 collection.\nSelect one \u0060GiftWrappingConfigurationID\u0060 per gift. Supply the parent \u0060OrderLineID\u0060 for existing gifts.\nOptions match by \u0060ProductID\u0060; \u0060OrderLineIDs\u0060 are output references only. Send an empty collection to clear.\n\nIn legacy mode there are 4 options:\n\n - Wrap the complete order: set \u0060WrapOrder\u0060 to \u0060true\u0060\n - Wrap the complete order individually: set \u0060WrapIndividually\u0060 to \u0060true\u0060\n - Wrap parts of the order: set \u0060GiftWraps\u0060 with a set of wraps\n - Wrap nothing: set everything to \u0060null\u0060\n\nA \u0060GiftWrap\u0060 consists out of an optional \u0060Message\u0060 (could be printed on a card), an optional \u0060GreetingCardProductID\u0060 and a set of \u0060WrapLines\u0060. A\n\u0060WrapLine\u0060 has an \u0060OrderLineID\u0060 and a \u0060Quantity\u0060.\n\nIf a \u0060GreetingCardProductID\u0060 and/or \u0060Message\u0060 is desired when the order should be completely wrapped, or without any giftwrapping at all, set these\nproperties on root level. In all other cases they should be set on the \u0060GiftWraps\u0060.",
   "auth_description": "This service does not require authentication.",
   "headers": [
     {
@@ -44,12 +44,12 @@
   "request_samples": [
     {
       "name": "JSON",
-      "sample": "{\n  \u0022GiftWraps\u0022: [\n    {\n      \u0022GreetingCardProductID\u0022: 123,\n      \u0022Lines\u0022: [\n        {\n          \u0022OrderLineID\u0022: 123,\n          \u0022Quantity\u0022: 123\n        }\n      ],\n      \u0022Message\u0022: \u0022string\u0022\n    }\n  ],\n  \u0022GreetingCardProductID\u0022: 123,\n  \u0022Message\u0022: \u0022string\u0022,\n  \u0022OrderID\u0022: 123,\n  \u0022WrapIndividually\u0022: true,\n  \u0022WrapOrder\u0022: true\n}",
+      "sample": "{\n  \u0022GiftWraps\u0022: [\n    {\n      \u0022GiftWrappingConfigurationID\u0022: 123,\n      \u0022GreetingCardProductID\u0022: 123,\n      \u0022Lines\u0022: [\n        {\n          \u0022OrderLineID\u0022: 123,\n          \u0022Quantity\u0022: 123\n        }\n      ],\n      \u0022Message\u0022: \u0022string\u0022,\n      \u0022Options\u0022: [\n        {\n          \u0022Message\u0022: \u0022string\u0022,\n          \u0022OrderLineIDs\u0022: [\n            123\n          ],\n          \u0022ProductID\u0022: 123,\n          \u0022Quantity\u0022: 123,\n          \u0022Remark\u0022: \u0022string\u0022\n        }\n      ],\n      \u0022OrderLineID\u0022: 123,\n      \u0022Remark\u0022: \u0022string\u0022\n    }\n  ],\n  \u0022GreetingCardProductID\u0022: 123,\n  \u0022Message\u0022: \u0022string\u0022,\n  \u0022Mode\u0022: 1,\n  \u0022OrderID\u0022: 123,\n  \u0022WrapIndividually\u0022: true,\n  \u0022WrapOrder\u0022: true\n}",
       "syntax": "json"
     },
     {
       "name": "CURL",
-      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022GiftWraps\u0022: [\n    {\n      \u0022GreetingCardProductID\u0022: 123,\n      \u0022Lines\u0022: [\n        {\n          \u0022OrderLineID\u0022: 123,\n          \u0022Quantity\u0022: 123\n        }\n      ],\n      \u0022Message\u0022: \u0022string\u0022\n    }\n  ],\n  \u0022GreetingCardProductID\u0022: 123,\n  \u0022Message\u0022: \u0022string\u0022,\n  \u0022OrderID\u0022: 123,\n  \u0022WrapIndividually\u0022: true,\n  \u0022WrapOrder\u0022: true\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/SetGiftWrappingOptionsOnOrder",
+      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022GiftWraps\u0022: [\n    {\n      \u0022GiftWrappingConfigurationID\u0022: 123,\n      \u0022GreetingCardProductID\u0022: 123,\n      \u0022Lines\u0022: [\n        {\n          \u0022OrderLineID\u0022: 123,\n          \u0022Quantity\u0022: 123\n        }\n      ],\n      \u0022Message\u0022: \u0022string\u0022,\n      \u0022Options\u0022: [\n        {\n          \u0022Message\u0022: \u0022string\u0022,\n          \u0022OrderLineIDs\u0022: [\n            123\n          ],\n          \u0022ProductID\u0022: 123,\n          \u0022Quantity\u0022: 123,\n          \u0022Remark\u0022: \u0022string\u0022\n        }\n      ],\n      \u0022OrderLineID\u0022: 123,\n      \u0022Remark\u0022: \u0022string\u0022\n    }\n  ],\n  \u0022GreetingCardProductID\u0022: 123,\n  \u0022Message\u0022: \u0022string\u0022,\n  \u0022Mode\u0022: 1,\n  \u0022OrderID\u0022: 123,\n  \u0022WrapIndividually\u0022: true,\n  \u0022WrapOrder\u0022: true\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/SetGiftWrappingOptionsOnOrder",
       "syntax": "bash"
     }
   ],
@@ -69,7 +69,7 @@
   ],
   "deprecation_notice": null,
   "request_type_id": "B",
-  "response_type_id": "E",
+  "response_type_id": "F",
   "types": {
     "D": [
       {
@@ -91,7 +91,63 @@
         "one_of": null
       }
     ],
+    "E": [
+      {
+        "name": "Message",
+        "deprecation_notice": null,
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
+        "type": "string | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "OrderLineIDs",
+        "deprecation_notice": null,
+        "description": "This is the ID of a \u0060OrderLine\u0060",
+        "type": "array[integer] | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "ProductID",
+        "deprecation_notice": null,
+        "description": "This is the ID of a \u0060Product\u0060",
+        "type": "integer",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Quantity",
+        "deprecation_notice": null,
+        "description": "",
+        "type": "integer",
+        "required": true,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Remark",
+        "deprecation_notice": null,
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
+        "type": "string | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      }
+    ],
     "C": [
+      {
+        "name": "GiftWrappingConfigurationID",
+        "deprecation_notice": null,
+        "description": "This is the ID of a \u0060GiftWrappingConfiguration\u0060",
+        "type": "integer | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
       {
         "name": "GreetingCardProductID",
         "deprecation_notice": null,
@@ -113,7 +169,34 @@
       {
         "name": "Message",
         "deprecation_notice": null,
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
+        "type": "string | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Options",
+        "deprecation_notice": null,
         "description": "",
+        "type": "array[object] | null",
+        "required": false,
+        "properties_id": "E",
+        "one_of": null
+      },
+      {
+        "name": "OrderLineID",
+        "deprecation_notice": null,
+        "description": "This is the ID of a \u0060OrderLine\u0060",
+        "type": "integer | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Remark",
+        "deprecation_notice": null,
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
         "type": "string | null",
         "required": false,
         "properties_id": null,
@@ -142,8 +225,17 @@
       {
         "name": "Message",
         "deprecation_notice": null,
-        "description": "",
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
         "type": "string | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Mode",
+        "deprecation_notice": null,
+        "description": "Possible values:\n\n* \u00600\u0060 - Legacy\n* \u00601\u0060 - Rich",
+        "type": "integer",
         "required": false,
         "properties_id": null,
         "one_of": null
@@ -176,7 +268,7 @@
         "one_of": null
       }
     ],
-    "F": [
+    "G": [
       {
         "name": "Code",
         "deprecation_notice": null,
@@ -223,7 +315,7 @@
         "one_of": null
       }
     ],
-    "G": [
+    "H": [
       {
         "name": "ExternalIDs",
         "deprecation_notice": null,
@@ -252,14 +344,14 @@
         "one_of": null
       }
     ],
-    "E": [
+    "F": [
       {
         "name": "Error",
         "deprecation_notice": null,
         "description": "",
         "type": "object | null",
         "required": false,
-        "properties_id": "F",
+        "properties_id": "G",
         "one_of": null
       },
       {
@@ -268,7 +360,7 @@
         "description": "",
         "type": "object | null",
         "required": false,
-        "properties_id": "G",
+        "properties_id": "H",
         "one_of": null
       }
     ]

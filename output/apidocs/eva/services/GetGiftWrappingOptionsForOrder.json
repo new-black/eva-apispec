@@ -56,7 +56,7 @@
   "response_samples": [
     {
       "name": "200",
-      "sample": "{\n  \u0022GiftWraps\u0022: [\n    {\n      \u0022GreetingCardProductID\u0022: 123,\n      \u0022Lines\u0022: [\n        {\n          \u0022OrderLineID\u0022: 123,\n          \u0022Quantity\u0022: 123\n        }\n      ],\n      \u0022Message\u0022: \u0022string\u0022\n    }\n  ],\n  \u0022GreetingCardProductID\u0022: 123,\n  \u0022Message\u0022: \u0022string\u0022,\n  \u0022WrapIndividually\u0022: true,\n  \u0022WrapOrder\u0022: true\n}"
+      "sample": "{\n  \u0022GiftWraps\u0022: [\n    {\n      \u0022GiftWrappingConfigurationID\u0022: 123,\n      \u0022GreetingCardProductID\u0022: 123,\n      \u0022Lines\u0022: [\n        {\n          \u0022OrderLineID\u0022: 123,\n          \u0022Quantity\u0022: 123\n        }\n      ],\n      \u0022Message\u0022: \u0022string\u0022,\n      \u0022Options\u0022: [\n        {\n          \u0022Message\u0022: \u0022string\u0022,\n          \u0022OrderLineIDs\u0022: [\n            123\n          ],\n          \u0022ProductID\u0022: 123,\n          \u0022Quantity\u0022: 123,\n          \u0022Remark\u0022: \u0022string\u0022\n        }\n      ],\n      \u0022OrderLineID\u0022: 123,\n      \u0022Remark\u0022: \u0022string\u0022\n    }\n  ],\n  \u0022GreetingCardProductID\u0022: 123,\n  \u0022Message\u0022: \u0022string\u0022,\n  \u0022Mode\u0022: 1,\n  \u0022WrapIndividually\u0022: true,\n  \u0022WrapOrder\u0022: true\n}"
     },
     {
       "name": "400",
@@ -149,7 +149,63 @@
         "one_of": null
       }
     ],
+    "G": [
+      {
+        "name": "Message",
+        "deprecation_notice": null,
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
+        "type": "string | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "OrderLineIDs",
+        "deprecation_notice": null,
+        "description": "This is the ID of a \u0060OrderLine\u0060",
+        "type": "array[integer] | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "ProductID",
+        "deprecation_notice": null,
+        "description": "This is the ID of a \u0060Product\u0060",
+        "type": "integer",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Quantity",
+        "deprecation_notice": null,
+        "description": "",
+        "type": "integer",
+        "required": true,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Remark",
+        "deprecation_notice": null,
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
+        "type": "string | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      }
+    ],
     "E": [
+      {
+        "name": "GiftWrappingConfigurationID",
+        "deprecation_notice": null,
+        "description": "This is the ID of a \u0060GiftWrappingConfiguration\u0060",
+        "type": "integer | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
       {
         "name": "GreetingCardProductID",
         "deprecation_notice": null,
@@ -171,14 +227,41 @@
       {
         "name": "Message",
         "deprecation_notice": null,
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
+        "type": "string | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Options",
+        "deprecation_notice": null,
         "description": "",
+        "type": "array[object] | null",
+        "required": false,
+        "properties_id": "G",
+        "one_of": null
+      },
+      {
+        "name": "OrderLineID",
+        "deprecation_notice": null,
+        "description": "This is the ID of a \u0060OrderLine\u0060",
+        "type": "integer | null",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "Remark",
+        "deprecation_notice": null,
+        "description": "This string must be between 0 (incl) and 2048 (incl) characters long.",
         "type": "string | null",
         "required": false,
         "properties_id": null,
         "one_of": null
       }
     ],
-    "G": [
+    "H": [
       {
         "name": "ExternalIDs",
         "deprecation_notice": null,
@@ -250,7 +333,16 @@
         "description": "",
         "type": "object | null",
         "required": false,
-        "properties_id": "G",
+        "properties_id": "H",
+        "one_of": null
+      },
+      {
+        "name": "Mode",
+        "deprecation_notice": null,
+        "description": "Possible values:\n\n* \u00600\u0060 - Legacy\n* \u00601\u0060 - Rich",
+        "type": "integer",
+        "required": false,
+        "properties_id": null,
         "one_of": null
       },
       {
