@@ -4540,6 +4540,24 @@
       }
     },
     {
+      "name": "CreateGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "path": "/message/CreateGiftWrappingConfiguration",
+      "method": "POST",
+      "requestType": "EVA.Core.Orders.GiftWrapping.CreateGiftWrappingConfiguration",
+      "responseType": "EVA.Core.Orders.GiftWrapping.CreateGiftWrappingConfigurationResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "GiftWrappingConfigurations",
+            "scope": 1
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "CreateIdentificationPinForEmployee",
       "assembly": "EVA.Core.Management",
       "path": "/message/CreateIdentificationPinForEmployee",
@@ -9657,6 +9675,24 @@
           {
             "types": 2049,
             "functionality": "GiftCardConfigurations",
+            "scope": 4
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
+      "name": "DeleteGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "path": "/message/DeleteGiftWrappingConfiguration",
+      "method": "POST",
+      "requestType": "EVA.Core.Orders.GiftWrapping.DeleteGiftWrappingConfiguration",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "GiftWrappingConfigurations",
             "scope": 4
           }
         ],
@@ -18421,6 +18457,23 @@
       }
     },
     {
+      "name": "GetGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "path": "/message/GetGiftWrappingConfiguration",
+      "method": "POST",
+      "requestType": "EVA.Core.Orders.GiftWrapping.GetGiftWrappingConfiguration",
+      "responseType": "EVA.Core.Orders.GiftWrapping.GetGiftWrappingConfigurationResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "GiftWrappingConfigurations",
+            "scope": 8
+          }
+        ]
+      }
+    },
+    {
       "name": "GetGiftWrappingOptionsForOrder",
       "assembly": "EVA.Core",
       "path": "/message/GetGiftWrappingOptionsForOrder",
@@ -26861,6 +26914,23 @@
           {
             "types": 2049,
             "functionality": "GiftCardConfigurations",
+            "scope": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListGiftWrappingConfigurations",
+      "assembly": "EVA.Core",
+      "path": "/message/ListGiftWrappingConfigurations",
+      "method": "POST",
+      "requestType": "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurations",
+      "responseType": "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurationsResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "GiftWrappingConfigurations",
             "scope": 8
           }
         ]
@@ -39243,6 +39313,24 @@
           {
             "types": 2049,
             "functionality": "GiftCardConfigurations",
+            "scope": 2
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
+      "name": "UpdateGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "path": "/message/UpdateGiftWrappingConfiguration",
+      "method": "POST",
+      "requestType": "EVA.Core.Orders.GiftWrapping.UpdateGiftWrappingConfiguration",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "GiftWrappingConfigurations",
             "scope": 2
           }
         ],
@@ -81335,6 +81423,10 @@
           "value": 8,
           "extends": []
         },
+        "GiftWrappingOption": {
+          "value": 4194304,
+          "extends": []
+        },
         "GreetingCard": {
           "value": 32,
           "extends": []
@@ -119824,6 +119916,66 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.GiftWrapping.AvailableGiftWrappingConfiguration": {
+      "typename": "AvailableGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.GiftWrapping.GiftWrappingActionAvailability"
+      ],
+      "properties": {
+        "Availability": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.GiftWrapping.GiftWrappingActionAvailability",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "BaseProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Name": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.GiftWrapping.GiftWrapDto": {
       "typename": "GiftWrapDto",
       "assembly": "EVA.Core",
@@ -119833,9 +119985,22 @@
       },
       "typeArguments": [],
       "typeDependencies": [
+        "EVA.Core.GiftWrapping.GiftWrapOptionDto",
         "EVA.Core.GiftWrapping.WrapLine"
       ],
       "properties": {
+        "GiftWrappingConfigurationID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "GreetingCardProductID": {
           "type": {
             "ref": "id",
@@ -119874,6 +120039,207 @@
             "ref": "string",
             "args": [],
             "nullable": true
+          },
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        },
+        "Options": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.GiftWrapping.GiftWrapOptionDto",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "OrderLineID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "OrderLine",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.GiftWrapping.GiftWrapOptionDto": {
+      "typename": "GiftWrapOptionDto",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "Message": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        },
+        "OrderLineIDs": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "id",
+                "args": []
+              }
+            ],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "OrderLine",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Quantity": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.GiftWrapping.GiftWrappingActionAvailability": {
+      "typename": "GiftWrappingActionAvailability",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Enumerations.LineActionTypes"
+      ],
+      "properties": {
+        "LineActionType": {
+          "type": {
+            "ref": "EVA.Core.Enumerations.LineActionTypes",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "ProductIDs": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "id",
+                "args": []
+              }
+            ],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.GiftWrapping.GiftWrappingConfigurationFilter": {
+      "typename": "GiftWrappingConfigurationFilter",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "IsActive": {
+          "type": {
+            "ref": "bool",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Name": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitSetID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "OrganizationUnitSet",
+            "supportsCustomID": true,
+            "isEvaID": true
           },
           "allowedValues": []
         }
@@ -119924,6 +120290,27 @@
         }
       },
       "enumValues": {}
+    },
+    "EVA.Core.GiftWrapping.GiftWrappingMode": {
+      "typename": "GiftWrappingMode",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "Legacy": {
+          "extends": []
+        },
+        "Rich": {
+          "value": 1,
+          "extends": []
+        }
+      }
     },
     "EVA.Core.GiftWrapping.WrapLine": {
       "typename": "WrapLine",
@@ -206480,6 +206867,7 @@
         "EVA.Core.Orders.CheckoutOptions.Options.CertificationOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldLineOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldOptionConfigData",
+        "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig",
         "EVA.Core.Orders.CheckoutOptions.Options.ProductSearchTemplateOptionConfig",
         "EVA.Core.Orders.CheckoutOptions.Options.QuickBuyOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.CheckoutOptionOrderType"
@@ -206528,6 +206916,11 @@
               },
               {
                 "ref": "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldOptionConfigData",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig",
                 "args": [],
                 "nullable": true
               },
@@ -209296,6 +209689,7 @@
         "EVA.Core.Orders.CheckoutOptions.Options.CertificationOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldLineOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldOptionConfigData",
+        "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig",
         "EVA.Core.Orders.CheckoutOptions.Options.ProductSearchTemplateOptionConfig",
         "EVA.Core.Orders.CheckoutOptions.Options.QuickBuyOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.CheckoutOptionOrderType"
@@ -209339,6 +209733,11 @@
               },
               {
                 "ref": "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldOptionConfigData",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig",
                 "args": [],
                 "nullable": true
               },
@@ -265322,6 +265721,7 @@
         "EVA.Core.Orders.CheckoutOptions.Options.CertificationOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldLineOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldOptionConfigData",
+        "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig",
         "EVA.Core.Orders.CheckoutOptions.Options.ProductSearchTemplateOptionConfig",
         "EVA.Core.Orders.CheckoutOptions.Options.QuickBuyOptionConfigData"
       ],
@@ -265380,6 +265780,11 @@
               },
               {
                 "ref": "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldOptionConfigData",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig",
                 "args": [],
                 "nullable": true
               },
@@ -266004,6 +266409,68 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig": {
+      "typename": "GiftWrappingOptionConfig",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "GiftWrappingConfigurationID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionValue": {
+      "typename": "GiftWrappingOptionValue",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "GiftWrappingConfigurationIDs": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "id",
+                "args": []
+              }
+            ],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "HasRichGiftWrappingOptions": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Orders.CheckoutOptions.Options.LotteryNumberOptionValue": {
       "typename": "LotteryNumberOptionValue",
       "assembly": "EVA.Core",
@@ -266443,6 +266910,7 @@
         "EVA.Core.Orders.CheckoutOptions.Options.CertificationOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldLineOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldOptionConfigData",
+        "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig",
         "EVA.Core.Orders.CheckoutOptions.Options.ProductSearchTemplateOptionConfig",
         "EVA.Core.Orders.CheckoutOptions.Options.QuickBuyOptionConfigData",
         "EVA.Core.Orders.CheckoutOptions.ICheckoutOptionValueData",
@@ -266456,6 +266924,7 @@
         "EVA.Core.Orders.CheckoutOptions.Options.ElectronicInvoiceOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.FiscalIDOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.FiscalRemarkOptionValue",
+        "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.LotteryNumberOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.PeppolOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.PrepareBackOfHouseOptionValueData",
@@ -266496,6 +266965,11 @@
               },
               {
                 "ref": "EVA.Core.Orders.CheckoutOptions.Options.CustomFieldOptionConfigData",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionConfig",
                 "args": [],
                 "nullable": true
               },
@@ -266645,6 +267119,11 @@
               },
               {
                 "ref": "EVA.Core.Orders.CheckoutOptions.Options.FiscalRemarkOptionValue",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionValue",
                 "args": [],
                 "nullable": true
               },
@@ -280944,6 +281423,161 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Orders.GiftWrapping.CreateGiftWrappingConfiguration": {
+      "typename": "CreateGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Orders.GiftWrapping.CreateGiftWrappingConfigurationResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "BaseProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "IsActive": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "Name": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "stringLengthConstraint": {
+            "max": 200
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitSetID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "OrganizationUnitSet",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductSearchTemplateID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "ProductSearchTemplate",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ScriptID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "Script",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Orders.GiftWrapping.CreateGiftWrappingConfigurationResponse": {
+      "typename": "CreateGiftWrappingConfigurationResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Orders.GiftWrapping.DeleteGiftWrappingConfiguration": {
+      "typename": "DeleteGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Orders.GiftWrapping.GetAvailableGiftWrappingLinesForOrder": {
       "typename": "GetAvailableGiftWrappingLinesForOrder",
       "assembly": "EVA.Core",
@@ -280991,6 +281625,7 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.ResponseMessage",
+        "EVA.Core.GiftWrapping.AvailableGiftWrappingConfiguration",
         "EVA.Core.GiftWrapping.GiftWrappingLineAvailabilityDto"
       ],
       "extends": {
@@ -280998,6 +281633,20 @@
         "args": []
       },
       "properties": {
+        "Configurations": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.GiftWrapping.AvailableGiftWrappingConfiguration",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
         "Lines": {
           "type": {
             "ref": "array",
@@ -281009,6 +281658,135 @@
               }
             ],
             "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Orders.GiftWrapping.GetGiftWrappingConfiguration": {
+      "typename": "GetGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Orders.GiftWrapping.GetGiftWrappingConfigurationResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Orders.GiftWrapping.GetGiftWrappingConfigurationResponse": {
+      "typename": "GetGiftWrappingConfigurationResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "BaseProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "IsActive": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "Name": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitSetID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "OrganizationUnitSet",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductSearchTemplateID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "ProductSearchTemplate",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ScriptID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "Script",
+            "isEvaID": true
           },
           "allowedValues": []
         }
@@ -281062,6 +281840,7 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.ResponseMessage",
+        "EVA.Core.GiftWrapping.GiftWrappingMode",
         "EVA.Core.GiftWrapping.GiftWrapDto",
         "EVA.Core.GiftWrapping.WrapLine"
       ],
@@ -281100,6 +281879,13 @@
           },
           "allowedValues": []
         },
+        "Mode": {
+          "type": {
+            "ref": "EVA.Core.GiftWrapping.GiftWrappingMode",
+            "args": []
+          },
+          "allowedValues": []
+        },
         "WrapIndividually": {
           "type": {
             "ref": "bool",
@@ -281117,16 +281903,160 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurations": {
+      "typename": "ListGiftWrappingConfigurations",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.GiftWrapping.GiftWrappingConfigurationFilter",
+        "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurationsResponse",
+        "EVA.Core.PagedRequestMessage`2"
+      ],
+      "extends": {
+        "ref": "EVA.Core.PagedRequestMessage`2",
+        "args": [
+          {
+            "ref": "EVA.Core.GiftWrapping.GiftWrappingConfigurationFilter",
+            "args": [],
+            "nullable": true
+          },
+          {
+            "ref": "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurationsResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurationsResponse": {
+      "typename": "ListGiftWrappingConfigurationsResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurationsResponse+Item",
+        "EVA.Core.PagedResponseMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.PagedResponseMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurationsResponse+Item",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurationsResponse+Item": {
+      "typename": "Item",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "BaseProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "IsActive": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "Name": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitSetID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "OrganizationUnitSet",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductSearchTemplateID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "ProductSearchTemplate",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ScriptID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "Script",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.Orders.GiftWrapping.ListGiftWrappingConfigurationsResponse"
+    },
     "EVA.Core.Orders.GiftWrapping.SetGiftWrappingOptionsOnOrder": {
       "typename": "SetGiftWrappingOptionsOnOrder",
       "assembly": "EVA.Core",
-      "description": "Set the GiftWrapping options on an Order.\n\nThere are 4 options:\n\n - Wrap the complete order: set `WrapOrder` to `true`\n - Wrap the complete order individually: set `WrapIndividually` to `true`\n - Wrap parts of the order: set `GiftWraps` with a set of wraps\n - Wrap nothing: set everything to `null`\n\nA `GiftWrap` consists out of an optional `Message` (could be printed on a card), an optional `GreetingCardProductID` and a set of `WrapLines`. A\n`WrapLine` has an `OrderLineID` and a `Quantity`.\n\nIf a `GreetingCardProductID` and/or `Message` is desired when the order should be completely wrapped, or without any giftwrapping at all, set these\nproperties on root level. In all other cases they should be set on the `GiftWraps`.",
+      "description": "Set the GiftWrapping options on an Order.\n\nFor product-based wrapping, set `Mode` to `Rich` and submit the complete `GiftWraps` collection.\nSelect one `GiftWrappingConfigurationID` per gift. Supply the parent `OrderLineID` for existing gifts.\nOptions match by `ProductID`; `OrderLineIDs` are output references only. Send an empty collection to clear.\n\nIn legacy mode there are 4 options:\n\n - Wrap the complete order: set `WrapOrder` to `true`\n - Wrap the complete order individually: set `WrapIndividually` to `true`\n - Wrap parts of the order: set `GiftWraps` with a set of wraps\n - Wrap nothing: set everything to `null`\n\nA `GiftWrap` consists out of an optional `Message` (could be printed on a card), an optional `GreetingCardProductID` and a set of `WrapLines`. A\n`WrapLine` has an `OrderLineID` and a `Quantity`.\n\nIf a `GreetingCardProductID` and/or `Message` is desired when the order should be completely wrapped, or without any giftwrapping at all, set these\nproperties on root level. In all other cases they should be set on the `GiftWraps`.",
       "usage": {
         "request": true
       },
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.RequestMessageWithEmptyResponse",
+        "EVA.Core.GiftWrapping.GiftWrappingMode",
         "EVA.Core.GiftWrapping.GiftWrapDto",
         "EVA.Core.GiftWrapping.WrapLine"
       ],
@@ -281169,6 +282099,16 @@
             "args": [],
             "nullable": true
           },
+          "stringLengthConstraint": {
+            "max": 2048
+          },
+          "allowedValues": []
+        },
+        "Mode": {
+          "type": {
+            "ref": "EVA.Core.GiftWrapping.GiftWrappingMode",
+            "args": []
+          },
           "allowedValues": []
         },
         "OrderID": {
@@ -281201,6 +282141,114 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Orders.GiftWrapping.UpdateGiftWrappingConfiguration": {
+      "typename": "UpdateGiftWrappingConfiguration",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "BaseProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "skippable": true,
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "GiftWrappingConfiguration",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "IsActive": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "skippable": true,
+          "allowedValues": []
+        },
+        "Name": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "skippable": true,
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "stringLengthConstraint": {
+            "max": 200
+          },
+          "allowedValues": []
+        },
+        "OrganizationUnitSetID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "skippable": true,
+          "datamodel": {
+            "name": "OrganizationUnitSet",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ProductSearchTemplateID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "skippable": true,
+          "datamodel": {
+            "name": "ProductSearchTemplate",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ScriptID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "skippable": true,
+          "datamodel": {
+            "name": "Script",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Orders.GiftWrappingOptionsForOrder": {
       "typename": "GiftWrappingOptionsForOrder",
       "assembly": "EVA.Core",
@@ -281209,6 +282257,7 @@
       },
       "typeArguments": [],
       "typeDependencies": [
+        "EVA.Core.GiftWrapping.GiftWrappingMode",
         "EVA.Core.GiftWrapping.GiftWrapDto"
       ],
       "properties": {
@@ -281239,6 +282288,13 @@
             "ref": "string",
             "args": [],
             "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Mode": {
+          "type": {
+            "ref": "EVA.Core.GiftWrapping.GiftWrappingMode",
+            "args": []
           },
           "allowedValues": []
         },
@@ -298355,6 +299411,7 @@
         "EVA.Core.Orders.CheckoutOptions.Options.ElectronicInvoiceOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.FiscalIDOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.FiscalRemarkOptionValue",
+        "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.LotteryNumberOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.PeppolOptionValue",
         "EVA.Core.Orders.CheckoutOptions.Options.PrepareBackOfHouseOptionValueData",
@@ -298427,6 +299484,11 @@
               },
               {
                 "ref": "EVA.Core.Orders.CheckoutOptions.Options.FiscalRemarkOptionValue",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Orders.CheckoutOptions.Options.GiftWrappingOptionValue",
                 "args": [],
                 "nullable": true
               },
@@ -493490,6 +494552,24 @@
       ]
     },
     {
+      "name": "GiftWrapping:InvalidMode",
+      "message": "Use the gift wrapping editor to change these gift wraps.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "GiftWrapping:InvalidSelection",
+      "message": "Select a valid gift wrapping configuration and options for each gift.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "GiftWrapping:AmbiguousQuantity",
+      "message": "Choose which gift to change before reducing the quantity.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
       "name": "GiftWrapping:NoGreetingCardProduct",
       "message": "The selected product is not a greetingcard.",
       "module": "EVA.Core",
@@ -512403,6 +513483,18 @@
     {
       "name": "Interbranch:CannotTransformReturnToSupplier",
       "message": "You cannot transform a ReturnToSupplier into an Interbranch order",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "GiftWrapping:InvalidBaseProduct",
+      "message": "The base wrapping product must be a service.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "GiftWrapping:InvalidAvailabilityScript",
+      "message": "Select an active gift wrapping configuration availability script.",
       "module": "EVA.Core",
       "arguments": []
     },
