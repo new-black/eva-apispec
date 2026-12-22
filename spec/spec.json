@@ -145939,6 +145939,40 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Management.BIDashboard.BIDashboardComponentProductTargetEntry": {
+      "typename": "BIDashboardComponentProductTargetEntry",
+      "assembly": "EVA.Core.Management",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "ProductID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The product that the target is for.",
+          "datamodel": {
+            "name": "Product",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "TargetValue": {
+          "type": {
+            "ref": "float128",
+            "args": []
+          },
+          "description": "The target value of this product, as configured.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Management.BIDashboard.BIDashboardComponentSeriesEntry": {
       "typename": "BIDashboardComponentSeriesEntry",
       "assembly": "EVA.Core.Management",
@@ -145970,6 +146004,7 @@
     "EVA.Core.Management.BIDashboard.BIDashboardSpecialTargetDayDto": {
       "typename": "BIDashboardSpecialTargetDayDto",
       "assembly": "EVA.Core.Management",
+      "description": "A special target day: an absolute target for one calendar day. GetDashboardComponentData uses it only for a component whose target adds up over the period, for example Revenue, TotalTransactions or HeroProducts. For a component with a fixed target (AverageOrderValue, AverageProductsPerBasket, MobileSalesPercentage, OverdueTasks, SFSExecutionTime, IdentifiedSales, and Custom or Revenue with conditions when the operation is AverageAmount) the day is stored and returned, but it has no effect on the target.",
       "usage": {
         "request": true
       },
@@ -146478,6 +146513,7 @@
             ],
             "nullable": true
           },
+          "description": "Special target days of the component. They have no effect on a component with a fixed target (see the description of a special target day).",
           "allowedValues": []
         },
         "SubscriptionID": {
@@ -147606,7 +147642,7 @@
             ],
             "nullable": true
           },
-          "description": "When provided, replaces the full set of special target days.",
+          "description": "When provided, replaces the full set of special target days. They have no effect on a component with a fixed target (see the description of a special target day).",
           "skippable": true,
           "allowedValues": []
         },
@@ -147764,6 +147800,7 @@
         "EVA.Core.BIDashboard.Models.BIDashboardComponentDisplayMethod",
         "EVA.Core.BIDashboard.Models.BIDashboardComponentTimeFrame",
         "EVA.Core.BIDashboard.Models.BIDashboardComponentDataStatus",
+        "EVA.Core.Management.BIDashboard.BIDashboardComponentProductTargetEntry",
         "EVA.Core.BIDashboard.Models.BIDashboardComponentValueUnit",
         "EVA.Core.Management.BIDashboard.BIDashboardComponentSeriesEntry",
         "EVA.Core.Management.BIDashboard.BIDashboardComponentDataMeta",
@@ -147855,6 +147892,21 @@
             "nullable": true
           },
           "description": "Freshness and coverage metadata from the BI API. Returned for every Status, including non-Ok ones -- ExpectedReadyAt is exactly what a materializing tile needs.",
+          "allowedValues": []
+        },
+        "ProductTargets": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Management.BIDashboard.BIDashboardComponentProductTargetEntry",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "The product targets of a HeroProducts component, one entry per product, as configured: the values are not pro-rated to the time frame. When the organization unit has a target exception with its own product targets, those are returned instead of the product targets of the component. Empty when the component has no product targets, and empty when Status is not Ok. The product targets are not part of Breakdown.",
           "allowedValues": []
         },
         "Series": {
