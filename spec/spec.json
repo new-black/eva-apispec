@@ -34633,6 +34633,24 @@
       }
     },
     {
+      "name": "RerouteFulfillment",
+      "assembly": "EVA.Core",
+      "path": "/message/RerouteFulfillment",
+      "method": "POST",
+      "requestType": "EVA.Core.Fulfillment.RerouteFulfillment",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "OrderFulfillments",
+            "scope": 4
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "ResendDigitalGiftCardMessage",
       "assembly": "EVA.Core",
       "path": "/message/ResendDigitalGiftCardMessage",
@@ -36196,6 +36214,24 @@
       "auth": {
         "requiredPermissions": [
           {}
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
+      "name": "SetPreferredFulfillmentOrganizationUnit",
+      "assembly": "EVA.Core",
+      "path": "/message/SetPreferredFulfillmentOrganizationUnit",
+      "method": "POST",
+      "requestType": "EVA.Core.Orders.SetPreferredFulfillmentOrganizationUnit",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "OrderFulfillments",
+            "scope": 2
+          }
         ],
         "agentApprovalRequired": true
       }
@@ -115760,6 +115796,14 @@
           },
           "allowedValues": []
         },
+        "IgnoreWhenOrchestrating": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether all physical fulfillment lines of this fulfillment are ignored in orchestration, so their supplier and sheet no longer block re-orchestrating the order lines. A fulfillment of which only some lines are ignored does not read as ignored; read the individual lines through ListOrderFulfillmentLines for the per-line value.",
+          "allowedValues": []
+        },
         "LastModificationTime": {
           "type": {
             "ref": "date",
@@ -116636,6 +116680,70 @@
         ]
       },
       "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Fulfillment.RerouteFulfillment": {
+      "typename": "RerouteFulfillment",
+      "assembly": "EVA.Core",
+      "description": "Takes an existing fulfillment out of orchestration and pushes its order lines back into orchestration, so the given preferred supplier can fulfill them.\n\n`OrderFulfillmentID` names the fulfillment; its order is taken from the fulfillment, and the request runs under that order's lock. An unknown fulfillment is refused with an `EntityNotFound` error. The whole fulfillment is re-routed: every order line it still has in orchestration re-routes with it. Order lines in other fulfillments of the order are left alone.\n\nThe preferred supplier is stored on the re-routed order lines and is required. When `IgnorePreviousFulfillments` is true, every fulfillment line that already exists for the re-routed order lines is marked to be ignored, so the order lines may return to the same supplier and sheet they came from (for example the sheet that routed the order before a handpicked supplier declined). Without it the previous fulfillment lines keep blocking their supplier and sheet.\n\nThe request is refused without changing anything, with an error whose type names the refusal: `RerouteFulfillment:NoActiveFulfillment` when the fulfillment has no order lines left in orchestration (for example because it was already re-routed or cancelled), `RerouteFulfillment:LinesAlreadyShipped` when one of its order lines is already shipped, `RerouteFulfillment:PickTaskStarted` when a ship-from-store pick task was started, and `RerouteFulfillment:ExportTriggered` when the warehouse export was triggered.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "IgnorePreviousFulfillments": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Marks the fulfillment lines that already exist for the re-routed order lines to be ignored, so re-orchestration may use their supplier and sheet again.",
+          "allowedValues": []
+        },
+        "OrderFulfillmentID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The fulfillment to re-route. All of its order lines are re-routed together.",
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "datamodel": {
+            "name": "OrderFulfillment",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "PreferredFulfillmentOrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The preferred supplier for the fulfillment of the re-routed order lines (the `OrganizationUnit` ID).",
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
       "enumValues": {}
     },
     "EVA.Core.Fulfillment.SetOrderFulfillmentOptions": {
@@ -207013,6 +207121,7 @@
             "FiscalRemark",
             "GiftWrapping",
             "LotteryNumber",
+            "ManualFulfillment",
             "OrderBackendIdentifier",
             "PartialShipment",
             "Peppol",
@@ -209833,6 +209942,7 @@
             "FiscalRemark",
             "GiftWrapping",
             "LotteryNumber",
+            "ManualFulfillment",
             "OrderBackendIdentifier",
             "PartialShipment",
             "Peppol",
@@ -264672,6 +264782,10 @@
             "nullable": true
           },
           "description": "Allows you to specify a preferred organization for doing the physical fulfillment of the OrderLine.\nDepending on your order orchestration configuration this can be a hard filter or merely a preference.",
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "isExternalID": true
+          },
           "allowedValues": []
         },
         "ProductID": {
@@ -265877,6 +265991,7 @@
             "FiscalRemark",
             "GiftWrapping",
             "LotteryNumber",
+            "ManualFulfillment",
             "OrderBackendIdentifier",
             "PartialShipment",
             "Peppol",
@@ -267062,6 +267177,7 @@
             "FiscalRemark",
             "GiftWrapping",
             "LotteryNumber",
+            "ManualFulfillment",
             "OrderBackendIdentifier",
             "PartialShipment",
             "Peppol",
@@ -273191,6 +273307,20 @@
           },
           "allowedValues": []
         },
+        "PreferredFulfillmentOrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The preferred supplier for fulfilling the order (`OrganizationUnit` ID). A preferred supplier on an order line overrides this value for that line.",
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "PreferredPriceDisplayMode": {
           "type": {
             "ref": "EVA.Core.Orders.Dto.OrderPreferredPriceDisplayMode",
@@ -274258,6 +274388,20 @@
             "args": []
           },
           "description": "The placement status of this orderline. `Placed` lines can no longer be changed to pickup or delivery through `ChangeOrderLinesToPickup` and `ChangeOrderLinesToDelivery`.",
+          "allowedValues": []
+        },
+        "PreferredFulfillmentOrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The preferred supplier for fulfilling this line (`OrganizationUnit` ID). When set it overrides the preferred supplier of the order.",
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
           "allowedValues": []
         },
         "PreSaleDate": {
@@ -284135,6 +284279,14 @@
           },
           "allowedValues": []
         },
+        "IgnoreWhenOrchestrating": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether all physical fulfillment lines of this fulfillment are ignored in orchestration, so their supplier and sheet no longer block re-orchestrating the order lines. A fulfillment of which only some lines are ignored does not read as ignored; read the individual lines through ListOrderFulfillmentLines for the per-line value.",
+          "allowedValues": []
+        },
         "LastModificationTime": {
           "type": {
             "ref": "date",
@@ -284331,6 +284483,14 @@
             "name": "OrderFulfillmentLine",
             "isEvaID": true
           },
+          "allowedValues": []
+        },
+        "IgnoreWhenOrchestrating": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether this fulfillment line is ignored in orchestration, so its supplier and sheet no longer block re-orchestrating the order line.",
           "allowedValues": []
         },
         "LastModificationTime": {
@@ -289924,6 +290084,19 @@
           "description": "Identifier for the shop where the order will be picked up, if any (`OrganizationUnit.BackendID`",
           "allowedValues": []
         },
+        "PreferredFulfillmentOrganizationUnitBackendID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Allows you to specify a preferred organization for doing the physical fulfillment of the whole order.\nAn OrderLine with its own PreferredFulfillmentOrganizationUnitBackendID overrides this value for that line.\nDepending on your order orchestration configuration this can be a hard filter or merely a preference.",
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "isExternalID": true
+          },
+          "allowedValues": []
+        },
         "Properties": {
           "type": {
             "ref": "EVA.Core.Orders.PushSalesOrderProperties",
@@ -291620,6 +291793,14 @@
             "nullable": true
           },
           "description": "The type of fulfillment option, if a shipping option is set on the fulfillment.",
+          "allowedValues": []
+        },
+        "IgnoreWhenOrchestrating": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether this fulfillment line is ignored in orchestration, so its supplier and sheet no longer block re-orchestrating the order line.",
           "allowedValues": []
         },
         "OrderFulfillmentLineID": {
@@ -296934,6 +297115,109 @@
         }
       },
       "enumValues": {}
+    },
+    "EVA.Core.Orders.SetPreferredFulfillmentOrganizationUnit": {
+      "typename": "SetPreferredFulfillmentOrganizationUnit",
+      "assembly": "EVA.Core",
+      "description": "Sets the preferred supplier for the fulfillment of an `Order` or of one of its `OrderLines`.\n\nThe preferred supplier is the `OrganizationUnit` ID of a supplier. A preferred supplier on an `OrderLine` overrides the preferred supplier of the `Order` for that line. Depending on the order orchestration configuration this is a hard filter or merely a preference.\n\nProvide `Assignments` to set the preferred supplier of one or more order lines, or omit `Assignments` to set the preferred supplier of the whole order through `PreferredFulfillmentOrganizationUnitID`; that value is ignored when `Assignments` is provided. `Assignments` must contain at least one assignment. Pass `null` as `PreferredFulfillmentOrganizationUnitID` to clear the stored value; omitting it in an order-level request also clears the stored value. In an assignment, pass `null` to clear the stored value of that order line. When one call assigns the same order line more than once, the last assignment wins. Setting a value that is already stored succeeds without changes. Updating the preferred supplier never re-orchestrates the order; use `RerouteFulfillment` for that.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse",
+        "EVA.Core.Orders.SetPreferredFulfillmentOrganizationUnit+PreferredFulfillmentAssignment"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "Assignments": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Orders.SetPreferredFulfillmentOrganizationUnit+PreferredFulfillmentAssignment",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "The preferred supplier assignments for order lines. Provide at least one.",
+          "allowedValues": []
+        },
+        "OrderID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The order whose preferred supplier is updated.",
+          "datamodel": {
+            "name": "Order",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "PreferredFulfillmentOrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The preferred supplier for the fulfillment of the whole order (the `OrganizationUnit` ID). Pass `null` or omit it to clear the stored value. Ignored when `Assignments` is provided.",
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Orders.SetPreferredFulfillmentOrganizationUnit+PreferredFulfillmentAssignment": {
+      "typename": "PreferredFulfillmentAssignment",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "OrderLineID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The order line whose preferred supplier is updated.",
+          "datamodel": {
+            "name": "OrderLine",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "PreferredFulfillmentOrganizationUnitID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The preferred supplier for the fulfillment (the `OrganizationUnit` ID). Pass `null` to clear the stored value.",
+          "datamodel": {
+            "name": "OrganizationUnit",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.Orders.SetPreferredFulfillmentOrganizationUnit"
     },
     "EVA.Core.Orders.SetRemarkOnOrder": {
       "typename": "SetRemarkOnOrder",
@@ -513207,6 +513491,30 @@
           }
         }
       ]
+    },
+    {
+      "name": "RerouteFulfillment:NoActiveFulfillment",
+      "message": "Cannot re-route: OrderFulfillment {0} has no order lines left in orchestration.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "RerouteFulfillment:LinesAlreadyShipped",
+      "message": "OrderFulfillment {0} can no longer be re-routed: one of its order lines is already shipped.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "RerouteFulfillment:PickTaskStarted",
+      "message": "OrderFulfillment {0} can no longer be re-routed: the ship-from-store pick task was already started.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "RerouteFulfillment:ExportTriggered",
+      "message": "OrderFulfillment {0} can no longer be re-routed: the warehouse export was already triggered.",
+      "module": "EVA.Core",
+      "arguments": []
     },
     {
       "name": "ShipOrderFulfillment:CannotShipNonPhysicalLines",
