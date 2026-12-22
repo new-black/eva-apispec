@@ -56,7 +56,7 @@
   "response_samples": [
     {
       "name": "200",
-      "sample": "{\n  \u0022NextPageToken\u0022: \u0022string\u0022,\n  \u0022PreviousPageToken\u0022: \u0022string\u0022,\n  \u0022Results\u0022: [\n    {\n      \u0022CreationTime\u0022: \u00222025-01-01\u0022,\n      \u0022Data\u0022: \u0022any valid json value\u0022,\n      \u0022FulfillmentMethod\u0022: \u0022string\u0022,\n      \u0022ID\u0022: 123,\n      \u0022LastModificationTime\u0022: \u00222025-01-01\u0022,\n      \u0022OrderDisplayID\u0022: \u0022string\u0022,\n      \u0022OrderID\u0022: 123,\n      \u0022OrderShipToOrganizationUnit\u0022: {\n        \u0022BackendID\u0022: \u0022string\u0022,\n        \u0022ID\u0022: 123,\n        \u0022Name\u0022: \u0022string\u0022,\n        \u0022Type\u0022: 4096\n      },\n      \u0022OrderSoldFromOrganizationUnit\u0022: {\n        \u0022BackendID\u0022: \u0022string\u0022,\n        \u0022ID\u0022: 123,\n        \u0022Name\u0022: \u0022string\u0022,\n        \u0022Type\u0022: 4096\n      },\n      \u0022OrderType\u0022: 1,\n      \u0022PreSaleShipmentDate\u0022: \u00222025-01-01\u0022,\n      \u0022ReferenceNumber\u0022: \u0022string\u0022,\n      \u0022Source\u0022: \u0022string\u0022,\n      \u0022Statuses\u0022: [\n        100\n      ],\n      \u0022SupplierOrganizationUnit\u0022: {\n        \u0022BackendID\u0022: \u0022string\u0022,\n        \u0022ID\u0022: 123,\n        \u0022Name\u0022: \u0022string\u0022,\n        \u0022Type\u0022: 4096\n      },\n      \u0022TransputJobID\u0022: 123\n    }\n  ]\n}"
+      "sample": "{\n  \u0022NextPageToken\u0022: \u0022string\u0022,\n  \u0022PreviousPageToken\u0022: \u0022string\u0022,\n  \u0022Results\u0022: [\n    {\n      \u0022CreationTime\u0022: \u00222025-01-01\u0022,\n      \u0022Data\u0022: \u0022any valid json value\u0022,\n      \u0022FulfillmentMethod\u0022: \u0022string\u0022,\n      \u0022ID\u0022: 123,\n      \u0022IgnoreWhenOrchestrating\u0022: true,\n      \u0022LastModificationTime\u0022: \u00222025-01-01\u0022,\n      \u0022OrderDisplayID\u0022: \u0022string\u0022,\n      \u0022OrderID\u0022: 123,\n      \u0022OrderShipToOrganizationUnit\u0022: {\n        \u0022BackendID\u0022: \u0022string\u0022,\n        \u0022ID\u0022: 123,\n        \u0022Name\u0022: \u0022string\u0022,\n        \u0022Type\u0022: 4096\n      },\n      \u0022OrderSoldFromOrganizationUnit\u0022: {\n        \u0022BackendID\u0022: \u0022string\u0022,\n        \u0022ID\u0022: 123,\n        \u0022Name\u0022: \u0022string\u0022,\n        \u0022Type\u0022: 4096\n      },\n      \u0022OrderType\u0022: 1,\n      \u0022PreSaleShipmentDate\u0022: \u00222025-01-01\u0022,\n      \u0022ReferenceNumber\u0022: \u0022string\u0022,\n      \u0022Source\u0022: \u0022string\u0022,\n      \u0022Statuses\u0022: [\n        100\n      ],\n      \u0022SupplierOrganizationUnit\u0022: {\n        \u0022BackendID\u0022: \u0022string\u0022,\n        \u0022ID\u0022: 123,\n        \u0022Name\u0022: \u0022string\u0022,\n        \u0022Type\u0022: 4096\n      },\n      \u0022TransputJobID\u0022: 123\n    }\n  ]\n}"
     },
     {
       "name": "400",
@@ -323,6 +323,15 @@
         "deprecation_notice": null,
         "description": "This is the ID of a \u0060OrderFulfillment\u0060",
         "type": "integer",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "IgnoreWhenOrchestrating",
+        "deprecation_notice": null,
+        "description": "Whether all physical fulfillment lines of this fulfillment are ignored in orchestration, so their supplier and sheet no longer block re-orchestrating the order lines. A fulfillment of which only some lines are ignored does not read as ignored; read the individual lines through ListOrderFulfillmentLines for the per-line value.",
+        "type": "boolean",
         "required": false,
         "properties_id": null,
         "one_of": null
