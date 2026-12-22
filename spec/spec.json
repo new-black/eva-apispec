@@ -66903,6 +66903,14 @@
           },
           "allowedValues": []
         },
+        "Property": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
         "Value": {
           "type": {
             "ref": "string",
@@ -66974,6 +66982,34 @@
         },
         "OrderType": {
           "value": 3,
+          "extends": []
+        },
+        "ProductBackendID": {
+          "value": 106,
+          "extends": []
+        },
+        "ProductBackendSystemID": {
+          "value": 109,
+          "extends": []
+        },
+        "ProductContent": {
+          "value": 104,
+          "extends": []
+        },
+        "ProductCustomID": {
+          "value": 107,
+          "extends": []
+        },
+        "ProductID": {
+          "value": 105,
+          "extends": []
+        },
+        "ProductManufacturerID": {
+          "value": 110,
+          "extends": []
+        },
+        "ProductName": {
+          "value": 108,
           "extends": []
         }
       }
@@ -456312,6 +456348,7 @@
             "args": [],
             "nullable": true
           },
+          "description": "When the monitor runs, as a cron expression in UTC (5 fields: minute hour day-of-month month day-of-week; 6 fields with seconds first are also accepted), for example '0 13 * * 1-5' for 13:00 UTC on weekdays. A scripted monitor runs at this time and sends its notification mails only from this run. Without a cron, a scripted monitor runs once a day and also notifies after an event.",
           "allowedValues": []
         },
         "Data": {
@@ -459173,6 +459210,7 @@
             "args": [],
             "nullable": true
           },
+          "description": "When the monitor runs, as a cron expression in UTC (5 fields: minute hour day-of-month month day-of-week; 6 fields with seconds first are also accepted), for example '0 13 * * 1-5' for 13:00 UTC on weekdays. A scripted monitor runs at this time and sends its notification mails only from this run. Without a cron, a scripted monitor runs once a day and also notifies after an event. The monitor is scheduled again when the cron changes.",
           "skippable": true,
           "allowedValues": []
         },
@@ -504765,6 +504803,18 @@
       "arguments": []
     },
     {
+      "name": "BIDashboard:ConditionPropertyRequired",
+      "message": "A condition on a product content property needs the name of the property.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "BIDashboard:ConditionPropertyNotAllowed",
+      "message": "Only a condition on a product content property can have a property name.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
       "name": "BIDashboard:AllComponentsAreRequiredForReordering",
       "message": "All components belonging to the scope must be provided for reordering.",
       "module": "EVA.Core",
@@ -515715,6 +515765,20 @@
     {
       "name": "Monitors:InvalidHandler",
       "message": "The handler with name {0} does not exist",
+      "module": "EVA.Monitor",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monitors:InvalidCron",
+      "message": "The cron expression {0} is not valid. Use 5 fields (minute hour day month weekday), or 6 fields with seconds first.",
       "module": "EVA.Monitor",
       "arguments": [
         {
