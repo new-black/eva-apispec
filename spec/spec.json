@@ -187028,6 +187028,20 @@
           "description": "Indicates if the subscription can be unsubscribed and if so, who can do the unsubscribe.",
           "allowedValues": []
         },
+        "AssortmentID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Business programs only. The assortment that orders with this program use instead of the assortment of the organization unit.\nSetting it makes `RequireCustomer` and `RequiresSubscribedCustomer` automatically true and `AutoSubscribeCustomer` false, because only subscribed customers can search this assortment.\nSet to null to fall back to the assortment of the organization unit.",
+          "datamodel": {
+            "name": "Assortment",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "AutoSubscribeCustomer": {
           "type": {
             "ref": "bool",
@@ -193437,6 +193451,20 @@
             "args": []
           },
           "description": "True when every active subscription has been recalculated against the published version. False while a publish is still being rolled out to subscribers by the calculation task.",
+          "allowedValues": []
+        },
+        "AssortmentID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Business programs only. The assortment that orders with this program use instead of the assortment of the organization unit.\nSetting it makes `RequireCustomer` and `RequiresSubscribedCustomer` automatically true and `AutoSubscribeCustomer` false, because only subscribed customers can search this assortment.\nSet to null to fall back to the assortment of the organization unit.",
+          "datamodel": {
+            "name": "Assortment",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
           "allowedValues": []
         },
         "AutoPublish": {
@@ -200132,6 +200160,21 @@
           "skippable": true,
           "allowedValues": []
         },
+        "AssortmentID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Business programs only. The assortment that orders with this program use instead of the assortment of the organization unit.\nSetting it makes `RequireCustomer` and `RequiresSubscribedCustomer` automatically true and `AutoSubscribeCustomer` false, because only subscribed customers can search this assortment.\nSet to null to fall back to the assortment of the organization unit.",
+          "skippable": true,
+          "datamodel": {
+            "name": "Assortment",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "AutoSubscribeCustomer": {
           "type": {
             "ref": "bool",
@@ -202485,6 +202528,21 @@
           },
           "description": "Indicates if the subscription can be unsubscribed and if so, who can do the unsubscribe.",
           "skippable": true,
+          "allowedValues": []
+        },
+        "AssortmentID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Business programs only. The assortment that orders with this program use instead of the assortment of the organization unit.\nSetting it makes `RequireCustomer` and `RequiresSubscribedCustomer` automatically true and `AutoSubscribeCustomer` false, because only subscribed customers can search this assortment.\nSet to null to fall back to the assortment of the organization unit.",
+          "skippable": true,
+          "datamodel": {
+            "name": "Assortment",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
           "allowedValues": []
         },
         "AutoSubscribeCustomer": {
@@ -273301,6 +273359,20 @@
           },
           "allowedValues": []
         },
+        "AssortmentID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The assortment that decides which products this order can sell: the assortment of the attached business program, or else the assortment of the sold from organization unit. Pass it as `AssortmentID` to `SearchProducts` to search the products that can be added to this order.",
+          "datamodel": {
+            "name": "Assortment",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "AutomaticCancellationDate": {
           "type": {
             "ref": "date",
@@ -327807,6 +327879,20 @@
             "ref": "string",
             "args": [],
             "nullable": true
+          },
+          "allowedValues": []
+        },
+        "AssortmentID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Searches in this assortment instead of the assortment of the current organization unit.\nEmployees and API users can use any assortment. Customers and anonymous users can only use the assortment of the current organization unit or of a business program they are subscribed to. Use the `AssortmentID` of the order to search the products that can be added to it.",
+          "datamodel": {
+            "name": "Assortment",
+            "supportsCustomID": true,
+            "isEvaID": true
           },
           "allowedValues": []
         },
@@ -502840,6 +502926,25 @@
       "arguments": []
     },
     {
+      "name": "Assortments:AssortmentWithoutContentCulture",
+      "message": "Assortment {0} has no content culture, so its products cannot be searched.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assortments:AssortmentInUseByLoyaltyProgram",
+      "message": "This Assortment is still set on a loyalty program and cannot be deleted. Remove it from the loyalty program first.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
       "name": "ProductRelation:ProductRelationTypeOfTypeGroupCannotHaveAStockRelationType",
       "message": "ProductRelationType of type `Group` cannot have a StockRelationType.",
       "module": "EVA.Core",
@@ -503468,6 +503573,12 @@
     {
       "name": "LoyaltyPrograms:RestrictToCompanyRelationOnlyOnB2B",
       "message": "RestrictToCompanyRelation can only be enabled on a business program.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "LoyaltyPrograms:AssortmentOnlyOnB2B",
+      "message": "An assortment can only be set on a business program.",
       "module": "EVA.Core",
       "arguments": []
     },
@@ -508272,6 +508383,12 @@
     {
       "name": "OrderLineCreator:OrderBeforePreSaleDate",
       "message": "Can't add a line with a product whose pre-sale date has not been reached.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "OrderLineCreator:ProductNotInAssortment",
+      "message": "Can't add a line with a product that is not in the assortment of this order.",
       "module": "EVA.Core",
       "arguments": []
     },
