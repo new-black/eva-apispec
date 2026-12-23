@@ -4902,6 +4902,22 @@
       }
     },
     {
+      "name": "CreateLoyaltyPass",
+      "assembly": "EVA.Core",
+      "path": "/message/CreateLoyaltyPass",
+      "method": "POST",
+      "requestType": "EVA.Core.Users.Subscriptions.CreateLoyaltyPass",
+      "responseType": "EVA.Core.Users.Subscriptions.CreateLoyaltyPassResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2051
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "CreateLoyaltyProgram",
       "assembly": "EVA.Core.Management",
       "path": "/message/CreateLoyaltyProgram",
@@ -18913,6 +18929,23 @@
           }
         ],
         "agentApprovalRequired": true
+      }
+    },
+    {
+      "name": "GetLoyaltyPass",
+      "assembly": "EVA.Core.Management",
+      "path": "/message/GetLoyaltyPass",
+      "method": "POST",
+      "requestType": "EVA.Core.Management.Loyalty.GetLoyaltyPass",
+      "responseType": "EVA.Core.Management.Loyalty.GetLoyaltyPassResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "LoyaltyPrograms",
+            "scope": 8
+          }
+        ]
       }
     },
     {
@@ -87319,6 +87352,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -87415,6 +87449,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -87487,6 +87526,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -91419,6 +91459,94 @@
       },
       "enumValues": {},
       "parent": "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData"
+    },
+    "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData": {
+      "typename": "ProductMarkdownTieredPercentageDiscountActionData",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.DataModels.FinancialDespersionType",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData+Tier"
+      ],
+      "properties": {
+        "ExcludeNonMarkdownLines": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "FinancialDispersion": {
+          "type": {
+            "ref": "EVA.Core.DataModels.FinancialDespersionType",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "FinancialDispersionScriptID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "MaximumMarkdownPercentage": {
+          "type": {
+            "ref": "float128",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "Tiers": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData+Tier",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData+Tier": {
+      "typename": "Tier",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "DiscountPercentage": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "allowedValues": []
+        },
+        "MarkdownPercentage": {
+          "type": {
+            "ref": "float128",
+            "args": []
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData"
     },
     "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData": {
       "typename": "ProductQuantityTieredAmountDiscountActionData",
@@ -142308,6 +142436,295 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassData": {
+      "typename": "ILoyaltyPassData",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassIssuerData": {
+      "typename": "ILoyaltyPassIssuerData",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Loyalty.PassIssuers.LoyaltyPassValueKey": {
+      "typename": "LoyaltyPassValueKey",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "FirstName": {
+          "extends": []
+        },
+        "LastName": {
+          "value": 1,
+          "extends": []
+        },
+        "MemberNumber": {
+          "value": 2,
+          "extends": []
+        },
+        "Points": {
+          "value": 3,
+          "extends": []
+        },
+        "ProgramName": {
+          "value": 5,
+          "extends": []
+        },
+        "Tier": {
+          "value": 4,
+          "extends": []
+        }
+      }
+    },
+    "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorCustomFieldMapping": {
+      "typename": "PasscreatorCustomFieldMapping",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "CustomFieldID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The user custom field to put in the field. Only custom fields of type User can be mapped.",
+          "datamodel": {
+            "name": "CustomField",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Label": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The field name in the Passcreator template. Case, spaces, underscores and dashes are ignored when matching.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorLoyaltyValueMapping": {
+      "typename": "PasscreatorLoyaltyValueMapping",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Loyalty.PassIssuers.LoyaltyPassValueKey"
+      ],
+      "properties": {
+        "Label": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The field name in the Passcreator template. Case, spaces, underscores and dashes are ignored when matching.",
+          "allowedValues": []
+        },
+        "Value": {
+          "type": {
+            "ref": "EVA.Core.Loyalty.PassIssuers.LoyaltyPassValueKey",
+            "args": []
+          },
+          "description": "The loyalty value to put in the field.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassData": {
+      "typename": "PasscreatorPassData",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "DownloadUrl": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "EmailSent": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "True when an email with the pass was requested at Passcreator. Passcreator only sends it when the template has a sendout email.",
+          "allowedValues": []
+        },
+        "PassData": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The .pkpass file, base64 encoded.",
+          "allowedValues": []
+        },
+        "PassTypeID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The pass type identifier read from the pass.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassIssuerSettings": {
+      "typename": "PasscreatorPassIssuerSettings",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorLoyaltyValueMapping",
+        "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorUserFieldMapping",
+        "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorCustomFieldMapping"
+      ],
+      "properties": {
+        "CustomFields": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorCustomFieldMapping",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "User custom fields and the template field they go in. Only custom fields of type User can be mapped.",
+          "allowedValues": []
+        },
+        "EndpointConfigurationID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The endpoint configuration of the Passcreator account. Its token is the Passcreator API key, sent as the raw Authorization header.",
+          "datamodel": {
+            "name": "EndpointConfiguration",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Fields": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorUserFieldMapping",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "User properties and the template field they go in.",
+          "allowedValues": []
+        },
+        "LoyaltyValues": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorLoyaltyValueMapping",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "Loyalty values (member number, points, tier, program name) and the template field they go in.",
+          "allowedValues": []
+        },
+        "TemplateID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The ID of the Passcreator pass template.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorUserFieldMapping": {
+      "typename": "PasscreatorUserFieldMapping",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "Label": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The field name in the Passcreator template. Case, spaces, underscores and dashes are ignored when matching.",
+          "allowedValues": []
+        },
+        "Property": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The name of the user property to put in the field, for example FirstName.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Loyalty.PointAwardingRuleType": {
       "typename": "PointAwardingRuleType",
       "assembly": "EVA.Core",
@@ -166391,6 +166808,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -166505,6 +166923,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -166582,6 +167005,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -168199,6 +168623,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -168307,6 +168732,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -168388,6 +168818,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -169699,6 +170130,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -169809,6 +170241,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -169881,6 +170318,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -171483,6 +171921,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -171585,6 +172024,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -171666,6 +172110,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -173771,6 +174216,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -175030,6 +175476,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -175138,6 +175585,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -175215,6 +175667,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -176388,6 +176841,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -176490,6 +176944,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -176571,6 +177030,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -177257,6 +177717,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -177372,6 +177833,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -177444,6 +177910,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -178257,6 +178724,7 @@
         "EVA.Core.Discounts.PickAProductTieredDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductAmountTieredPercentageDiscountActionData",
+        "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
         "EVA.Core.Discounts.ProductQuantityTieredPercentageDiscountActionData",
         "EVA.Core.Discounts.ProductSetAmountDiscountActionData",
@@ -178365,6 +178833,11 @@
                 "nullable": true
               },
               {
+                "ref": "EVA.Core.Discounts.ProductMarkdownTieredPercentageDiscountActionData",
+                "args": [],
+                "nullable": true
+              },
+              {
                 "ref": "EVA.Core.Discounts.ProductQuantityTieredAmountDiscountActionData",
                 "args": [],
                 "nullable": true
@@ -178446,6 +178919,7 @@
             "V2:TIEREDPICKAPRODUCT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTAMOUNTTIEREDDISCOUNTPERCENTAGE",
+            "V2:PRODUCTMARKDOWNTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTAMOUNT",
             "V2:PRODUCTQUANTITYTIEREDDISCOUNTPERCENTAGE",
             "V2:PRODUCTSETDISCOUNTAMOUNT",
@@ -186995,6 +187469,8 @@
         "EVA.Core.Loyalty.EmptyTierPolicyData",
         "EVA.Core.Loyalty.CustomTierPolicyData",
         "EVA.Core.Loyalty.FixedDateTierPolicyData",
+        "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassIssuerData",
+        "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassIssuerSettings",
         "EVA.Core.DataModels.ResubscribeHandlingType",
         "EVA.Core.DataModels.AllowUnsubscribeByType",
         "EVA.Core.DataModels.BenefitReloadPolicy",
@@ -187243,6 +187719,37 @@
             "max": 200
           },
           "allowedValues": []
+        },
+        "PassIssuerData": {
+          "type": {
+            "ref": "option",
+            "args": [
+              {
+                "ref": "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassIssuerSettings",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "shared": {
+              "ref": "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassIssuerData",
+              "args": [],
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "description": "The settings of the pass issuer.",
+          "allowedValues": []
+        },
+        "PassIssuerType": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The pass issuer that creates wallet passes for the members of this program. Empty: members get no pass.",
+          "allowedValues": [
+            "PASSCREATOR"
+          ]
         },
         "PointExpirationPolicyData": {
           "type": {
@@ -191037,6 +191544,129 @@
       "enumValues": {},
       "parent": "EVA.Core.Management.Loyalty.GetAssortmentRuleBenefitsResponse"
     },
+    "EVA.Core.Management.Loyalty.GetLoyaltyPass": {
+      "typename": "GetLoyaltyPass",
+      "assembly": "EVA.Core.Management",
+      "description": "Get the wallet pass of a user's subscription to a loyalty program, and where it stands towards its pass issuer.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Management.Loyalty.GetLoyaltyPassResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "UserSubscriptionID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "UserSubscription",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Management.Loyalty.GetLoyaltyPassResponse": {
+      "typename": "GetLoyaltyPassResponse",
+      "assembly": "EVA.Core.Management",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "DeletedAtIssuer": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Set when the last thing sent to the pass issuer was the end of the pass.",
+          "allowedValues": []
+        },
+        "FailureCount": {
+          "type": {
+            "ref": "int32",
+            "args": []
+          },
+          "description": "The number of times in a row that sending a change failed.",
+          "allowedValues": []
+        },
+        "Found": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "False when the subscription has no pass.",
+          "allowedValues": []
+        },
+        "InvalidatedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Set when a change is waiting to be sent to the pass issuer.",
+          "allowedValues": []
+        },
+        "Issuer": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "IssuerPassID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The identifier of the pass at the pass issuer.",
+          "allowedValues": []
+        },
+        "UpdatedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "When the pass issuer last received a change.",
+          "allowedValues": []
+        },
+        "VoidedAt": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Set when the subscription ended: the pass must not be valid.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Management.Loyalty.GetLoyaltyPointPolicies": {
       "typename": "GetLoyaltyPointPolicies",
       "assembly": "EVA.Core.Management",
@@ -193416,6 +194046,8 @@
         "EVA.Core.Loyalty.EmptyTierPolicyData",
         "EVA.Core.Loyalty.CustomTierPolicyData",
         "EVA.Core.Loyalty.FixedDateTierPolicyData",
+        "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassIssuerData",
+        "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassIssuerSettings",
         "EVA.Core.DataModels.ResubscribeHandlingType",
         "EVA.Core.DataModels.AllowUnsubscribeByType",
         "EVA.Core.DataModels.BenefitReloadPolicy",
@@ -193740,6 +194372,37 @@
             "nullable": true
           },
           "allowedValues": []
+        },
+        "PassIssuerData": {
+          "type": {
+            "ref": "option",
+            "args": [
+              {
+                "ref": "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassIssuerSettings",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "shared": {
+              "ref": "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassIssuerData",
+              "args": [],
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "description": "The settings of the pass issuer.",
+          "allowedValues": []
+        },
+        "PassIssuerType": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The pass issuer that creates wallet passes for the members of this program. Empty: members get no pass.",
+          "allowedValues": [
+            "PASSCREATOR"
+          ]
         },
         "PointExpirationPolicyData": {
           "type": {
@@ -202501,6 +203164,8 @@
         "EVA.Core.Loyalty.EmptyTierPolicyData",
         "EVA.Core.Loyalty.CustomTierPolicyData",
         "EVA.Core.Loyalty.FixedDateTierPolicyData",
+        "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassIssuerData",
+        "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassIssuerSettings",
         "EVA.Core.DataModels.ResubscribeHandlingType",
         "EVA.Core.DataModels.AllowUnsubscribeByType",
         "EVA.Core.DataModels.BenefitReloadPolicy",
@@ -202774,6 +203439,39 @@
             "max": 200
           },
           "allowedValues": []
+        },
+        "PassIssuerData": {
+          "type": {
+            "ref": "option",
+            "args": [
+              {
+                "ref": "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassIssuerSettings",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "shared": {
+              "ref": "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassIssuerData",
+              "args": [],
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "description": "The settings of the pass issuer.",
+          "skippable": true,
+          "allowedValues": []
+        },
+        "PassIssuerType": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The pass issuer that creates wallet passes for the members of this program. Empty: members get no pass.",
+          "skippable": true,
+          "allowedValues": [
+            "PASSCREATOR"
+          ]
         },
         "PointExpirationPolicyData": {
           "type": {
@@ -422193,6 +422891,119 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Users.Subscriptions.CreateLoyaltyPass": {
+      "typename": "CreateLoyaltyPass",
+      "assembly": "EVA.Core",
+      "description": "Creates the wallet pass of a user's subscription to a loyalty program through the pass issuer of that program. Calling it again returns the existing pass. Created is false, without an error, when the program has no pass issuer.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Users.Subscriptions.CreateLoyaltyPassResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "SendEmail": {
+          "type": {
+            "ref": "bool",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Let the pass issuer email the pass to the user. Defaults to true.",
+          "allowedValues": []
+        },
+        "UserSubscriptionID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "UserSubscription",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Users.Subscriptions.CreateLoyaltyPassResponse": {
+      "typename": "CreateLoyaltyPassResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassData",
+        "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassData"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "Created": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "False when nothing was created because the loyalty program has no pass issuer.",
+          "allowedValues": []
+        },
+        "Data": {
+          "type": {
+            "ref": "option",
+            "args": [
+              {
+                "ref": "EVA.Core.Loyalty.PassIssuers.Passcreator.PasscreatorPassData",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "shared": {
+              "ref": "EVA.Core.Loyalty.PassIssuers.ILoyaltyPassData",
+              "args": [],
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "description": "What the pass issuer returns for the pass, for example the pass file or a link to it.",
+          "allowedValues": []
+        },
+        "Issuer": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The pass issuer that created the pass. It determines the shape of Data.",
+          "allowedValues": [
+            "PASSCREATOR"
+          ]
+        },
+        "IssuerPassID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The identifier of the pass at the pass issuer.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Users.Subscriptions.GetAllSubscriptionsByUserID": {
       "typename": "GetAllSubscriptionsByUserID",
       "assembly": "EVA.Core",
@@ -495987,6 +496798,111 @@
       "message": "LeniencyDays cannot be negative.",
       "module": "EVA.Core",
       "arguments": []
+    },
+    {
+      "name": "LoyaltyPassIssuer:UnknownPassIssuer",
+      "message": "The pass issuer '{0}' does not exist.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "LoyaltyPassIssuer:InvalidSettings",
+      "message": "The pass issuer settings of the loyalty program are missing or invalid.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "LoyaltyPassIssuer:IssuerFailed",
+      "message": "The pass issuer could not process the pass: {0}",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "LoyaltyPassIssuer:SubscriptionNotActive",
+      "message": "The subscription is not active.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Passcreator:SettingsRequired",
+      "message": "The Passcreator settings are required.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Passcreator:EndpointInvalid",
+      "message": "The endpoint configuration must exist, be enabled and be of type Http.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Passcreator:TemplateIDRequired",
+      "message": "The Passcreator TemplateID is required.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Passcreator:FieldsRequired",
+      "message": "At least one field mapping is required.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Passcreator:DuplicateField",
+      "message": "The field '{0}' is mapped more than once.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Passcreator:UnknownUserProperty",
+      "message": "'{0}' is not a user property that can be mapped.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Passcreator:InvalidCustomField",
+      "message": "Custom field {0} does not exist or is not a user custom field.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
     },
     {
       "name": "EvaClient:CallFailed",
