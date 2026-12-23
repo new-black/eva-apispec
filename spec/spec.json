@@ -1578,9 +1578,7 @@
       "auth": {
         "requiredPermissions": [
           {
-            "types": 2049,
-            "functionality": "Companies",
-            "scope": 31
+            "types": 2051
           }
         ],
         "agentApprovalRequired": true
@@ -12782,9 +12780,7 @@
       "auth": {
         "requiredPermissions": [
           {
-            "types": 2049,
-            "functionality": "Companies",
-            "scope": 31
+            "types": 2051
           }
         ],
         "agentApprovalRequired": true
@@ -16950,6 +16946,22 @@
             "types": 2051
           }
         ]
+      }
+    },
+    {
+      "name": "GetConsumerCompanyUser",
+      "assembly": "EVA.Core",
+      "path": "/message/GetConsumerCompanyUser",
+      "method": "POST",
+      "requestType": "EVA.Core.Companies.GetConsumerCompanyUser",
+      "responseType": "EVA.Core.Companies.GetConsumerCompanyUserResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2051
+          }
+        ],
+        "agentApprovalRequired": true
       }
     },
     {
@@ -30394,6 +30406,22 @@
       }
     },
     {
+      "name": "ListUserConsumerCompanies",
+      "assembly": "EVA.Core",
+      "path": "/message/ListUserConsumerCompanies",
+      "method": "POST",
+      "requestType": "EVA.Core.Companies.ListUserConsumerCompanies",
+      "responseType": "EVA.Core.Companies.ListUserConsumerCompaniesResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2051
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "ListUserEmailAddresses",
       "assembly": "EVA.Core",
       "path": "/message/ListUserEmailAddresses",
@@ -34988,6 +35016,22 @@
             "types": 2049,
             "functionality": "Scripts",
             "scope": 2
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
+      "name": "RevokeConsumerCompanyUserBusinessProgram",
+      "assembly": "EVA.Core",
+      "path": "/message/RevokeConsumerCompanyUserBusinessProgram",
+      "method": "POST",
+      "requestType": "EVA.Core.Companies.RevokeConsumerCompanyUserBusinessProgram",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2051
           }
         ],
         "agentApprovalRequired": true
@@ -70578,7 +70622,7 @@
     "EVA.Core.Companies.ApproveConsumerCompanyUserBusinessProgram": {
       "typename": "ApproveConsumerCompanyUserBusinessProgram",
       "assembly": "EVA.Core",
-      "description": "Grants a business program that requires approval to an approved user of the company. Customers need to be an approved admin of the company.",
+      "description": "Grants a business program that requires approval to an approved user of the company. The program needs to be linked to the company, or to a company it is part of that allows the program in its child companies. Customers need to be an approved admin of the company.",
       "usage": {
         "request": true
       },
@@ -70602,7 +70646,7 @@
             "ref": "id",
             "args": []
           },
-          "description": "The business program to grant. It needs to be linked to the company of the user.",
+          "description": "The business program to grant. It needs to be linked to the company of the user, or to a company that one is part of.",
           "datamodel": {
             "name": "LoyaltyProgram",
             "supportsCustomID": true,
@@ -70647,6 +70691,14 @@
         ]
       },
       "properties": {
+        "AllowInChildCompanies": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "When true, the link also applies to all companies that are part of the company, all the way down. A company is covered by at most one link per business program, so the program cannot be linked to a company that is already covered by another link, or that is covered by this one.",
+          "allowedValues": []
+        },
         "BusinessProgramID": {
           "type": {
             "ref": "id",
@@ -70795,6 +70847,19 @@
           },
           "allowedValues": []
         },
+        "ParentCompanyID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "ParticipantID": {
           "type": {
             "ref": "string",
@@ -70894,6 +70959,14 @@
       "typeArguments": [],
       "typeDependencies": [],
       "properties": {
+        "AllowInChildCompanies": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "When true, the link also applies to all companies that are part of the company that holds the link.",
+          "allowedValues": []
+        },
         "BusinessProgramID": {
           "type": {
             "ref": "id",
@@ -70928,6 +71001,20 @@
           },
           "allowedValues": []
         },
+        "InheritedFromCompanyID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The company that holds the link when the link is not with the listed company itself but applies to it because it is part of that company.",
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "RequiresApproval": {
           "type": {
             "ref": "bool",
@@ -70958,6 +71045,11 @@
             "nullable": true
           },
           "description": "The employee or company admin that approved the link. Empty for links that were approved automatically because the company does not require verification.",
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "ApprovedByID is deprecated and is scheduled to be removed in 2.0.905: Use `GetConsumerCompanyUser` instead.."
+          },
           "datamodel": {
             "name": "User",
             "supportsCustomID": true,
@@ -70973,6 +71065,11 @@
             "nullable": true
           },
           "description": "When the link was approved. Empty for links that were approved automatically.",
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "ApprovedOn is deprecated and is scheduled to be removed in 2.0.905: Use `GetConsumerCompanyUser` instead.."
+          },
           "allowedValues": []
         },
         "CreationTime": {
@@ -70981,6 +71078,11 @@
             "args": []
           },
           "description": "When the user was linked to the company.",
+          "deprecated": {
+            "announced": 860,
+            "active": 886,
+            "comment": "CreationTime is deprecated and is scheduled to be removed in 2.0.905: Use `GetConsumerCompanyUser` instead.."
+          },
           "allowedValues": []
         },
         "EmailAddress": {
@@ -70989,7 +71091,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "Email address of the linked user. Empty when the employee is not allowed to see the user.",
+          "description": "Email address of the linked user.",
           "allowedValues": []
         },
         "FirstName": {
@@ -70998,7 +71100,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "First name of the linked user. Empty when the employee is not allowed to see the user.",
+          "description": "First name of the linked user.",
           "allowedValues": []
         },
         "ID": {
@@ -71019,7 +71121,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "Last name of the linked user. Empty when the employee is not allowed to see the user.",
+          "description": "Last name of the linked user.",
           "allowedValues": []
         },
         "Role": {
@@ -71198,6 +71300,20 @@
             "name": "Order",
             "supportsCustomID": true,
             "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ParentCompanyID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The company this company is part of. Once set it cannot be changed or cleared. A hierarchy has at most 10 levels. Customers can only set a company they are an approved admin of, or of a company it is part of that includes child companies. They cannot set `UserID` together with it: the new company starts without users.",
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
             "isEvaID": true
           },
           "allowedValues": []
@@ -71575,6 +71691,20 @@
           },
           "allowedValues": []
         },
+        "HasChildren": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether other companies are part of this company.",
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
         "HasUsers": {
           "type": {
             "ref": "bool",
@@ -71631,6 +71761,20 @@
           },
           "requiredAllowEmpty": {
             "current": false
+          },
+          "allowedValues": []
+        },
+        "ParentCompanyID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The company this company is part of.",
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
           },
           "allowedValues": []
         },
@@ -71746,6 +71890,241 @@
           "type": {
             "ref": "EVA.Core.Auditing.Components.AuditingVatNumberValidationResult",
             "args": []
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Companies.GetConsumerCompanyUser": {
+      "typename": "GetConsumerCompanyUser",
+      "assembly": "EVA.Core",
+      "description": "Retrieves the link between a user and a consumer company, with the business programs that were granted to the user through it. Employees need the Companies View functionality, customers need to be an approved admin of the company.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Companies.GetConsumerCompanyUserResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The ID of the link between the user and the company.",
+          "datamodel": {
+            "name": "CompanyUser",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Companies.GetConsumerCompanyUserBusinessProgramDto": {
+      "typename": "GetConsumerCompanyUserBusinessProgramDto",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "BusinessProgramID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "LoyaltyProgram",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "BusinessProgramName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Name of the business program.",
+          "allowedValues": []
+        },
+        "GrantedOn": {
+          "type": {
+            "ref": "date",
+            "args": []
+          },
+          "description": "When the business program was granted to the user.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Companies.GetConsumerCompanyUserResponse": {
+      "typename": "GetConsumerCompanyUserResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.DataModels.CompanyUserStatus",
+        "EVA.Core.DataModels.CompanyUserRole",
+        "EVA.Core.Companies.GetConsumerCompanyUserBusinessProgramDto"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "ApprovedByID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The employee or company admin that approved the link. Empty for links that were approved automatically because the company does not require verification.",
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "ApprovedOn": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "When the link was approved. Empty for links that were approved automatically.",
+          "allowedValues": []
+        },
+        "BusinessPrograms": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Companies.GetConsumerCompanyUserBusinessProgramDto",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "The business programs that were granted to the user through this link.",
+          "allowedValues": []
+        },
+        "CompanyID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "CreationTime": {
+          "type": {
+            "ref": "date",
+            "args": []
+          },
+          "description": "When the user was linked to the company.",
+          "allowedValues": []
+        },
+        "EmailAddress": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Email address of the linked user.",
+          "allowedValues": []
+        },
+        "FirstName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "First name of the linked user.",
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The ID of the link between the user and the company.",
+          "datamodel": {
+            "name": "CompanyUser",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "IncludeChildCompanies": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether the user also has access to the companies that are part of this company.",
+          "allowedValues": []
+        },
+        "LastName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Last name of the linked user.",
+          "allowedValues": []
+        },
+        "Role": {
+          "type": {
+            "ref": "EVA.Core.DataModels.CompanyUserRole",
+            "args": []
+          },
+          "description": "The role of the user within the company. Not related to EVA roles.",
+          "allowedValues": []
+        },
+        "Status": {
+          "type": {
+            "ref": "EVA.Core.DataModels.CompanyUserStatus",
+            "args": []
+          },
+          "description": "Pending links need to be approved before the user can act on behalf of the company. Only relevant when the company requires verification.",
+          "allowedValues": []
+        },
+        "UserID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The user linked to the company.",
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
           },
           "allowedValues": []
         }
@@ -72063,6 +72442,20 @@
           },
           "allowedValues": []
         },
+        "ParentCompanyID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Only returns the companies that are part of this company.",
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "RegistrationNumber": {
           "type": {
             "ref": "string",
@@ -72204,6 +72597,20 @@
           },
           "requiredAllowEmpty": {
             "current": false
+          },
+          "allowedValues": []
+        },
+        "ParentCompanyID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The company this company is part of.",
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
           },
           "allowedValues": []
         },
@@ -72762,6 +73169,167 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Companies.ListUserConsumerCompanies": {
+      "typename": "ListUserConsumerCompanies",
+      "assembly": "EVA.Core",
+      "description": "Lists the consumer companies a user has an approved link with, and whether the user is an admin of them. Without a `UserID` this lists the companies of the user making the request. Customers can only list their own companies, employees need to be able to view the user.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Companies.ListUserConsumerCompaniesFilter",
+        "EVA.Core.Companies.ListUserConsumerCompaniesResponse",
+        "EVA.Core.PagedRequestMessage`2"
+      ],
+      "extends": {
+        "ref": "EVA.Core.PagedRequestMessage`2",
+        "args": [
+          {
+            "ref": "EVA.Core.Companies.ListUserConsumerCompaniesFilter",
+            "args": [],
+            "nullable": true
+          },
+          {
+            "ref": "EVA.Core.Companies.ListUserConsumerCompaniesResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Companies.ListUserConsumerCompaniesFilter": {
+      "typename": "ListUserConsumerCompaniesFilter",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "ParentCompanyID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Only returns the companies that are directly part of this company, that the user has access to: through their own link, or through a link with this company or a company above it that includes child companies.",
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "UserID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The user to list the companies of. Defaults to the user making the request, customers can only list their own companies.",
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Companies.ListUserConsumerCompaniesItem": {
+      "typename": "ListUserConsumerCompaniesItem",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "HasChildren": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether other companies are part of this company.",
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "IsAdmin": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether the user is an admin of the company, with their own link or with a link that includes child companies.",
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
+        "Name": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Companies.ListUserConsumerCompaniesResponse": {
+      "typename": "ListUserConsumerCompaniesResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.Companies.ListUserConsumerCompaniesItem",
+        "EVA.Core.PagedResponseMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.PagedResponseMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Companies.ListUserConsumerCompaniesItem",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
     "EVA.Core.Companies.RemoveConsumerCompanyUser": {
       "typename": "RemoveConsumerCompanyUser",
       "assembly": "EVA.Core",
@@ -72784,6 +73352,56 @@
         ]
       },
       "properties": {
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The ID of the link between the user and the company.",
+          "datamodel": {
+            "name": "CompanyUser",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Companies.RevokeConsumerCompanyUserBusinessProgram": {
+      "typename": "RevokeConsumerCompanyUserBusinessProgram",
+      "assembly": "EVA.Core",
+      "description": "Takes a business program that requires approval away from a user of the company. The user is unsubscribed unless another company grants the program as well. Customers need to be an approved admin of the company.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.EmptyResponseMessage",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "BusinessProgramID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The business program to revoke. It needs to be granted to the user through this company.",
+          "datamodel": {
+            "name": "LoyaltyProgram",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "ID": {
           "type": {
             "ref": "id",
@@ -73203,7 +73821,7 @@
     "EVA.Core.Companies.SetConsumerCompanyUserRole": {
       "typename": "SetConsumerCompanyUserRole",
       "assembly": "EVA.Core",
-      "description": "Sets the role of a user within a consumer company. Company roles are not related to EVA roles. Employees need the EditCompanyUserRole functionality, customers need to be an approved admin of the company.",
+      "description": "Sets the role of a user within a consumer company. Company roles are not related to EVA roles. Employees need the EditCompanyUserRole functionality, customers need to be an approved admin of the company and cannot change `IncludeChildCompanies`.",
       "usage": {
         "request": true
       },
@@ -73233,6 +73851,15 @@
             "name": "CompanyUser",
             "isEvaID": true
           },
+          "allowedValues": []
+        },
+        "IncludeChildCompanies": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "Whether the user also has access to the companies that are part of this company: placing orders for them, and for admins managing their users. Only employees can change it. Leave empty to keep the current value.",
+          "skippable": true,
           "allowedValues": []
         },
         "Role": {
@@ -73416,6 +74043,20 @@
           },
           "allowedValues": []
         },
+        "ParentCompanyID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The company this company is part of. Once set it cannot be changed or cleared. A hierarchy has at most 10 levels. Only employees and API users may set this.",
+          "skippable": true,
+          "datamodel": {
+            "name": "Company",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
         "ParticipantID": {
           "type": {
             "ref": "string",
@@ -73572,6 +74213,15 @@
         ]
       },
       "properties": {
+        "AllowInChildCompanies": {
+          "type": {
+            "ref": "bool",
+            "args": []
+          },
+          "description": "When true, the link also applies to all companies that are part of the company, all the way down. Not possible when a child company is already linked to the program. Turning it off takes the program away from users of the child companies that got it through this link.",
+          "skippable": true,
+          "allowedValues": []
+        },
         "ID": {
           "type": {
             "ref": "id",
@@ -407640,7 +408290,7 @@
     "EVA.Core.Users.AttachUserToConsumerCompany": {
       "typename": "AttachUserToConsumerCompany",
       "assembly": "EVA.Core",
-      "description": "Attaches an user to a consumer company.",
+      "description": "Attaches an user to a consumer company. Employees need the Companies functionality. Customers need to be an approved admin of the company, can only attach users they created themselves, and cannot attach themselves.",
       "usage": {
         "request": true
       },
@@ -411582,7 +412232,7 @@
     "EVA.Core.Users.DetachUserFromConsumerCompany": {
       "typename": "DetachUserFromConsumerCompany",
       "assembly": "EVA.Core",
-      "description": "Detaches an user from a consumer company.",
+      "description": "Detaches an user from a consumer company. Employees need the Companies functionality. Customers need to be an approved admin of the company.",
       "usage": {
         "request": true
       },
@@ -501651,6 +502301,42 @@
       "arguments": []
     },
     {
+      "name": "Company:CompanyCannotHaveParent",
+      "message": "Only consumer companies that are not single use can be part of a company hierarchy.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Company:ParentCompanyInvalid",
+      "message": "The parent company must be an existing consumer company that is not single use.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Company:CircularCompanyHierarchy",
+      "message": "A company cannot be its own parent or the parent of one of its ancestors.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Company:CompanyHierarchyTooDeep",
+      "message": "A company hierarchy can have at most 10 levels.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Company:ParentCompanyCannotBeChanged",
+      "message": "The parent company cannot be changed or cleared once it is set.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "Company:CannotDeleteCompanyWithChildCompanies",
+      "message": "Cannot delete a company that still has child companies.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
       "name": "Offers:ShipmentsNotAllowed",
       "message": "Offers cannot be shipped.",
       "module": "EVA.Core",
@@ -503342,6 +504028,31 @@
       "message": "The business program is not linked to the company of this user.",
       "module": "EVA.Core",
       "arguments": []
+    },
+    {
+      "name": "BusinessPrograms:NotGranted",
+      "message": "The business program was not granted to this user through the company.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "BusinessPrograms:GrantedToEveryUser",
+      "message": "The business program does not require approval, so every approved user of the company gets it. Detach the business program from the company instead.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "BusinessPrograms:ProgramAlreadyLinkedInHierarchy",
+      "message": "The business program is already linked to company {0}, which would cover or be covered by this link. A company is covered by at most one link per business program.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
     },
     {
       "name": "LoyaltyProgramPayment:CannotUseGivenPaymentType",
