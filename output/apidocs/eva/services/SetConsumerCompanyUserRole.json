@@ -2,7 +2,7 @@
   "name": "SetConsumerCompanyUserRole",
   "method": "POST",
   "path": "/message/SetConsumerCompanyUserRole",
-  "description": "Sets the role of a user within a consumer company. Company roles are not related to EVA roles. Employees need the EditCompanyUserRole functionality, customers need to be an approved admin of the company.",
+  "description": "Sets the role of a user within a consumer company. Company roles are not related to EVA roles. Employees need the EditCompanyUserRole functionality, customers need to be an approved admin of the company and cannot change \u0060IncludeChildCompanies\u0060.",
   "auth_description": "Requires a user of type \u0060Employee\u0060 or \u0060Customer\u0060 or \u0060Api\u0060",
   "headers": [
     {
@@ -30,12 +30,12 @@
   "request_samples": [
     {
       "name": "JSON",
-      "sample": "{\n  \u0022ID\u0022: 123,\n  \u0022Role\u0022: 1\n}",
+      "sample": "{\n  \u0022ID\u0022: 123,\n  \u0022IncludeChildCompanies\u0022: true,\n  \u0022Role\u0022: 1\n}",
       "syntax": "json"
     },
     {
       "name": "CURL",
-      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022ID\u0022: 123,\n  \u0022Role\u0022: 1\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/SetConsumerCompanyUserRole",
+      "sample": "curl -H \u0022Content-Type: application/json\u0022 \\\n  -H \u0022EVA-User-Agent: MyFirstUserAgent/1.0.0\u0022 \\\n  -H \u0022Authorization: Bearer \u003Ctoken\u003E\u0022 \\\n  --data \u0027{\n  \u0022ID\u0022: 123,\n  \u0022IncludeChildCompanies\u0022: true,\n  \u0022Role\u0022: 1\n}\u0027 \\\n  https://euw.acme.test.eva-online.cloud/message/SetConsumerCompanyUserRole",
       "syntax": "bash"
     }
   ],
@@ -63,6 +63,15 @@
         "deprecation_notice": null,
         "description": "The ID of the link between the user and the company.\n\nThis is the ID of a \u0060CompanyUser\u0060",
         "type": "integer",
+        "required": false,
+        "properties_id": null,
+        "one_of": null
+      },
+      {
+        "name": "IncludeChildCompanies",
+        "deprecation_notice": null,
+        "description": "Whether the user also has access to the companies that are part of this company: placing orders for them, and for admins managing their users. Only employees can change it. Leave empty to keep the current value.",
+        "type": "boolean",
         "required": false,
         "properties_id": null,
         "one_of": null
