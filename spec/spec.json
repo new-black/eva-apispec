@@ -2908,6 +2908,24 @@
       }
     },
     {
+      "name": "CompleteSelfCheckoutTask",
+      "assembly": "EVA.Core",
+      "path": "/message/CompleteSelfCheckoutTask",
+      "method": "POST",
+      "requestType": "EVA.Core.Types.SelfCheckout.Services.CompleteSelfCheckoutTask",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "HandleSelfCheckoutTasks",
+            "scope": 0
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "CompleteShipFromStoreTask",
       "assembly": "EVA.Core",
       "path": "/message/CompleteShipFromStoreTask",
@@ -29606,6 +29624,24 @@
       }
     },
     {
+      "name": "ListSelfCheckoutTasks",
+      "assembly": "EVA.Core",
+      "path": "/message/ListSelfCheckoutTasks",
+      "method": "POST",
+      "requestType": "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasks",
+      "responseType": "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasksResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "HandleSelfCheckoutTasks",
+            "scope": 0
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "ListSerialNumberProducts",
       "assembly": "EVA.Core",
       "path": "/message/ListSerialNumberProducts",
@@ -34872,6 +34908,20 @@
       }
     },
     {
+      "name": "RequestEmployeeForSelfCheckout",
+      "assembly": "EVA.Core",
+      "path": "/message/RequestEmployeeForSelfCheckout",
+      "method": "POST",
+      "requestType": "EVA.Core.Types.SelfCheckout.Services.RequestEmployeeForSelfCheckout",
+      "responseType": "EVA.Core.Types.SelfCheckout.Services.RequestEmployeeForSelfCheckoutResponse",
+      "auth": {
+        "requiredPermissions": [
+          {}
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "RequestPasswordResetToken",
       "assembly": "EVA.Core",
       "path": "/message/RequestPasswordResetToken",
@@ -37522,6 +37572,24 @@
             "types": 2049,
             "functionality": "SecondChanceProduct",
             "scope": 2
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
+      "name": "StartSelfCheckoutTask",
+      "assembly": "EVA.Core",
+      "path": "/message/StartSelfCheckoutTask",
+      "method": "POST",
+      "requestType": "EVA.Core.Types.SelfCheckout.Services.StartSelfCheckoutTask",
+      "responseType": "EVA.Core.Types.SelfCheckout.Services.StartSelfCheckoutTaskResponse",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049,
+            "functionality": "HandleSelfCheckoutTasks",
+            "scope": 0
           }
         ],
         "agentApprovalRequired": true
@@ -350143,6 +350211,7 @@
         "EVA.Core.Types.StockMovementFollowUp.StockMovementFollowUpUserTaskData",
         "EVA.Core.Types.ShipFromStore.ShipFromStoreUserTaskData",
         "EVA.Core.Types.ShipFromStore.ShipFromStorePrintUserTaskData",
+        "EVA.Core.Types.SelfCheckout.SelfCheckoutUserTaskData",
         "EVA.Core.Types.ReturnToSupplier.ReturnToSupplierUserTaskData",
         "EVA.Core.Types.ReservationPickup.ReservationPickupUserTaskData",
         "EVA.Core.Types.Repair.RepairUserTaskData",
@@ -350249,6 +350318,11 @@
               },
               {
                 "ref": "EVA.Core.Types.ShipFromStore.ShipFromStorePrintUserTaskData",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Types.SelfCheckout.SelfCheckoutUserTaskData",
                 "args": [],
                 "nullable": true
               },
@@ -360133,6 +360207,7 @@
         "EVA.Core.Types.StockMovementFollowUp.StockMovementFollowUpUserTaskData",
         "EVA.Core.Types.ShipFromStore.ShipFromStoreUserTaskData",
         "EVA.Core.Types.ShipFromStore.ShipFromStorePrintUserTaskData",
+        "EVA.Core.Types.SelfCheckout.SelfCheckoutUserTaskData",
         "EVA.Core.Types.ReturnToSupplier.ReturnToSupplierUserTaskData",
         "EVA.Core.Types.ReservationPickup.ReservationPickupUserTaskData",
         "EVA.Core.Types.Repair.RepairUserTaskData",
@@ -360225,6 +360300,11 @@
               },
               {
                 "ref": "EVA.Core.Types.ShipFromStore.ShipFromStorePrintUserTaskData",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Types.SelfCheckout.SelfCheckoutUserTaskData",
                 "args": [],
                 "nullable": true
               },
@@ -407908,6 +407988,478 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Types.SelfCheckout.SelfCheckoutUserTaskData": {
+      "typename": "SelfCheckoutUserTaskData",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "OrderID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "datamodel": {
+            "name": "Order",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Types.SelfCheckout.Services.CompleteSelfCheckoutTask": {
+      "typename": "CompleteSelfCheckoutTask",
+      "assembly": "EVA.Core",
+      "description": "Completes a Self Checkout assistance task.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "UserTaskID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The ID of the assistance task to complete. The task must have been started first.",
+          "datamodel": {
+            "name": "UserTask",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasks": {
+      "typename": "ListSelfCheckoutTasks",
+      "assembly": "EVA.Core",
+      "description": "Lists the active Self Checkout assistance tasks for the current organization unit. A task with a UserID has been picked up by that employee; without one it is still waiting.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasksResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {},
+      "enumValues": {}
+    },
+    "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasksResponse": {
+      "typename": "ListSelfCheckoutTasksResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasksResponse+TaskResult"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "Tasks": {
+          "type": {
+            "ref": "array",
+            "args": [
+              {
+                "ref": "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasksResponse+TaskResult",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "The active assistance tasks for the caller's current organization unit.",
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasksResponse+TaskResult": {
+      "typename": "TaskResult",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {
+        "CreationTime": {
+          "type": {
+            "ref": "date",
+            "args": []
+          },
+          "description": "When the customer requested assistance.",
+          "allowedValues": []
+        },
+        "ID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The ID of the assistance task.",
+          "datamodel": {
+            "name": "UserTask",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "OrderDisplayID": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The display ID of the tied order, or null when the order has none.",
+          "allowedValues": []
+        },
+        "OrderID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The order the task is tied to, or null for a station-only request.",
+          "datamodel": {
+            "name": "Order",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Why assistance was requested.",
+          "allowedValues": []
+        },
+        "StartTime": {
+          "type": {
+            "ref": "date",
+            "args": [],
+            "nullable": true
+          },
+          "description": "When an employee picked up the task, or null while it is waiting.",
+          "allowedValues": []
+        },
+        "StationID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The Self Checkout station the assistance was requested from.",
+          "datamodel": {
+            "name": "Station",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "StationName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The name of the Self Checkout station the assistance was requested from.",
+          "allowedValues": []
+        },
+        "UserFullName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The full name of the employee who picked up the task, or null while it is waiting.",
+          "allowedValues": []
+        },
+        "UserID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The employee who picked up the task, or null while it is waiting.",
+          "datamodel": {
+            "name": "User",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {},
+      "parent": "EVA.Core.Types.SelfCheckout.Services.ListSelfCheckoutTasksResponse"
+    },
+    "EVA.Core.Types.SelfCheckout.Services.RequestEmployeeForSelfCheckout": {
+      "typename": "RequestEmployeeForSelfCheckout",
+      "assembly": "EVA.Core",
+      "description": "Requests an employee for assistance from a Self Checkout station. Creates an urgent assistance task for the station's organization unit. Refused when the given order is already completed or all of its lines are cancelled.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Types.SelfCheckout.Services.RequestEmployeeForSelfCheckoutResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "OrderID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The order the customer is checking out, when the request is tied to an order. Omit for a station-only request.",
+          "datamodel": {
+            "name": "Order",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Types.SelfCheckout.Services.RequestEmployeeForSelfCheckoutResponse": {
+      "typename": "RequestEmployeeForSelfCheckoutResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "OrderID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The order the task is tied to, when one was given in the request.",
+          "datamodel": {
+            "name": "Order",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "UserTaskID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The ID of the created assistance task.",
+          "datamodel": {
+            "name": "UserTask",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Types.SelfCheckout.Services.StartSelfCheckoutTask": {
+      "typename": "StartSelfCheckoutTask",
+      "assembly": "EVA.Core",
+      "description": "Starts a Self Checkout assistance task and returns the customer, order, remark and station details.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessage`1"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessage`1",
+        "args": [
+          {
+            "ref": "EVA.Core.Types.SelfCheckout.Services.StartSelfCheckoutTaskResponse",
+            "args": [],
+            "nullable": true
+          }
+        ]
+      },
+      "properties": {
+        "UserTaskID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The ID of the assistance task to pick up.",
+          "datamodel": {
+            "name": "UserTask",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Types.SelfCheckout.Services.StartSelfCheckoutTaskResponse": {
+      "typename": "StartSelfCheckoutTaskResponse",
+      "assembly": "EVA.Core",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.ResponseMessage",
+        "EVA.Core.Users.UserDto",
+        "EVA.Core.Orders.Dto.OrderDto"
+      ],
+      "extends": {
+        "ref": "EVA.Core.ResponseMessage",
+        "args": []
+      },
+      "properties": {
+        "CreationTime": {
+          "type": {
+            "ref": "date",
+            "args": []
+          },
+          "description": "When the customer requested assistance.",
+          "allowedValues": []
+        },
+        "Customer": {
+          "type": {
+            "ref": "EVA.Core.Users.UserDto",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The customer attached to the tied order, or null when the order has none.",
+          "allowedValues": []
+        },
+        "Order": {
+          "type": {
+            "ref": "EVA.Core.Orders.Dto.OrderDto",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The order the task is tied to, or null for a station-only request.",
+          "allowedValues": []
+        },
+        "OrderID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The order the task is tied to, or null for a station-only request.",
+          "datamodel": {
+            "name": "Order",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "Remark": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "Why assistance was requested.",
+          "allowedValues": []
+        },
+        "StationID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The Self Checkout station the assistance was requested from.",
+          "datamodel": {
+            "name": "Station",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "StationName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The name of the Self Checkout station the assistance was requested from.",
+          "allowedValues": []
+        },
+        "UserTaskID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The ID of the assistance task.",
+          "datamodel": {
+            "name": "UserTask",
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Types.ShipFromStore.Services.CompleteMultipleShipFromStoreTasks": {
       "typename": "CompleteMultipleShipFromStoreTasks",
       "assembly": "EVA.Core",
@@ -408799,6 +409351,7 @@
         "EVA.Core.Types.StockMovementFollowUp.StockMovementFollowUpUserTaskData",
         "EVA.Core.Types.ShipFromStore.ShipFromStoreUserTaskData",
         "EVA.Core.Types.ShipFromStore.ShipFromStorePrintUserTaskData",
+        "EVA.Core.Types.SelfCheckout.SelfCheckoutUserTaskData",
         "EVA.Core.Types.ReturnToSupplier.ReturnToSupplierUserTaskData",
         "EVA.Core.Types.ReservationPickup.ReservationPickupUserTaskData",
         "EVA.Core.Types.Repair.RepairUserTaskData",
@@ -408903,6 +409456,11 @@
               },
               {
                 "ref": "EVA.Core.Types.ShipFromStore.ShipFromStorePrintUserTaskData",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "EVA.Core.Types.SelfCheckout.SelfCheckoutUserTaskData",
                 "args": [],
                 "nullable": true
               },
@@ -435627,6 +436185,22 @@
           "type": {
             "ref": "id",
             "args": []
+          },
+          "allowedValues": []
+        },
+        "StationID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "StationName": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
           },
           "allowedValues": []
         },
@@ -502261,6 +502835,19 @@
     {
       "name": "Orders:AlreadyCompleted",
       "message": "Order {0} has already been completed",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders:AllLinesCancelled",
+      "message": "All lines of order {0} have already been cancelled",
       "module": "EVA.Core",
       "arguments": [
         {
