@@ -149968,7 +149968,7 @@
             ],
             "nullable": true
           },
-          "description": "Breakdown of Value by segment (e.g. sales channel, order type), from the BI API. When EmployeeDeepDive is true, the entries are employees: Key is the employee identifier and Label is the employee name, as the BI API sends them. Core does not filter or sort the entries. Null when Status is not Ok, or when the BI API does not return one for this component type.",
+          "description": "Breakdown of Value by segment (e.g. sales channel, order type), from the BI API. When EmployeeDeepDive is true and the component is a Revenue component without conditions, the entries are employees: Key is the employee identifier and Label is the employee name, or the employee identifier when the name is missing, as the BI API sends them. Core does not filter or sort the entries. Null when Status is not Ok, or when the BI API does not return one for this component type.",
           "allowedValues": []
         },
         "CalculationTime": {
@@ -150026,7 +150026,7 @@
             "ref": "bool",
             "args": []
           },
-          "description": "The component is configured to divide its value per employee (the component's own DivisionPerEmployee setting, not the request field of the same name). Breakdown then holds the value per employee, as the BI API sends it.",
+          "description": "The component is configured to divide its value per employee (the component's own DivisionPerEmployee setting, not the request field of the same name). The BI API returns employee entries in Breakdown only for a Revenue component without conditions. For every other component, including Revenue with conditions and Custom, Breakdown has no employee entries even when this field is true.",
           "allowedValues": []
         },
         "Meta": {
@@ -150081,6 +150081,7 @@
             "args": [],
             "nullable": true
           },
+          "description": "The target of the component for the requested time frame, taken from the component or from the target exception of the requested organization unit. It is the store target, not a personal target. TargetValue is never divided per employee, also when EmployeeDeepDive is true, so label it as the store target. Null when no target is configured, and null when Status is not Ok.",
           "allowedValues": []
         },
         "TimeFrame": {
