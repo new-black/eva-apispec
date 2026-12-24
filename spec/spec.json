@@ -78146,6 +78146,27 @@
         }
       }
     },
+    "EVA.Core.DataModels.EndpointConfigurationOAuth2RequestFormat": {
+      "typename": "EndpointConfigurationOAuth2RequestFormat",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "Form": {
+          "extends": []
+        },
+        "Json": {
+          "value": 1,
+          "extends": []
+        }
+      }
+    },
     "EVA.Core.DataModels.EndpointConfigurationStatus": {
       "typename": "EndpointConfigurationStatus",
       "assembly": "EVA.Core",
@@ -180426,7 +180447,8 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationCertificateModel",
-        "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationSshKeyModel"
+        "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationSshKeyModel",
+        "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationOAuth2Model"
       ],
       "properties": {
         "BasicPassword": {
@@ -180476,6 +180498,15 @@
           "description": "Additional headers sent with every request to this endpoint. Header names starting with `X-EVA-`, `Content-*` headers, and `Authorization` (when another authorization scheme is configured) are reserved and will be rejected.",
           "allowedValues": []
         },
+        "OAuth2": {
+          "type": {
+            "ref": "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationOAuth2Model",
+            "args": [],
+            "nullable": true
+          },
+          "description": "OAuth2 client credentials. EVA fetches a token from `TokenUrl` and sends it as `Authorization: Bearer`.",
+          "allowedValues": []
+        },
         "SshKey": {
           "type": {
             "ref": "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationSshKeyModel",
@@ -180515,7 +180546,8 @@
       "typeArguments": [],
       "typeDependencies": [
         "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationCertificateUpdateModel",
-        "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationSshKeyUpdateModel"
+        "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationSshKeyUpdateModel",
+        "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationOAuth2UpdateModel"
       ],
       "properties": {
         "BasicPassword": {
@@ -180566,6 +180598,16 @@
             "nullable": true
           },
           "description": "Additional headers sent with every request to this endpoint. Header names starting with `X-EVA-`, `Content-*` headers, and `Authorization` (when another authorization scheme is configured) are reserved and will be rejected.",
+          "skippable": true,
+          "allowedValues": []
+        },
+        "OAuth2": {
+          "type": {
+            "ref": "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationOAuth2UpdateModel",
+            "args": [],
+            "nullable": true
+          },
+          "description": "OAuth2 client credentials. EVA fetches a token from `TokenUrl` and sends it as `Authorization: Bearer`. Cannot be combined with the token or basic options, or an `Authorization` header. Only supported on `Http` endpoints.",
           "skippable": true,
           "allowedValues": []
         },
@@ -181005,6 +181047,210 @@
           "type": {
             "ref": "bool",
             "args": []
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationOAuth2Model": {
+      "typename": "EndpointConfigurationOAuth2Model",
+      "assembly": "EVA.Core.Management",
+      "usage": {
+        "response": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.DataModels.EndpointConfigurationOAuth2RequestFormat"
+      ],
+      "properties": {
+        "AdditionalParameters": {
+          "type": {
+            "ref": "map",
+            "args": [
+              {
+                "ref": "string",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "string",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "ClientID": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
+        "ClientSecret": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
+        "RequestFormat": {
+          "type": {
+            "ref": "EVA.Core.DataModels.EndpointConfigurationOAuth2RequestFormat",
+            "args": []
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        },
+        "Scope": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "allowedValues": []
+        },
+        "TokenUrl": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
+    "EVA.Core.Management.EndpointConfigurations.EndpointConfigurationOAuth2UpdateModel": {
+      "typename": "EndpointConfigurationOAuth2UpdateModel",
+      "assembly": "EVA.Core.Management",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.DataModels.EndpointConfigurationOAuth2RequestFormat"
+      ],
+      "properties": {
+        "AdditionalParameters": {
+          "type": {
+            "ref": "map",
+            "args": [
+              {
+                "ref": "string",
+                "args": [],
+                "nullable": true
+              },
+              {
+                "ref": "string",
+                "args": [],
+                "nullable": true
+              }
+            ],
+            "nullable": true
+          },
+          "description": "Extra parameters for the token request, for example `audience`. `grant_type`, `client_id`, `client_secret` and `scope` are set by EVA. Values are treated as secrets, because parameters such as `client_assertion` are credentials.",
+          "skippable": true,
+          "allowedValues": []
+        },
+        "ClientID": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "skippable": true,
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "stringLengthConstraint": {
+            "min": 1,
+            "max": 512
+          },
+          "allowedValues": []
+        },
+        "ClientSecret": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "skippable": true,
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "stringLengthConstraint": {
+            "min": 1,
+            "max": 4096
+          },
+          "allowedValues": []
+        },
+        "RequestFormat": {
+          "type": {
+            "ref": "EVA.Core.DataModels.EndpointConfigurationOAuth2RequestFormat",
+            "args": []
+          },
+          "description": "`Form` (default, `application/x-www-form-urlencoded`) or `Json`.",
+          "skippable": true,
+          "allowedValues": []
+        },
+        "Scope": {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "skippable": true,
+          "stringLengthConstraint": {
+            "max": 1024
+          },
+          "allowedValues": []
+        },
+        "TokenUrl": {
+          "type": {
+            "ref": "string",
+            "args": []
+          },
+          "description": "The token endpoint. Must be HTTPS.",
+          "skippable": true,
+          "required": {
+            "current": true
+          },
+          "requiredAllowEmpty": {
+            "current": false
+          },
+          "stringLengthConstraint": {
+            "min": 1,
+            "max": 2048
           },
           "allowedValues": []
         }
@@ -512163,6 +512409,32 @@
       "message": "A custom 'Authorization' header cannot be combined with a bearer, basic or unschemed token.",
       "module": "EVA.Core",
       "arguments": []
+    },
+    {
+      "name": "EndpointConfigurations:InvalidOAuth2",
+      "message": "OAuth2 needs a valid token URL, a client ID and a client secret.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "EndpointConfigurations:ConflictingOAuth2",
+      "message": "OAuth2 cannot be combined with a bearer, unschemed or basic token.",
+      "module": "EVA.Core",
+      "arguments": []
+    },
+    {
+      "name": "EndpointConfigurations:ReservedOAuth2Parameter",
+      "message": "The OAuth2 parameter '{0}' is set by EVA and cannot be added.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
+        }
+      ]
     },
     {
       "name": "EventExportConfigurations:InvalidCertificate",
