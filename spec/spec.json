@@ -32567,6 +32567,22 @@
       }
     },
     {
+      "name": "PrintReservationTaskReceipt",
+      "assembly": "EVA.Core",
+      "path": "/message/PrintReservationTaskReceipt",
+      "method": "POST",
+      "requestType": "EVA.Core.Services.StockReservation.PrintReservationTaskReceipt",
+      "responseType": "EVA.Core.EmptyResponseMessage",
+      "auth": {
+        "requiredPermissions": [
+          {
+            "types": 2049
+          }
+        ],
+        "agentApprovalRequired": true
+      }
+    },
+    {
       "name": "PrintReturnToSupplierOrderTicket",
       "assembly": "EVA.Core",
       "path": "/message/PrintReturnToSupplierOrderTicket",
@@ -369421,6 +369437,53 @@
       "properties": {},
       "enumValues": {}
     },
+    "EVA.Core.Services.StockReservation.PrintReservationTaskReceipt": {
+      "typename": "PrintReservationTaskReceipt",
+      "assembly": "EVA.Core",
+      "description": "Prints the reservation task receipt (the ReservationTaskReceipt thermal stencil) of the given Order: one receipt per open reservation task of the Order, at the Back of House stations with a thermal printer of the pickup organization unit.\nAvailable when UserTasks:PrintReservationTaskReceipt is enabled and the stencil is configured for the pickup organization unit, and only for a caller logged in to the pickup organization unit of the Order.\nEach receipt is printed and stored on the Order on its own: a failure at one station does not stop the other stations, and the receipts that printed stay stored. When any station failed, the call returns a ReservationTaskReceipt:PrintFailed error that names the stations that failed, so those can be retried with `StationID`. A retry at a station prints the receipts of all open reservation tasks of the Order there again.",
+      "usage": {
+        "request": true
+      },
+      "typeArguments": [],
+      "typeDependencies": [
+        "EVA.Core.RequestMessageWithEmptyResponse"
+      ],
+      "extends": {
+        "ref": "EVA.Core.RequestMessageWithEmptyResponse",
+        "args": []
+      },
+      "properties": {
+        "OrderID": {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "description": "The Order to print the reservation task receipt for.",
+          "datamodel": {
+            "name": "Order",
+            "supportsCustomID": true,
+            "supportsSystemID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        },
+        "StationID": {
+          "type": {
+            "ref": "id",
+            "args": [],
+            "nullable": true
+          },
+          "description": "The Back of House station of the pickup organization unit to print at. When omitted, prints at every Back of House station of the pickup organization unit.",
+          "datamodel": {
+            "name": "Station",
+            "supportsCustomID": true,
+            "isEvaID": true
+          },
+          "allowedValues": []
+        }
+      },
+      "enumValues": {}
+    },
     "EVA.Core.Services.StockReservation.PrintStockReservationReceipt": {
       "typename": "PrintStockReservationReceipt",
       "assembly": "EVA.Core",
@@ -523128,6 +523191,80 @@
     {
       "name": "ZonedCycleCount:CountAlreadyAccepted",
       "message": "The count for StockLabel {0} has already been accepted.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "ReservationTaskReceipt:NotInPickupOrganizationUnit",
+      "message": "The reservation task receipt of order {0} can only be printed from the pickup organization unit of the order.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "ReservationTaskReceipt:NotAvailable",
+      "message": "The reservation task receipt of order {0} is not available: it needs the UserTasks:PrintReservationTaskReceipt setting, a ReservationTaskReceipt thermal stencil and a Back of House station with a thermal printer in the pickup organization unit.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "ReservationTaskReceipt:NoOpenTask",
+      "message": "Order {0} has no open reservation task.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "ReservationTaskReceipt:PrintFailed",
+      "message": "The reservation task receipt of order {0} could not be printed at station(s) {1}.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "id",
+            "args": []
+          },
+          "name": "OrderID"
+        },
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          },
+          "name": "StationIDs"
+        }
+      ]
+    },
+    {
+      "name": "ReservationTaskReceipt:StationNotAllowed",
+      "message": "Station {0} is not a Back of House station with a thermal printer in the pickup organization unit of the order.",
       "module": "EVA.Core",
       "arguments": [
         {
