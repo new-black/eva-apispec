@@ -398890,6 +398890,27 @@
       },
       "enumValues": {}
     },
+    "EVA.Core.Surveys.Triggers.AppointmentSurveyTarget": {
+      "typename": "AppointmentSurveyTarget",
+      "assembly": "EVA.Core",
+      "usage": {
+        "request": true,
+        "response": true
+      },
+      "enumIsFlag": false,
+      "typeArguments": [],
+      "typeDependencies": [],
+      "properties": {},
+      "enumValues": {
+        "Customer": {
+          "extends": []
+        },
+        "Employee": {
+          "value": 1,
+          "extends": []
+        }
+      }
+    },
     "EVA.Core.Surveys.Triggers.AppointmentSurveyTriggerData": {
       "typename": "AppointmentSurveyTriggerData",
       "assembly": "EVA.Core",
@@ -398898,7 +398919,9 @@
         "response": true
       },
       "typeArguments": [],
-      "typeDependencies": [],
+      "typeDependencies": [
+        "EVA.Core.Surveys.Triggers.AppointmentSurveyTarget"
+      ],
       "properties": {
         "EventID": {
           "type": {
@@ -398935,6 +398958,14 @@
             "name": "Script",
             "isEvaID": true
           },
+          "allowedValues": []
+        },
+        "Target": {
+          "type": {
+            "ref": "EVA.Core.Surveys.Triggers.AppointmentSurveyTarget",
+            "args": []
+          },
+          "description": "Who the survey is for: the customer of the appointment (default) or the employee who handled it. Employee is only available for the AppointmentStarted and AppointmentCompleted triggers. Responses of an employee survey belong to the employee, so they are not part of the customer's data export or removal and the survey should not ask for personal customer details.",
           "allowedValues": []
         }
       },
@@ -512649,6 +512680,20 @@
             "nullable": true
           },
           "name": "TriggerType"
+        }
+      ]
+    },
+    {
+      "name": "Surveys:EmployeeTargetNotSupportedForTrigger",
+      "message": "The trigger `{0}` cannot target the employee.",
+      "module": "EVA.Core",
+      "arguments": [
+        {
+          "type": {
+            "ref": "string",
+            "args": [],
+            "nullable": true
+          }
         }
       ]
     },
