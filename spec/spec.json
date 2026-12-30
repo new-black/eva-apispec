@@ -49460,7 +49460,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "When an unverified email address matches an unbound customer account that LinkAccountGraceDays does not cover, and the account was last used (created,\nlogged in to or active) longer than LinkAccountGraceDays ago, but no longer than LinkAccountGraceDays and this many days combined, that account is turned\ninto a Basic account and the login gets a new account. The old account keeps its orders and data, but loses its email address login, password and roles.\n\nWhen not set, 0 is used: such a login is refused. Must be between 0 and 100000. Requires CreateUsers. Every demotion is logged as \"Demoted account … under\nDemoteAccountGraceDays\".",
+          "description": "When an unverified email address matches an unbound customer account that LinkAccountGraceDays does not cover, and the account was last used (created,\nlogged in to or active) longer than LinkAccountGraceDays ago, but no longer than LinkAccountGraceDays and this many days combined, that account is turned\ninto a Basic account and the login gets a new account. The old account keeps its orders and data, but loses its email address login, password and roles.\n\nWhen not set, 0 is used: such a login is refused. Must be between 0 and 100000. Requires CreateUsers. Every demotion is logged as \"Demoted account … under\nDemoteAccountGraceDays\". When enabled providers share a ClientID, the lowest value among the untrusted ones applies.",
           "allowedValues": []
         },
         "DisableStrictSecurity": {
@@ -49531,7 +49531,7 @@
             "ref": "bool",
             "args": []
           },
-          "description": "When set, this provider vouches for the email addresses it asserts, so a Customer-typed provider may resolve and log in to an existing Customer + Employee account through it.\n\nOnly enable for providers that genuinely verify email ownership.",
+          "description": "When set, this provider vouches for the email addresses it asserts, so a Customer-typed provider may resolve and log in to an existing Customer + Employee account through it.\n\nOnly enable for providers that genuinely verify email ownership. Ignored while another enabled provider with the same ClientID is not trusted.",
           "allowedValues": []
         },
         "LanguageClaim": {
@@ -49556,7 +49556,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "An existing account that is not bound to a single sign-on provider yet is only linked on its email address when the id_token verifies that address\n(see EmailVerifiedClaim), or when the account was created less than this many days ago and has neither logged in nor got any credential (password,\npasskey, ...). The grace lets customers and employees that were pushed through PushUser log in for the first time through an identity provider that does\nnot verify email addresses. An account linked this way becomes SingleSignOnOnly, and its earlier sessions end.\n\nWhen not set, 0 is used: always require a verified email address. Must be between 0 and 100000. Any account within this grace can be taken over by\nwhoever gets the identity provider to issue an id_token with its email address. Every link is logged as \"Allowed OpenID login … under LinkAccountGraceDays\".",
+          "description": "An existing account that is not bound to a single sign-on provider yet is only linked on its email address when the id_token verifies that address\n(see EmailVerifiedClaim), or when the account was created less than this many days ago and has neither logged in nor got any credential (password,\npasskey, ...). The grace lets customers and employees that were pushed through PushUser log in for the first time through an identity provider that does\nnot verify email addresses. An account linked this way becomes SingleSignOnOnly, and its earlier sessions end.\n\nWhen not set, 0 is used: always require a verified email address. Must be between 0 and 100000. Any account within this grace can be taken over by\nwhoever gets the identity provider to issue an id_token with its email address. Every link is logged as \"Allowed OpenID login … under LinkAccountGraceDays\".\nWhen enabled providers share a ClientID, the lowest value among the untrusted ones applies.",
           "allowedValues": []
         },
         "MaxTokenAgeSeconds": {
@@ -50608,7 +50608,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "When an unverified email address matches an unbound customer account that LinkAccountGraceDays does not cover, and the account was last used (created,\nlogged in to or active) longer than LinkAccountGraceDays ago, but no longer than LinkAccountGraceDays and this many days combined, that account is turned\ninto a Basic account and the login gets a new account. The old account keeps its orders and data, but loses its email address login, password and roles.\n\nWhen not set, 0 is used: such a login is refused. Must be between 0 and 100000. Requires CreateUsers. Every demotion is logged as \"Demoted account … under\nDemoteAccountGraceDays\".",
+          "description": "When an unverified email address matches an unbound customer account that LinkAccountGraceDays does not cover, and the account was last used (created,\nlogged in to or active) longer than LinkAccountGraceDays ago, but no longer than LinkAccountGraceDays and this many days combined, that account is turned\ninto a Basic account and the login gets a new account. The old account keeps its orders and data, but loses its email address login, password and roles.\n\nWhen not set, 0 is used: such a login is refused. Must be between 0 and 100000. Requires CreateUsers. Every demotion is logged as \"Demoted account … under\nDemoteAccountGraceDays\". When enabled providers share a ClientID, the lowest value among the untrusted ones applies.",
           "skippable": true,
           "allowedValues": []
         },
@@ -50716,7 +50716,7 @@
             "ref": "bool",
             "args": []
           },
-          "description": "When set, this provider vouches for the email addresses it asserts, so a Customer-typed provider may resolve and log in to an existing Customer + Employee account through it.\n\nOnly enable for providers that genuinely verify email ownership.",
+          "description": "When set, this provider vouches for the email addresses it asserts, so a Customer-typed provider may resolve and log in to an existing Customer + Employee account through it.\n\nOnly enable for providers that genuinely verify email ownership. Ignored while another enabled provider with the same ClientID is not trusted.",
           "skippable": true,
           "required": {
             "current": true
@@ -50750,7 +50750,7 @@
             "args": [],
             "nullable": true
           },
-          "description": "An existing account that is not bound to a single sign-on provider yet is only linked on its email address when the id_token verifies that address\n(see EmailVerifiedClaim), or when the account was created less than this many days ago and has neither logged in nor got any credential (password,\npasskey, ...). The grace lets customers and employees that were pushed through PushUser log in for the first time through an identity provider that does\nnot verify email addresses. An account linked this way becomes SingleSignOnOnly, and its earlier sessions end.\n\nWhen not set, 0 is used: always require a verified email address. Must be between 0 and 100000. Any account within this grace can be taken over by\nwhoever gets the identity provider to issue an id_token with its email address. Every link is logged as \"Allowed OpenID login … under LinkAccountGraceDays\".",
+          "description": "An existing account that is not bound to a single sign-on provider yet is only linked on its email address when the id_token verifies that address\n(see EmailVerifiedClaim), or when the account was created less than this many days ago and has neither logged in nor got any credential (password,\npasskey, ...). The grace lets customers and employees that were pushed through PushUser log in for the first time through an identity provider that does\nnot verify email addresses. An account linked this way becomes SingleSignOnOnly, and its earlier sessions end.\n\nWhen not set, 0 is used: always require a verified email address. Must be between 0 and 100000. Any account within this grace can be taken over by\nwhoever gets the identity provider to issue an id_token with its email address. Every link is logged as \"Allowed OpenID login … under LinkAccountGraceDays\".\nWhen enabled providers share a ClientID, the lowest value among the untrusted ones applies.",
           "skippable": true,
           "allowedValues": []
         },
